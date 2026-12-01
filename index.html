@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shakti Design — Graphic Design &amp; Social Media Studio</title>
+    <meta
+      name="description"
+      content="Shakti Design — Ideas with visual force. Graphic design studio focused on Branding, Creative Strategy, Visual Identity, Logo Design, and Social Media Design."
+    />
+    <meta name="theme-color" content="#F4F1EA" />
+    <meta property="og:title" content="Shakti Design — Graphic Design & Social Media Studio" />
+    <meta
+      property="og:description"
+      content="Ideas with visual force. Branding, Creative Strategy, Visual Identity, Logo Design, and Social Media Design."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (localStorage.getItem('shakti-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = '#121620';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 40px; font-family: system-ui, sans-serif; max-width: 60ch; margin: 0 auto">
+        <h1>Shakti Design</h1>
+        <p>Ideas with visual force — Branding, Creative Strategy, Visual Identity, Logo Design &amp; Social Media Design.</p>
+        <p>Enable JavaScript to view the interactive studio experience.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

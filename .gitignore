@@ -1,10 +1,7 @@
-# Build output & Astro generated types
-dist/
-.astro/
-.vercel/
-
-# Dependencies
+# Dependencies & build output
 node_modules/
+dist/
+.vercel/
 
 # Environment & local logs
 .env
@@ -14,3 +11,6 @@ node_modules/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local reference repository
+animatation-intro-portfolio/

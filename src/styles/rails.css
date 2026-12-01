@@ -1,0 +1,266 @@
+/* ------------------------------------------------------------------ */
+/* Studio Margin Rails: Swatch / Discipline Panel (left) + Folio (right)*/
+/* ------------------------------------------------------------------ */
+:root {
+  --rail: 0px;
+}
+@media (min-width: 1100px) {
+  :root {
+    --rail: 46px;
+  }
+  .world > .section {
+    padding-left: calc(var(--gutter) + var(--rail));
+    padding-right: calc(var(--gutter) + var(--rail));
+  }
+}
+
+.rails {
+  position: fixed;
+  z-index: 30;
+  top: 84px;
+  bottom: 24px;
+  width: 28px;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+@media (min-width: 1100px) {
+  .rails {
+    display: block;
+  }
+}
+.rails.is-in {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.rails--left {
+  left: 12px;
+  transform: translateX(-10px);
+}
+.rails--right {
+  right: 12px;
+  transform: translateX(10px);
+}
+
+.rail-panel,
+.rail-rack {
+  position: relative;
+  height: 100%;
+  border: 1.5px solid #17181a;
+  border-radius: 5px;
+  background: #23262d;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    4px 6px 14px -8px rgba(22, 21, 19, 0.45);
+}
+
+/* Left Patch / Swatch Index Rail */
+.rail-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 0;
+}
+.rail-panel::before,
+.rail-panel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: #5a5f66;
+}
+.rail-panel::before {
+  top: 5px;
+}
+.rail-panel::after {
+  bottom: 5px;
+}
+
+.rail-block {
+  --c: #46505a;
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  color: #8d939b;
+  transition: color 0.3s;
+}
+.rail-block + .rail-block {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.rail-block:hover,
+.rail-block:focus-visible {
+  color: #f4f1ea;
+}
+.rail-block.is-on {
+  --c: #e8452c;
+  color: #f4f1ea;
+}
+.rail-block__led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a4d52;
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+.rail-block.is-on .rail-block__led {
+  background: #6ce09f;
+  box-shadow: 0 0 6px rgba(108, 224, 159, 0.9);
+}
+.rail-block__ports {
+  position: relative;
+  display: grid;
+  gap: 5px;
+}
+.rail-block__ports > span {
+  display: block;
+  width: 15px;
+  height: 9px;
+  border: 1px solid #454a51;
+  border-radius: 2px 0 0 2px;
+  background: #121315;
+}
+.rail-block__ports::after {
+  content: '';
+  position: absolute;
+  left: 100%;
+  top: 2px;
+  width: 9px;
+  height: calc(100% - 4px);
+  margin-left: 4px;
+  border: 3px solid var(--c);
+  border-left: none;
+  border-radius: 0 7px 7px 0;
+  transition:
+    border-color 0.3s,
+    filter 0.3s,
+    width 0.4s var(--ease-out);
+}
+.rail-block:hover .rail-block__ports::after {
+  width: 12px;
+}
+.rail-block.is-on .rail-block__ports::after {
+  filter: drop-shadow(0 0 4px rgba(232, 69, 44, 0.72));
+}
+.rail-block__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Right Studio Progress Meter */
+.rail-rack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 3px;
+}
+.rail-rack__head {
+  flex: none;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: #6ce09f;
+}
+.rail-unit {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-left: 3px;
+  border-radius: 1.5px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.28) 2px 3px) right 3px center / 6px 60%
+      no-repeat,
+    #2d323b;
+  transition: background-color 0.4s;
+}
+.rail-unit i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #3e4246;
+  transition: background 0.4s;
+}
+.rail-unit.is-on {
+  background-color: #353b45;
+}
+.rail-unit.is-on i:first-child {
+  background: #6ce09f;
+}
+.rail-unit.is-busy i:last-child {
+  background: #e8452c;
+  animation: rail-blink 0.9s steps(2) infinite;
+}
+@keyframes rail-blink {
+  50% {
+    background: #4a3a36;
+  }
+}
+
+/* Threaded ribbon bundle down the right rail inner edge */
+.rail-bundle {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  right: calc(100% + 2px);
+  width: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, #e8452c 0 2px, #2340d9 2px 4px, #f4f1ea 4px 6px, #f2b01e 6px 8px);
+  box-shadow: -1px 1px 3px rgba(22, 21, 19, 0.25);
+}
+.rail-bundle i {
+  position: absolute;
+  left: -2px;
+  width: 12px;
+  height: 4px;
+  border-radius: 1.5px;
+  background: #161513;
+}
+.rail-bundle i::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 4px;
+  height: 6px;
+  border-radius: 1px;
+  background: #e8452c;
+}
+.rail-bundle i:nth-child(1) {
+  top: 18%;
+}
+.rail-bundle i:nth-child(2) {
+  top: 50%;
+}
+.rail-bundle i:nth-child(3) {
+  top: 82%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rails {
+    transition: opacity 0.2s;
+  }
+  .rail-unit.is-busy i:last-child {
+    animation: none;
+  }
+}
