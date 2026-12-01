@@ -11,9 +11,9 @@ interface Props {
 export function SectionHead({ index, label, title, note, id }: Props) {
   return (
     <header className="section-head">
-      <div className="section-head__row" data-reveal>
+      <div className="section-head__row">
         <span className="section-head__node" data-wire-node aria-hidden="true" />
-        <p className="eyebrow section-head__eyebrow">
+        <p className="eyebrow section-head__eyebrow" data-reveal>
           {index} — {label}
         </p>
       </div>

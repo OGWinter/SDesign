@@ -55,8 +55,8 @@ export function Portrait({ className = '', variant = 'card', eager = false }: Pr
           strokeLinecap="round"
         />
 
-        {/* Swatch chips along the upper corner */}
-        <g transform="translate(30, 30)">
+        {/* Swatch chips aligned along upper-right quadrant clear of status bar and center frame */}
+        <g transform="translate(296, 86)">
           <rect x="0" y="0" width="14" height="14" rx="3" fill="#E8452C" />
           <rect x="18" y="0" width="14" height="14" rx="3" fill="#2340D9" />
           <rect x="36" y="0" width="14" height="14" rx="3" fill="#F2B01E" />

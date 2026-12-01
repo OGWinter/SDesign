@@ -17,6 +17,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  overflow: visible;
   pointer-events: none;
   z-index: 0;
 }
@@ -44,6 +45,10 @@
   gap: 12px;
 }
 .section-head__node {
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translateY(-50%);
   display: block;
   width: 11px;
   height: 11px;
@@ -266,10 +271,10 @@ html[data-theme='dark'] .status-dot {
 }
 .metric__value {
   margin: 0;
-  font-size: clamp(32px, 3.1vw, 48px);
+  font-size: clamp(26px, 2.55vw, 42px);
   font-weight: 640;
   line-height: 0.95;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
   font-variation-settings: 'wdth' 88;
 }
 .metric__label {
@@ -497,10 +502,14 @@ html[data-theme='dark'] .status-dot {
 }
 .sysmap__edgelabel {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   fill: var(--muted);
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 6px;
+  stroke-linejoin: round;
 }
 .sysmap__pulse {
   fill: var(--accent);
@@ -527,7 +536,7 @@ html[data-theme='dark'] .status-dot {
 }
 .sysmap__node text {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   fill: var(--ink);
   letter-spacing: 0.01em;
   pointer-events: none;
@@ -958,6 +967,7 @@ html[data-theme='dark'] .status-dot {
     position: relative;
     left: auto;
     top: auto;
+    transform: none;
   }
   .bento {
     gap: 12px;

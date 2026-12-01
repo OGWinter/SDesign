@@ -90,7 +90,7 @@ export const ProfileCard = forwardRef<HTMLDivElement, Props>(function ProfileCar
           <div className="pcard__row">
             <div className="pcard__disciplines" aria-hidden="true">
               <span>Brand</span>
-              <span>Identity</span>
+              <span>Marks</span>
               <span>Social</span>
             </div>
             <span className="pcard__go" aria-hidden="true">

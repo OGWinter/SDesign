@@ -12,6 +12,10 @@ export class Rope {
   readonly rest: Float32Array;
   pinStart = true;
   pinEnd = true;
+  pinAIndex = -1;
+  pinAPt: Pt = { x: 0, y: 0 };
+  pinBIndex = -1;
+  pinBPt: Pt = { x: 0, y: 0 };
 
   constructor(n: number) {
     this.n = n;
@@ -45,7 +49,9 @@ export class Rope {
     const dt2 = dt * dt;
 
     for (let i = 0; i < n; i++) {
-      if ((i === 0 && this.pinStart) || (i === n - 1 && this.pinEnd)) continue;
+      if ((i === 0 && this.pinStart) || (i === n - 1 && this.pinEnd) || i === this.pinAIndex || i === this.pinBIndex) {
+        continue;
+      }
       const ix = i * 2;
       const iy = ix + 1;
       const vx = (pos[ix] - prev[ix]) * dampMul;
@@ -67,6 +73,20 @@ export class Rope {
         pos[last] = tgt[last];
         pos[last + 1] = tgt[last + 1];
       }
+      if (this.pinAIndex >= 0 && this.pinAIndex < n) {
+        const k = this.pinAIndex * 2;
+        pos[k] = this.pinAPt.x;
+        pos[k + 1] = this.pinAPt.y;
+        prev[k] = this.pinAPt.x;
+        prev[k + 1] = this.pinAPt.y;
+      }
+      if (this.pinBIndex >= 0 && this.pinBIndex < n) {
+        const k = this.pinBIndex * 2;
+        pos[k] = this.pinBPt.x;
+        pos[k + 1] = this.pinBPt.y;
+        prev[k] = this.pinBPt.x;
+        prev[k + 1] = this.pinBPt.y;
+      }
 
       for (let i = 0; i < n - 1; i++) {
         const ix = i * 2;
@@ -75,8 +95,8 @@ export class Rope {
         const dy = pos[jx + 1] - pos[ix + 1];
         const d = Math.hypot(dx, dy) || 0.0001;
         const diff = ((d - rest[i]) / d) * stiffness;
-        const aPin = i === 0 && this.pinStart;
-        const bPin = i + 1 === n - 1 && this.pinEnd;
+        const aPin = (i === 0 && this.pinStart) || i === this.pinAIndex || i === this.pinBIndex;
+        const bPin = (i + 1 === n - 1 && this.pinEnd) || i + 1 === this.pinAIndex || i + 1 === this.pinBIndex;
         if (aPin && bPin) continue;
         if (aPin) {
           pos[jx] -= dx * diff;
@@ -95,6 +115,7 @@ export class Rope {
 
       if (pull > 0.01) {
         for (let i = 1; i < n - 1; i++) {
+          if (i === this.pinAIndex || i === this.pinBIndex) continue;
           const ix = i * 2;
           const k = clamp(pull * weight[i] * 0.45, 0, 0.7);
           pos[ix] += (tgt[ix] - pos[ix]) * k;
@@ -103,6 +124,7 @@ export class Rope {
       }
 
       for (let i = 1; i < n - 1; i++) {
+        if (i === this.pinAIndex || i === this.pinBIndex) continue;
         const iy = i * 2 + 1;
         if (pos[iy] > groundY) pos[iy] = groundY;
       }

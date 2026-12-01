@@ -11,8 +11,8 @@ export interface TransitionHandles {
 }
 
 /**
- * Morphs the hanging studio card photo cleanly into the Hero frame via FLIP
- * while straightening the canvas threads into architectural traces behind it.
+ * Morphs the hanging studio card visual cleanly into the Hero artwork slot via FLIP
+ * while straightening the canvas threads into Hero navigation traces behind it.
  */
 export function playCardTransition({ card, onPortfolioMount }: TransitionHandles) {
   const engine = engineRegistry.current;
@@ -24,39 +24,47 @@ export function playCardTransition({ card, onPortfolioMount }: TransitionHandles
   experience.set('TRANSITION');
   onPortfolioMount();
 
+  // Remove any stale morph clones from interrupted runs
+  document.querySelectorAll('.photo-morph').forEach((el) => el.remove());
+
   const cardPhoto = card.querySelector<HTMLElement>('[data-card-photo]');
   const pose = engine.cardPose();
   const rect = cardPhoto?.getBoundingClientRect();
 
-  // Detach a clone of the studio card graphic at its current viewport box
   const morph = document.createElement('div');
   morph.className = 'photo-morph';
-  if (rect && cardPhoto) {
+  if (rect && cardPhoto?.firstElementChild) {
     morph.style.left = `${rect.left}px`;
     morph.style.top = `${rect.top}px`;
     morph.style.width = `${rect.width}px`;
     morph.style.height = `${rect.height}px`;
     morph.style.borderRadius = '6px';
     morph.style.transform = `rotate(${pose.theta}rad)`;
-    morph.appendChild(cardPhoto.firstElementChild!.cloneNode(true));
+    morph.appendChild(cardPhoto.firstElementChild.cloneNode(true));
     document.body.appendChild(morph);
-  } else {
-    void pose;
+    cardPhoto.style.opacity = '0';
   }
 
   card.classList.add('is-leaving');
   const chrome = document.querySelector<HTMLElement>('.intro-chrome');
 
-  requestAnimationFrame(() => {
+  let tries = 0;
+  const startTimeline = () => {
     const heroPhoto = heroRegistry.photo;
     const dst = heroPhoto?.getBoundingClientRect();
-    if (heroPhoto) heroPhoto.style.opacity = '0';
+
+    // Wait up to ~20 animation frames for React 18 commit & Hero mount measurement
+    if ((!heroPhoto || !dst || dst.width < 10) && tries < 20) {
+      tries++;
+      requestAnimationFrame(startTimeline);
+      return;
+    }
 
     const tl = gsap.timeline({
       onUpdate: () => engine.wake(),
       onComplete: () => {
         morph.remove();
-        if (heroPhoto) heroPhoto.style.opacity = '';
+        if (cardPhoto) cardPhoto.style.opacity = '';
         engine.enterPortfolio();
         experience.set('PORTFOLIO');
       },
@@ -65,7 +73,7 @@ export function playCardTransition({ card, onPortfolioMount }: TransitionHandles
     tl.to(card, { opacity: 0, y: -36, duration: DURATIONS.slide, ease: 'power3.in' }, 0);
     if (chrome) tl.to(chrome, { opacity: 0, duration: DURATIONS.fade, ease: 'power2.out' }, 0);
 
-    if (dst && morph.parentElement) {
+    if (dst && dst.width > 0 && morph.parentElement) {
       tl.to(
         morph,
         {
@@ -80,7 +88,9 @@ export function playCardTransition({ card, onPortfolioMount }: TransitionHandles
         },
         BEATS.liftStart * 0.2,
       );
-      tl.to(morph, { opacity: 0, duration: 0.25, ease: 'power1.out' }, BEATS.heroReveal);
+      tl.to(morph, { opacity: 0, duration: 0.28, ease: 'power1.out' }, BEATS.heroReveal);
+    } else {
+      morph.remove();
     }
 
     tl.to(
@@ -96,13 +106,16 @@ export function playCardTransition({ card, onPortfolioMount }: TransitionHandles
       },
       BEATS.wiresStart,
     );
-  });
+  };
+
+  requestAnimationFrame(startTimeline);
 }
 
 /**
  * Quick skip / deep-link / reduced-motion entrance: snap wires directly to Hero layout.
  */
 export function playQuickTransition(card: HTMLElement | null, onPortfolioMount: () => void) {
+  document.querySelectorAll('.photo-morph').forEach((el) => el.remove());
   const engine = engineRegistry.current;
   heroRegistry.entry = 'fade';
   if (card) card.style.visibility = 'hidden';

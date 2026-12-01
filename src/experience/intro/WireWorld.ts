@@ -43,23 +43,26 @@ export function computeLayout(w: number, h: number): WorldLayout {
   const mobile = w < 760;
   const ground = Math.round(h * 0.84);
   const charH = Math.round(clamp(h * (mobile ? 0.18 : 0.22), 104, 178));
-  const panelW = mobile ? clamp(w * 0.16, 48, 68) : clamp(w * 0.075, 72, 104);
-  const panelH = Math.round(h * (mobile ? 0.4 : 0.46));
-  const panelX = mobile ? Math.max(12, Math.round(w * 0.035)) : Math.max(24, Math.round(w * 0.065));
-  const panelY = Math.round(ground - panelH - (mobile ? 18 : 28));
 
+  // Left: Tall 8-slot folio stack rack
   const rackW = mobile ? clamp(w * 0.18, 56, 78) : clamp(w * 0.092, 86, 124);
   const rackTop = Math.round(h * (mobile ? 0.16 : 0.14));
   const rackH = Math.round(ground - rackTop - 8);
-  const rackX = Math.round(w - rackW - (mobile ? 12 : Math.max(24, w * 0.065)));
+  const rackX = mobile ? Math.max(12, Math.round(w * 0.035)) : Math.max(24, Math.round(w * 0.065));
+
+  // Right: Color-coded studio discipline panel (BRAND / IDENT / MARKS / SOCIAL)
+  const panelW = mobile ? clamp(w * 0.16, 48, 68) : clamp(w * 0.075, 72, 104);
+  const panelH = Math.round(h * (mobile ? 0.4 : 0.46));
+  const panelY = Math.round(ground - panelH - (mobile ? 18 : 28));
+  const panelX = Math.round(w - panelW - (mobile ? 12 : Math.max(24, w * 0.065)));
 
   const charX = mobile
-    ? Math.round(w * 0.34)
-    : Math.round(panelX + panelW + (rackX - (panelX + panelW)) * 0.28);
+    ? Math.round(w * 0.36)
+    : Math.round(rackX + rackW + (panelX - (rackX + rackW)) * 0.34);
 
   const cardH = mobile ? 236 : clamp(h * 0.33, 232, 286);
   const cardAnchor = {
-    x: mobile ? Math.round(w * 0.56) : Math.round(w * 0.54),
+    x: mobile ? Math.round(w * 0.56) : Math.round(w * 0.52),
     y: Math.round(clamp(h * 0.28, 128, Math.max(140, ground - cardH - 52))),
   };
 
@@ -129,7 +132,6 @@ function createSpecs(): WireSpec[] {
 export class WireWorld {
   layout: WorldLayout;
   readonly wires: Wire[];
-  readonly hangerWire: Wire;
   readonly card = new CardRig();
 
   params = {
@@ -152,6 +154,8 @@ export class WireWorld {
   private activeWire: Wire | null = null;
   private dragOffset: Pt = { x: 0, y: 0 };
   private dragPoint: Pt | null = null;
+  private holdPt: Pt | null = null;
+  private holdPt2: Pt | null = null;
   private dragWireT = 0.5;
   private time = 0;
   private weight: Pt = { x: 0, y: 0 };
@@ -161,22 +165,6 @@ export class WireWorld {
   constructor(w: number, h: number) {
     this.layout = computeLayout(w, h);
     this.wires = createSpecs().map((s) => new Wire(s, 30));
-    this.hangerWire = new Wire(
-      {
-        id: 99,
-        role: 'thread',
-        block: 0,
-        front: true,
-        color: LIGHT_VERMILION,
-        darkColor: DARK_VERMILION,
-        hot: LIGHT_VERMILION,
-        width: 2.2,
-        layer: 99,
-        seed: 99.1,
-        order: 0,
-      },
-      18,
-    );
     this.layoutAll();
     this.placeAll();
   }
@@ -195,7 +183,7 @@ export class WireWorld {
     const L = this.layout;
     const step = (L.panelH - 28) / 7;
     return {
-      x: L.panelX + L.panelW - 4,
+      x: L.panelX + 4,
       y: L.panelY + 14 + index * step,
     };
   }
@@ -204,7 +192,7 @@ export class WireWorld {
     const L = this.layout;
     const step = (L.rackH - 42) / 7;
     return {
-      x: L.rackX + 6,
+      x: L.rackX + L.rackW - 6,
       y: L.rackTop + 26 + index * step,
     };
   }
@@ -213,6 +201,8 @@ export class WireWorld {
     const L = this.layout;
     const rng = mulberry32(4209);
     const floorY = L.ground - 3;
+    const minMidX = L.rackX + L.rackW + 24;
+    const maxMidX = L.panelX - 24;
 
     this.wires.forEach((wire, i) => {
       const pStart = this.blockPort(i);
@@ -222,26 +212,43 @@ export class WireWorld {
       const droop1 = L.ground - 4 - rng() * (L.mobile ? 28 : 42);
       const droop2 = L.ground - 2 - rng() * (L.mobile ? 18 : 26);
 
-      // Loose, messy studio floor ribbons before alignment
-      const tailEnd: Pt =
-        i % 3 === 0
-          ? { x: lerp(L.panelX + L.panelW + 18, L.rackX - 24, rng()), y: floorY - rng() * 14 }
-          : { x: pEnd.x - 16 - rng() * 34, y: floorY - rng() * 18 };
+      if (i === 0) {
+        // Primary carrier wire trails right past character height so he can grab & yank it leftward
+        const grabPt = { x: L.charX + L.charH * 0.14, y: L.ground - L.charH * 0.45 };
+        const tailEnd = { x: Math.max(minMidX, L.charX - L.charH * 0.12), y: floorY - 3 };
+        wire.setChaos(
+          [
+            pStart,
+            { x: lerp(pStart.x, grabPt.x, 0.45), y: lerp(pStart.y, L.ground - 28, 0.65) },
+            grabPt,
+            { x: lerp(grabPt.x, tailEnd.x, 0.55), y: floorY - 12 },
+            tailEnd,
+          ],
+          true,
+          false,
+          1.06,
+        );
+      } else {
+        const tailEnd: Pt =
+          i % 3 === 0
+            ? { x: lerp(minMidX, maxMidX, rng()), y: floorY - rng() * 14 }
+            : { x: pEnd.x + 16 + rng() * 34, y: floorY - rng() * 18 };
 
-      wire.setChaos(
-        [
-          pStart,
-          { x: midX1, y: lerp(pStart.y, floorY, 0.65) },
-          { x: midX2, y: droop1 },
-          { x: lerp(midX2, tailEnd.x, 0.55), y: droop2 },
-          tailEnd,
-        ],
-        true,
-        false,
-        1.07,
-      );
+        wire.setChaos(
+          [
+            pStart,
+            { x: midX1, y: lerp(pStart.y, floorY, 0.65) },
+            { x: midX2, y: droop1 },
+            { x: lerp(midX2, tailEnd.x, 0.55), y: droop2 },
+            tailEnd,
+          ],
+          true,
+          false,
+          1.07,
+        );
+      }
 
-      // Clean organized Bezier arches between left studio board & right folio rack
+      // Clean organized Bezier arches from RIGHT discipline board -> LEFT stack rack
       const span = pEnd.x - pStart.x;
       const archDip = 22 + (i % 3) * 14;
       wire.setOrganized([
@@ -251,14 +258,14 @@ export class WireWorld {
         pEnd,
       ]);
 
-      // Card focus flow: left carrier wire routes overhead into hanging studio card
+      // Card focus flow: primary carrier wire arches overhead cleanly into hanging studio card clip
       if (wire.spec.role === 'carrier') {
         const ax = L.cardAnchor.x;
         const ay = L.cardAnchor.y;
         wire.setFlow([
           pStart,
-          { x: lerp(pStart.x, ax, 0.45), y: Math.max(40, pStart.y - 120) },
-          { x: ax - 36, y: 24 },
+          { x: lerp(pStart.x, ax, 0.45), y: Math.max(38, pStart.y - 135) },
+          { x: ax + 44, y: 24 },
           { x: ax, y: ay },
         ]);
       } else {
@@ -271,39 +278,6 @@ export class WireWorld {
         ]);
       }
     });
-
-    // Dedicated ceiling suspension thread carrying CardRig during reveal
-    const cx = L.cardAnchor.x;
-    const cy = L.cardAnchor.y;
-    this.hangerWire.setChaos(
-      [
-        { x: cx, y: 0 },
-        { x: cx - 10, y: cy * 0.4 },
-        { x: cx + 8, y: cy * 0.75 },
-        { x: cx, y: cy },
-      ],
-      true,
-      false,
-      1.01,
-    );
-    this.hangerWire.setOrganized([
-      { x: cx, y: 0 },
-      { x: cx - 4, y: cy * 0.35 },
-      { x: cx + 4, y: cy * 0.7 },
-      { x: cx, y: cy },
-    ]);
-    this.hangerWire.setFlow([
-      { x: cx, y: 0 },
-      { x: cx, y: cy * 0.33 },
-      { x: cx, y: cy * 0.66 },
-      { x: cx, y: cy },
-    ]);
-    this.hangerWire.setHero([
-      { x: L.w * 0.9, y: 0 },
-      { x: L.w * 0.9, y: 24 },
-      { x: L.w * 0.92, y: 50 },
-      { x: L.w * 0.95, y: 74 },
-    ]);
 
     this.layoutHero();
     this.card.anchor = { ...L.cardAnchor };
@@ -390,17 +364,28 @@ export class WireWorld {
       w.updateTargets(this.params.reveal, this.params.morph, this.params.portfolio);
       w.rope.place(w.targets);
     }
-    this.hangerWire.updateTargets(this.params.reveal, this.params.morph, this.params.portfolio);
-    this.hangerWire.rope.place(this.hangerWire.targets);
   }
 
   capture() {
     for (const w of this.wires) w.updateTargets(this.params.reveal, this.params.morph, this.params.portfolio);
   }
 
+  blockAnchor(index = 0): Pt {
+    return this.blockPort(index);
+  }
+
+  rackAnchor(index = 0): Pt {
+    return this.rackPort(index);
+  }
+
   gripPoint(): Pt {
     const carrier = this.wires[0];
-    return carrier.rope.sample(0.74);
+    return carrier.rope.sample(0.75);
+  }
+
+  holdAt(front: Pt | null, back: Pt | null = null) {
+    this.holdPt = front;
+    this.holdPt2 = back;
   }
 
   carrierTail(): Pt {
@@ -482,13 +467,44 @@ export class WireWorld {
         w.rope.impulse(this.dragWireT, (this.dragPoint.x - w.rope.sample(this.dragWireT).x) * 0.35, (this.dragPoint.y - w.rope.sample(this.dragWireT).y) * 0.35, 0.25);
       }
 
+      const isHeldCarrier = i === 0 && !isHero && P.reveal < 0.05 && this.holdPt && this.progress < 0.9;
+      if (isHeldCarrier && this.holdPt) {
+        const g1 = Math.round(0.75 * (w.n - 1));
+        w.rope.pinAIndex = g1;
+        w.rope.pinAPt = this.holdPt;
+        if (this.holdPt2) {
+          w.rope.pinBIndex = Math.min(w.n - 2, g1 + 2);
+          w.rope.pinBPt = this.holdPt2;
+        } else {
+          w.rope.pinBIndex = -1;
+        }
+        // Subtle taut-rope vibration under strain
+        if (this.progress > 0.25) {
+          w.rope.impulse(0.38, 0, Math.sin(this.time * 34) * 2.8, 0.28);
+        }
+      } else {
+        w.rope.pinAIndex = -1;
+        w.rope.pinBIndex = -1;
+      }
+
       const idleOsc = isHero ? 0 : drift(this.time, w.spec.seed) * (1 - w.org) * 3.5;
-      const pullForce = Math.max(w.org * 0.55, P.reveal * 0.7, P.portfolio * 0.94);
+      const pullForce = isHeldCarrier
+        ? 0.025
+        : Math.max(w.org * 0.55, P.reveal * 0.7, P.portfolio * 0.94);
       const floorLimit = isHero ? this.layout.h + 40 : this.layout.ground;
-      w.rope.step(dt, pullForce, isHero ? 0.95 : 0.78, isHero ? 11 : 5.5, isHero ? 0 : 320 + idleOsc * 20, floorLimit);
+      const iters = isHeldCarrier ? 10 : 7;
+      w.rope.step(
+        dt,
+        pullForce,
+        isHero ? 0.95 : isHeldCarrier ? 0.94 : 0.78,
+        isHero ? 11 : 5.5,
+        isHero ? 0 : 320 + idleOsc * 20,
+        floorLimit,
+        iters,
+      );
     }
 
-    // Update hanging studio pass anchor & cable
+    // Update hanging studio pass anchor & bind carrier cable end directly to clip
     this.ambient = Math.sin(this.time * 1.3) * 0.08;
     const dropAnchor = {
       x: this.layout.cardAnchor.x,
@@ -501,14 +517,14 @@ export class WireWorld {
     this.card.setAnchor(dropAnchor, dt);
     this.card.update(dt, this.ambient);
 
-    this.hangerWire.org = 1;
-    this.hangerWire.updateTargets(P.reveal, P.morph, P.portfolio);
-    const nLast = (this.hangerWire.n - 1) * 2;
-    this.hangerWire.rope.tgt[nLast] = this.card.hx;
-    this.hangerWire.rope.tgt[nLast + 1] = this.card.hy;
-    this.hangerWire.rope.pos[nLast] = this.card.hx;
-    this.hangerWire.rope.pos[nLast + 1] = this.card.hy;
-    this.hangerWire.rope.step(dt, 0.85, 0.92, 9, 80, this.layout.ground);
+    if (P.reveal > 0.05 && P.portfolio < 0.65) {
+      const carrier = this.wires[0];
+      const nLast = (carrier.n - 1) * 2;
+      carrier.rope.tgt[nLast] = this.card.hx;
+      carrier.rope.tgt[nLast + 1] = this.card.hy;
+      carrier.rope.pos[nLast] = lerp(carrier.rope.pos[nLast], this.card.hx, clamp(P.reveal * 1.2));
+      carrier.rope.pos[nLast + 1] = lerp(carrier.rope.pos[nLast + 1], this.card.hy, clamp(P.reveal * 1.2));
+    }
 
     void upCount;
   }
@@ -538,10 +554,6 @@ export class WireWorld {
       const ctx = wire.spec.front ? frontCtx : backCtx;
       this.drawWire(ctx, wire);
     }
-
-    if (this.params.reveal > 0.05 && this.params.portfolio < 0.95) {
-      this.drawHanger(frontCtx);
-    }
   }
 
   private drawStudioStage(ctx: CanvasRenderingContext2D, alpha: number) {
@@ -559,7 +571,27 @@ export class WireWorld {
     ctx.lineTo(L.w, L.ground);
     ctx.stroke();
 
-    // Left studio swatch & discipline grid board
+    // Left: 8-slot studio folio rack (ports face inward toward center)
+    ctx.fillStyle = isNight ? '#1D2230' : '#23262D';
+    ctx.strokeStyle = '#161513';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(L.rackX, L.rackTop, L.rackW, L.rackH, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    for (let i = 0; i < L.rackSlots; i++) {
+      const pt = this.rackPort(i);
+      const up = this.wires[i]?.up;
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(L.rackX + 8, pt.y - 4, Math.max(12, L.rackW - 30), 8);
+      ctx.fillStyle = up ? '#6CE09F' : '#4E5460';
+      ctx.beginPath();
+      ctx.arc(pt.x - 9, pt.y, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Right: color-coded discipline studio board (BRAND / IDENT / MARKS / SOCIAL)
     ctx.fillStyle = isNight ? '#1D2230' : '#23262D';
     ctx.strokeStyle = '#161513';
     ctx.lineWidth = 1.6;
@@ -573,7 +605,7 @@ export class WireWorld {
       const bh = (L.panelH - 36) / 4;
       ctx.fillStyle = b.color;
       ctx.beginPath();
-      ctx.roundRect(L.panelX + 8, by, 5, bh, 2.5);
+      ctx.roundRect(L.panelX + L.panelW - 13, by, 5, bh, 2.5);
       ctx.fill();
 
       if (this.params.labels > 0.2 && !L.mobile) {
@@ -582,46 +614,11 @@ export class WireWorld {
         ctx.fillStyle = '#EAE6DC';
         ctx.font = '500 9.5px "IBM Plex Mono", monospace';
         ctx.textBaseline = 'middle';
-        ctx.fillText(b.label.toUpperCase(), L.panelX + 19, by + bh * 0.5);
+        ctx.fillText(b.label.toUpperCase(), L.panelX + 12, by + bh * 0.5);
         ctx.restore();
       }
     });
 
-    // Right folio board / output rack
-    ctx.fillStyle = isNight ? '#1D2230' : '#23262D';
-    ctx.strokeStyle = '#161513';
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.roundRect(L.rackX, L.rackTop, L.rackW, L.rackH, 7);
-    ctx.fill();
-    ctx.stroke();
-
-    for (let i = 0; i < L.rackSlots; i++) {
-      const pt = this.rackPort(i);
-      const up = this.wires[i]?.up;
-      ctx.fillStyle = up ? '#6CE09F' : '#4E5460';
-      ctx.beginPath();
-      ctx.arc(pt.x + 10, pt.y, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      ctx.fillRect(pt.x + 20, pt.y - 4, Math.max(12, L.rackW - 32), 8);
-    }
-
-    ctx.restore();
-  }
-
-  private drawHanger(ctx: CanvasRenderingContext2D) {
-    const P = this.hangerWire.rope.pos;
-    const n = this.hangerWire.n;
-    ctx.save();
-    ctx.globalAlpha = clamp(this.params.reveal * (1 - this.params.portfolio));
-    ctx.strokeStyle = this.dark ? '#F4F1EA' : '#161513';
-    ctx.lineWidth = 2;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(P[0], P[1]);
-    for (let i = 1; i < n; i++) ctx.lineTo(P[i * 2], P[i * 2 + 1]);
-    ctx.stroke();
     ctx.restore();
   }
 
@@ -674,8 +671,8 @@ export class WireWorld {
       ctx.restore();
     }
 
-    // Small plug cap during interactive phase
-    if (Pnl < 0.85) {
+    // Small plug cap during interactive phase (hidden once carrier wire locks into badge clip)
+    if (Pnl < 0.85 && !(wire.spec.id === 0 && this.params.reveal > 0.35)) {
       const tail = wire.rope.sample(1);
       const prev = wire.rope.sample(0.92);
       const ang = Math.atan2(tail.y - prev.y, tail.x - prev.x);

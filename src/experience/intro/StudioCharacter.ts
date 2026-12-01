@@ -139,6 +139,10 @@ export class StudioCharacter {
     return this.pose.hands[0];
   }
 
+  gripPair(): [Pt, Pt] {
+    return [this.pose.hands[0], this.pose.hands[1]];
+  }
+
   isWalking() {
     return this.mode === 'walk' || this.mode === 'exit';
   }
@@ -147,6 +151,7 @@ export class StudioCharacter {
     this.modeTime += dt;
     const u = this.u;
     const m = this.mode;
+    const prevX = this.x;
 
     const dx = this.targetX - this.x;
     const moving = (m === 'walk' || m === 'exit') && Math.abs(dx) > 2;
@@ -164,7 +169,12 @@ export class StudioCharacter {
     }
     if (moving && Math.abs(dx) > 6) this.facing = dx > 0 ? 1 : -1;
     this.walkAmt = damp(this.walkAmt, clamp(Math.abs(this.speed) / (60 * (u / 1.9))), 8, dt);
-    this.phase += ((Math.abs(this.speed) * dt) / (20 * u)) * Math.PI;
+    if (m === 'pull' && this.holding) {
+      const pullMove = Math.abs(this.x - prevX);
+      this.phase += (pullMove / (9 * u)) * Math.PI + (this.pull > 0.35 ? dt * 1.9 : 0);
+    } else {
+      this.phase += ((Math.abs(this.speed) * dt) / (20 * u)) * Math.PI;
+    }
     if (m === 'walk' && !moving && Math.abs(this.speed) < 4) this.setMode('idle');
 
     const target = m === 'pull' ? this.pullTarget : 0;
@@ -283,19 +293,23 @@ export class StudioCharacter {
   private computePose(): Pose {
     const u = this.u;
     const f = this.facing;
+    const m = this.mode;
     const pull = Math.max(0, this.pull);
     const t = performance.now() / 1000;
     const breathe = Math.sin(t * 1.7) * 0.5 * u * (1 - this.walkAmt);
 
+    const heave = m === 'pull' && this.holding && pull > 0.2 ? Math.sin(t * 7.2) : 0;
     const lift = this.hop * u + this.tiptoe * 2.5 * u;
-    const hipX = this.x - f * pull * 6 * u + this.effortShake * u;
+    const hipX = this.x - f * (pull * 6.8 + Math.max(0, heave) * 1.8) * u + this.effortShake * u;
     const bob = -Math.abs(Math.sin(this.phase)) * 1.8 * u * this.walkAmt;
+    const squat = m === 'pull' && this.holding ? pull * 2.2 * u + Math.max(0, heave) * 1.1 * u : 0;
     const hipY = this.sitting
       ? this.ground - 8 * u + breathe * 0.2
-      : this.ground - 32.5 * u * (1 - pull * 0.16) + bob - lift + breathe * 0.2;
+      : this.ground - 32.5 * u * (1 - pull * 0.16) + bob + squat - lift + breathe * 0.2;
     const torsoAngle = this.sitting
       ? f * (-0.05 + this.lean * 0.5)
-      : f * (-pull * 0.52 + this.walkAmt * 0.06 + this.lean - this.reach * 0.05) + Math.min(0, this.pull) * -0.3 * f;
+      : f * (-pull * 0.56 - Math.max(0, heave) * 0.08 + this.walkAmt * 0.06 + this.lean - this.reach * 0.05) +
+        Math.min(0, this.pull) * -0.3 * f;
 
     const torsoLen = 25 * u;
     const neck = { x: hipX + Math.sin(torsoAngle) * torsoLen, y: hipY - Math.cos(torsoAngle) * torsoLen + breathe };
@@ -324,13 +338,20 @@ export class StudioCharacter {
       const ph = this.phase + i * Math.PI;
       const walkX = Math.sin(ph) * 10 * u * f;
       const step = Math.max(0, Math.cos(ph)) * 4.5 * u * this.walkAmt;
+      const pullStepLift =
+        m === 'pull' && this.holding && pull > 0.25 ? Math.max(0, Math.sin(this.phase + i * Math.PI)) * 2.2 * u : 0;
+      const pullStepX =
+        m === 'pull' && this.holding && pull > 0.25 ? Math.cos(this.phase + i * Math.PI) * 3.2 * u : 0;
       const standX = (i === 0 ? 4.5 : -3.5) * u * f;
-      const braceX = (i === 0 ? 14 : -2) * u * f;
+      const braceX = (i === 0 ? 15 : -3) * u * f + pullStepX;
       const sx = lerp(standX, braceX, this.brace * Math.min(1, pull * 1.4 + 0.25));
       const tip = this.tiptoe * 2.4 * u;
-      feet[i] = { x: this.x + lerp(sx, walkX, this.walkAmt), y: this.ground - 4 * u - step - airborne - tip };
+      feet[i] = {
+        x: this.x + lerp(sx, walkX, this.walkAmt),
+        y: this.ground - 4 * u - Math.max(step, pullStepLift) - airborne - tip,
+      };
       footAngles[i] =
-        this.walkAmt * Math.sin(ph) * 0.22 * f - (i === 0 ? this.brace * pull * 0.4 * f : 0) + this.tiptoe * 0.45 * f;
+        this.walkAmt * Math.sin(ph) * 0.22 * f - (i === 0 ? this.brace * pull * 0.44 * f : 0) + this.tiptoe * 0.45 * f;
     }
 
     const reachLen = 24 * u;
@@ -344,11 +365,17 @@ export class StudioCharacter {
 
     if (this.holding) {
       const d = this.wireDir;
-      const r = reachLen * (0.88 + pull * 0.08);
-      const dy = clamp(d.y, -0.4, 0.75);
-      const len = Math.hypot(d.x, dy) || 1;
-      const front = { x: shoulder.x + (d.x / len) * r, y: shoulder.y + 3 * u + (dy / len) * r };
-      hands = [front, { x: front.x - (d.x / len) * 5.5 * u, y: front.y - (dy / len) * 5.5 * u }];
+      const yank = -heave * 1.8 * u;
+      const r = reachLen * (0.9 + pull * 0.06) + yank;
+      const rawLen = Math.hypot(d.x, d.y) || 1;
+      const ux = d.x / rawLen;
+      const uy = clamp(d.y / rawLen, -0.45, 0.72);
+      const len = Math.hypot(ux, uy) || 1;
+      const dxN = ux / len;
+      const dyN = uy / len;
+      const front = { x: shoulder.x + dxN * r, y: shoulder.y + 3 * u + dyN * r };
+      const back = { x: front.x - dxN * 6.2 * u, y: front.y - dyN * 6.2 * u };
+      hands = [front, back];
     } else {
       if (this.sitting && this.mugHand === 1) {
         hands[0] = { x: hipX - 8 * u, y: this.ground - 0.5 * u };
@@ -451,6 +478,56 @@ export class StudioCharacter {
     }
     if (this.phoneAmt > 0.3) this.drawSwatchPad(ctx, P.hands[0]);
     if (this.emotion === 'effort' && this.pull > 0.55) this.drawSweat(ctx, P);
+
+    ctx.restore();
+  }
+
+  /**
+   * Draws curled fingers & thumbs on top of the front canvas layer so the
+   * held cable physically passes through the clenched palms rather than over them.
+   */
+  drawFrontGripFingers(ctx: CanvasRenderingContext2D) {
+    if (!this.holding || this.alpha <= 0.01) return;
+    const u = this.u;
+    const P = this.pose;
+    const dx = P.hands[0].x - P.hands[1].x;
+    const dy = P.hands[0].y - P.hands[1].y;
+    const ang = Math.hypot(dx, dy) > 0.5 ? Math.atan2(dy, dx) : Math.atan2(this.wireDir.y, this.wireDir.x);
+
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    [P.hands[1], P.hands[0]].forEach((hand, i) => {
+      const shade = i === 0 ? SKIN_SHADE : SKIN;
+      ctx.save();
+      ctx.translate(hand.x, hand.y);
+      ctx.rotate(ang);
+
+      // Four curled fingers wrapping around the top/front edge of the cable
+      for (let k = 0; k < 3; k++) {
+        const kx = (-1.6 + k * 1.55) * u;
+        ctx.fillStyle = shade;
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1.05 * u;
+        ctx.beginPath();
+        ctx.roundRect(kx - 0.85 * u, -2.5 * u, 1.7 * u, 4.4 * u, 0.85 * u);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Opposing thumb knuckle locked over the grip side
+      ctx.fillStyle = shade;
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 1.05 * u;
+      ctx.beginPath();
+      ctx.ellipse(-1.4 * u, 1.6 * u, 1.7 * u, 1.15 * u, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    });
 
     ctx.restore();
   }

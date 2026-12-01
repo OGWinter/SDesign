@@ -8,16 +8,16 @@ interface Props {
   title: string;
 }
 
-const W = 640;
-const H = 310;
-const PAD_X = 58;
-const PAD_Y = 38;
+const W = 700;
+const H = 330;
+const PAD_X = 60;
+const PAD_Y = 44;
 
 const px = (x: number) => PAD_X + (x / 100) * (W - PAD_X * 2);
 const py = (y: number) => PAD_Y + (y / 100) * (H - PAD_Y * 2);
 
-function pillWidth(label: string) {
-  return Math.max(78, label.length * 8.4 + 26);
+function pillWidth(label: string, core?: boolean) {
+  return Math.max(76, Math.ceil(label.length * 8.6 + (core ? 32 : 24)));
 }
 
 export function SystemMap({ nodes, edges, title }: Props) {
@@ -75,7 +75,7 @@ export function SystemMap({ nodes, edges, title }: Props) {
           >
             <path className="sysmap__wire" d={d} pathLength={1} />
             {e.label && (
-              <text className="sysmap__edgelabel" x={cx} y={(y1 + y2) * 0.5 - 7} textAnchor="middle">
+              <text className="sysmap__edgelabel" x={cx} y={(y1 + y2) * 0.5 - 8} textAnchor="middle">
                 {e.label}
               </text>
             )}
@@ -89,7 +89,7 @@ export function SystemMap({ nodes, edges, title }: Props) {
       {nodes.map((n, i) => {
         const x = px(n.x);
         const y = py(n.y);
-        const w = pillWidth(n.label);
+        const w = pillWidth(n.label, n.core);
         const h = 30;
         const isHot = connected.has(n.id);
         return (
@@ -105,8 +105,8 @@ export function SystemMap({ nodes, edges, title }: Props) {
             onBlur={() => setHot(null)}
           >
             <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} />
-            {n.core && <circle className="sysmap__core" cx={-w / 2 + 11} cy={0} r={3} />}
-            <text x={n.core ? 5 : 0} y={4.5} textAnchor="middle">
+            {n.core && <circle className="sysmap__core" cx={-w / 2 + 12} cy={0} r={3} />}
+            <text x={n.core ? 6 : 0} y={4.2} textAnchor="middle">
               {n.label}
             </text>
           </g>

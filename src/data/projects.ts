@@ -60,13 +60,13 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     arch: {
       nodes: [
-        { id: 'brief', label: 'Brief', x: 7, y: 50 },
-        { id: 'strategy', label: 'Creative Strategy', x: 30, y: 50, core: true },
-        { id: 'logo', label: 'Logo System', x: 54, y: 16, core: true },
-        { id: 'type', label: 'Type & Colour', x: 54, y: 54 },
-        { id: 'guide', label: 'Brand Book', x: 77, y: 32 },
-        { id: 'print', label: 'Print Craft', x: 77, y: 78 },
-        { id: 'rollout', label: 'Brand Rollout', x: 95, y: 52, core: true },
+        { id: 'brief', label: 'Brief', x: 5, y: 50 },
+        { id: 'strategy', label: 'Strategy', x: 27, y: 50, core: true },
+        { id: 'logo', label: 'Logo System', x: 52, y: 14, core: true },
+        { id: 'type', label: 'Type & Colour', x: 52, y: 86 },
+        { id: 'guide', label: 'Brand Book', x: 74, y: 26 },
+        { id: 'print', label: 'Print Craft', x: 74, y: 74 },
+        { id: 'rollout', label: 'Rollout', x: 96, y: 50, core: true },
       ],
       edges: [
         { from: 'brief', to: 'strategy' },
@@ -103,12 +103,12 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     arch: {
       nodes: [
-        { id: 'audit', label: 'Feed Audit', x: 7, y: 50 },
-        { id: 'pillars', label: 'Content Pillars', x: 30, y: 50, core: true },
-        { id: 'grid', label: 'Carousel Grid', x: 55, y: 24, core: true },
-        { id: 'motion', label: 'Motion Rules', x: 55, y: 78 },
-        { id: 'kit', label: 'Template Kit', x: 78, y: 48 },
-        { id: 'launch', label: 'Campaign Feed', x: 95, y: 50, core: true },
+        { id: 'audit', label: 'Feed Audit', x: 6, y: 50 },
+        { id: 'pillars', label: 'Pillars', x: 29, y: 50, core: true },
+        { id: 'grid', label: 'Carousels', x: 53, y: 18, core: true },
+        { id: 'motion', label: 'Motion Spec', x: 53, y: 82 },
+        { id: 'kit', label: 'Templates', x: 74, y: 50 },
+        { id: 'launch', label: 'Live Feed', x: 96, y: 50, core: true },
       ],
       edges: [
         { from: 'audit', to: 'pillars' },
@@ -142,11 +142,11 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     arch: {
       nodes: [
-        { id: 'sketch', label: 'Mark Sketches', x: 8, y: 50 },
-        { id: 'geometry', label: 'Optical Grid', x: 38, y: 50, core: true },
-        { id: 'mono', label: '1-Colour Test', x: 72, y: 22 },
-        { id: 'pack', label: 'Packaging Mock', x: 72, y: 78 },
-        { id: 'master', label: 'Vector Masters', x: 95, y: 50, core: true },
+        { id: 'sketch', label: 'Sketches', x: 6, y: 50 },
+        { id: 'geometry', label: 'Optical Grid', x: 34, y: 50, core: true },
+        { id: 'mono', label: '1-Colour', x: 65, y: 20 },
+        { id: 'pack', label: 'Packaging', x: 65, y: 80 },
+        { id: 'master', label: 'Masters', x: 94, y: 50, core: true },
       ],
       edges: [
         { from: 'sketch', to: 'geometry', label: 'refine' },

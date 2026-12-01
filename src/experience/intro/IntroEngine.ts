@@ -1,6 +1,6 @@
 import { incident, pick } from '@/data/studioIncident';
 import { experience } from '@/state/experience';
-import { clamp, damp, type Pt } from '@/utils/math';
+import { clamp, damp, lerp, type Pt } from '@/utils/math';
 import { sound } from '@/utils/sound';
 import { cursorState } from '@/components/cursorState';
 import { IncidentLog, type LogDom } from './IncidentLog';
@@ -319,21 +319,29 @@ export class IntroEngine {
 
       // Phase 2: Pull / autoPlay / nudge
       if (s === 'DISCOVERY' || s === 'PULLING') {
+        const wallAnchor = this.world.blockAnchor(0);
+        const rackAnchor = this.world.rackAnchor(0);
+        const shoulderY = L.ground - L.charH * 0.55;
+        const aimDir = { x: wallAnchor.x - this.char.x, y: wallAnchor.y - shoulderY };
+        const startPullX = L.charX;
+        const endPullX = L.rackX + L.rackW + L.charH * 0.24;
+        const dragTargetX = lerp(startPullX, Math.max(startPullX - L.charH * 0.72, endPullX), clamp(this.world.progress));
         if (this.autoPlay || this.holding || this.keyPull) {
           this.idle = 0;
           const rate = this.autoPlay ? INTRO.autoRate * 1.45 : INTRO.pullRate * 1.45;
           this.world.progress = clamp(this.world.progress + dt * rate);
           if (this.char.mode !== 'pull') this.char.setMode('pull');
+          this.char.facing = 1;
           this.char.holding = true;
-          this.char.pullTarget = clamp(0.45 + this.world.progress * 0.6);
-          const g = this.world.gripPoint();
-          this.char.walkTo(g.x - 28 * this.char.u);
-          this.char.wireDir = { x: g.x - this.char.x, y: g.y - (L.ground - L.charH * 0.55) };
+          this.char.pullTarget = clamp(0.55 + this.world.progress * 0.55);
+          this.char.x = damp(this.char.x, dragTargetX, 5.5, dt);
+          this.char.targetX = this.char.x;
+          this.char.wireDir = aimDir;
+          this.char.look = this.world.progress > 0.7 ? rackAnchor : wallAnchor;
+          const [h0, h1] = this.char.gripPair();
+          this.world.holdAt(h0, h1);
         } else {
           this.idle += dt;
-          this.char.holding = false;
-          this.char.pullTarget = 0;
-          if (this.char.mode === 'pull') this.char.setMode('idle');
 
           if (this.idle > INTRO.demoAfter && this.demoDone < INTRO.demoCount && !this.demoing) {
             this.demoing = true;
@@ -344,17 +352,34 @@ export class IntroEngine {
           if (this.demoing) {
             this.demoT += dt;
             this.char.setMode('pull');
-            this.char.pullTarget = 0.55;
+            this.char.facing = 1;
+            this.char.holding = true;
+            this.char.pullTarget = 0.65;
+            this.char.x = damp(this.char.x, dragTargetX, 5.5, dt);
+            this.char.targetX = this.char.x;
+            this.char.wireDir = aimDir;
+            this.char.look = wallAnchor;
+            const [h0, h1] = this.char.gripPair();
+            this.world.holdAt(h0, h1);
             this.world.progress = clamp(this.world.progress + dt * INTRO.demoBonus);
             if (this.demoT > 1.1) {
               this.demoing = false;
               this.demoDone++;
               this.idle = 0;
+              this.char.holding = false;
+              this.world.holdAt(null);
               this.char.setMode('idle');
             }
+          } else {
+            this.char.holding = false;
+            this.char.pullTarget = 0;
+            this.world.holdAt(null);
+            if (this.char.mode === 'pull') this.char.setMode('idle');
           }
         }
         this.log.setProgress(this.world.progress);
+      } else {
+        this.world.holdAt(null);
       }
 
       // Phase 3: Lights warm up, card descends
@@ -456,7 +481,10 @@ export class IntroEngine {
   private render() {
     this.world.dark = document.documentElement.dataset.theme === 'dark';
     this.world.draw(this.backCtx, this.frontCtx);
-    if (!this.portfolio) this.char.draw(this.backCtx);
+    if (!this.portfolio) {
+      this.char.draw(this.backCtx);
+      this.char.drawFrontGripFingers(this.frontCtx);
+    }
   }
 
   cardPose() {

@@ -19,6 +19,7 @@ export default function App() {
   }, [settled]);
 
   const replay = useCallback(() => {
+    document.querySelectorAll('.photo-morph').forEach((el) => el.remove());
     scrollToTarget(0, true);
     setShowPortfolio(false);
     experience.reset();

@@ -461,7 +461,7 @@ html.is-night .intro-skip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2px 8px;
+  padding: 5px 2px 8px;
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: 0.1em;
@@ -548,15 +548,15 @@ html.is-night .intro-skip {
 }
 .pcard__disciplines {
   display: flex;
-  gap: 5px;
+  gap: 4px;
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 8.5px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #6e6961;
 }
 .pcard__disciplines span {
-  padding: 3px 6px;
+  padding: 2px 5.5px;
   border: 1px solid rgba(22, 21, 19, 0.16);
   border-radius: 999px;
 }
