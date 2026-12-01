@@ -1,6 +1,7 @@
 # Build output & Astro generated types
 dist/
 .astro/
+.vercel/
 
 # Dependencies
 node_modules/

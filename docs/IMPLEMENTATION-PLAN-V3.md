@@ -5,7 +5,7 @@
 
 ## Goal Description
 
-Build the **Shakti Design** graphic design and social media design portfolio inside [website/](file:///D:/SHAKTI-DESIGN-PORTFOLIO/website) around the approved **"The Impression"** concept: a vermilion printing press strikes an uncoated paper sheet on a black cutting mat before a cobalt studio sweep, and that printed sheet becomes the six-sheet editorial portfolio.
+Build the **Shakti Design** graphic design and social media design portfolio at the repository root ([D:/SHAKTI-DESIGN-PORTFOLIO/](file:///D:/SHAKTI-DESIGN-PORTFOLIO)) *(relocated from `website/` for zero-config Vercel deployment while keeping `docs/` and raw `assets/` alongside it)* around the approved **"The Impression"** concept: a vermilion printing press strikes an uncoated paper sheet on a black cutting mat before a cobalt studio sweep, and that printed sheet becomes the six-sheet editorial portfolio.
 
 ### Specification Precedence
 1. **Primary Creative & Technical Spec:** [IMMERSIVE-3D-CREATIVE-SPEC.md](file:///D:/SHAKTI-DESIGN-PORTFOLIO/docs/IMMERSIVE-3D-CREATIVE-SPEC.md) + the **7 Required Refinements** below.
@@ -17,7 +17,7 @@ Build the **Shakti Design** graphic design and social media design portfolio ins
 ## 1. Preserving Existing Milestone 1 Foundation & Scope Boundaries
 
 - **Preserved Packages:** `astro@7.4.13`, `sharp@0.35.6`, `typescript@6.0.3`, `@astrojs/check@0.9.12`.
-- **Preserved Self-Hosted Fonts:** [public/fonts/](file:///D:/SHAKTI-DESIGN-PORTFOLIO/website/public/fonts) contains **Fraunces** (variable normal & italic, `latin` + `latin-ext` covering `Ś` `U+015A`), **Instrument Sans** (variable `400–600`), and **DM Mono** (`400`). Per [IMMERSIVE-3D-CREATIVE-SPEC.md](file:///D:/SHAKTI-DESIGN-PORTFOLIO/docs/IMMERSIVE-3D-CREATIVE-SPEC.md#L265) and [MILESTONE-2-CREATIVE-DIRECTION.md](file:///D:/SHAKTI-DESIGN-PORTFOLIO/docs/MILESTONE-2-CREATIVE-DIRECTION.md#L82), keep `DM Mono` and do **not** add IBM Plex Mono.
+- **Preserved Self-Hosted Fonts:** [public/fonts/](file:///D:/SHAKTI-DESIGN-PORTFOLIO/public/fonts) contains **Fraunces** (variable normal & italic, `latin` + `latin-ext` covering `Ś` `U+015A`), **Instrument Sans** (variable `400–600`), and **DM Mono** (`400`). Per [IMMERSIVE-3D-CREATIVE-SPEC.md](file:///D:/SHAKTI-DESIGN-PORTFOLIO/docs/IMMERSIVE-3D-CREATIVE-SPEC.md#L265) and [MILESTONE-2-CREATIVE-DIRECTION.md](file:///D:/SHAKTI-DESIGN-PORTFOLIO/docs/MILESTONE-2-CREATIVE-DIRECTION.md#L82), keep `DM Mono` and do **not** add IBM Plex Mono.
 - **Preserved Tooling & Base Files:** `tsconfig.json` (self-contained strict TS), `astro.config.mjs`, `favicon.svg`, `404.astro`, `state.ts` (safe storage helpers + OS `prefers-reduced-motion` sync), `header.ts`, `Placeholder.astro`, and `site.json`.
 - **Milestone 2 Strict Prohibition:** **Do not install `three` or `gsap`, or build any `<canvas>` or 3D intro, in Milestone 2.** Milestone 2 strictly completes Part A (`tokens`, `grid`, `type`, `chrome`).
 
