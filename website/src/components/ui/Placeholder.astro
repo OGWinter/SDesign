@@ -1,0 +1,29 @@
+---
+interface Props {
+  field: string;
+  note?: string;
+  variant?: 'block' | 'media' | 'inline';
+  minHeight?: string;
+}
+
+const {
+  field,
+  note,
+  variant = 'block',
+  minHeight,
+} = Astro.props;
+---
+
+{
+  variant === 'inline' ? (
+    <span class="placeholder-block__field">[{field}]</span>
+  ) : (
+    <div
+      class={`placeholder-block ${variant === 'media' ? 'placeholder-block--media' : ''}`}
+      style={minHeight ? `min-height: ${minHeight};` : undefined}
+    >
+      <span class="placeholder-block__field">[{field}]</span>
+      {note && <p class="placeholder-block__note">{note}</p>}
+    </div>
+  )
+}

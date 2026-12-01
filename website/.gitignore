@@ -1,0 +1,15 @@
+# Build output & Astro generated types
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Environment & local logs
+.env
+.env.*
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

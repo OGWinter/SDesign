@@ -1,0 +1,248 @@
+/*
+ * Base Reset, Editorial Grid, Sheet Surfaces, Paper Grain & Surface Focus Rings
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: var(--radius);
+}
+
+html {
+  font-size: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="full"] {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--cobalt);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Focus rings per surface: Cobalt on light, Marigold on Ink/Cobalt, Ink on Vermilion */
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Sheet Surface Tokens (Strict 7-colour contrast rules) */
+[data-surface="paper"] {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+[data-surface="stock"] {
+  background-color: var(--stock);
+  color: var(--ink);
+}
+
+[data-surface="ink"] {
+  background-color: var(--ink);
+  color: var(--stock);
+}
+
+[data-surface="ink"] a {
+  color: var(--stock);
+}
+
+[data-surface="ink"] a:hover {
+  color: var(--marigold);
+}
+
+[data-surface="ink"] :focus-visible {
+  outline-color: var(--marigold);
+}
+
+[data-surface="cobalt"] {
+  background-color: var(--cobalt);
+  color: var(--stock);
+}
+
+[data-surface="cobalt"] a {
+  color: var(--stock);
+}
+
+[data-surface="cobalt"] a:hover {
+  color: var(--marigold);
+}
+
+[data-surface="cobalt"] :focus-visible {
+  outline-color: var(--marigold);
+}
+
+[data-surface="vermilion"] {
+  background-color: var(--accent);
+  color: var(--ink);
+}
+
+[data-surface="vermilion"] a {
+  color: var(--ink);
+}
+
+[data-surface="vermilion"] :focus-visible {
+  outline-color: var(--ink);
+}
+
+/* Subtle static 3.5% paper grain on Paper and Stock surfaces only (procedural fallback until scan supplied) */
+.sheet-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.sheet-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+.sheet-grain > * {
+  position: relative;
+  z-index: var(--z-content);
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: var(--z-skip);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--ink);
+  color: var(--stock);
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--stock);
+  transform: translateY(-180%);
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-color: var(--marigold);
+}
+
+/* Container & Responsive 4/8/12-Column Editorial Grid */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--space-6);
+}
+
+.sheet-band {
+  position: relative;
+  padding-block: var(--section-pad);
+}
+
+.sheet-band--ruled {
+  border-top: 1px solid var(--rule-hairline);
+}
+
+/* Hairline helpers */
+.hairline-rule {
+  border: 0;
+  border-top: 1px solid var(--rule-hairline);
+  margin: 0;
+}
+
+[data-surface="ink"] .hairline-rule,
+[data-surface="cobalt"] .hairline-rule {
+  border-top-color: var(--rule-hairline-light);
+}
+
+/* Reduced Motion Edition */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}

@@ -1,0 +1,10 @@
+---
+interface Props {
+  sheet: string;
+  total?: string;
+}
+
+const { sheet, total = '06' } = Astro.props;
+---
+
+<span class="folio" aria-hidden="true">SHEET {sheet} / {total}</span>
