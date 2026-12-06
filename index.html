@@ -1,40 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="blue">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shakti Design — Graphic Design &amp; Social Media Studio</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3CclipPath id='c'%3E%3Ccircle cx='50' cy='50' r='50'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23251FB3'/%3E%3Cg stroke='%23FFFFFF' stroke-width='7.6' stroke-linecap='square'%3E%3Cline x1='65' y1='-3' x2='28' y2='42.6'/%3E%3Cline x1='27.4' y1='32.2' x2='65.2' y2='67.4'/%3E%3Cline x1='65' y1='56.6' x2='29.5' y2='103'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"
+    />
+    <title>Shakti Design — Brand Identity &amp; Packaging Designer, Andhra Pradesh, India</title>
     <meta
       name="description"
-      content="Shakti Design — Ideas with visual force. Graphic design studio focused on Branding, Creative Strategy, Visual Identity, Logo Design, and Social Media Design."
-    />
-    <meta name="theme-color" content="#F4F1EA" />
-    <meta property="og:title" content="Shakti Design — Graphic Design & Social Media Studio" />
-    <meta
-      property="og:description"
-      content="Ideas with visual force. Branding, Creative Strategy, Visual Identity, Logo Design, and Social Media Design."
+      content="Portfolio of Shakti Design, a graphic designer in Andhra Pradesh, India specializing in Brand Strategy, Brand Identity, Logo Design, and Packaging Design."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script>
-      try {
-        if (localStorage.getItem('shakti-theme') === 'dark') {
-          document.documentElement.dataset.theme = 'dark';
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.content = '#121620';
-        }
-      } catch (e) {}
-    </script>
+    <meta property="og:title" content="Shakti Design — Brand Identity &amp; Packaging Designer, Andhra Pradesh, India" />
+    <meta
+      property="og:description"
+      content="Brand Strategy, Brand Identity, Logo Design, and Packaging Design crafted with calm, editorial clarity."
+    />
+    <meta property="og:image" content="/og-share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shakti Design — Brand Identity &amp; Packaging Designer" />
+    <meta
+      name="twitter:description"
+      content="Brand Strategy, Brand Identity, Logo Design, and Packaging Design from Andhra Pradesh, India."
+    />
+    <meta name="twitter:image" content="/og-share.png" />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/ttf"
+      crossorigin
+      href="/fonts/Inter-VariableFont_opsz,wght.ttf"
+    />
   </head>
   <body>
-    <noscript>
-      <div style="padding: 40px; font-family: system-ui, sans-serif; max-width: 60ch; margin: 0 auto">
-        <h1>Shakti Design</h1>
-        <p>Ideas with visual force — Branding, Creative Strategy, Visual Identity, Logo Design &amp; Social Media Design.</p>
-        <p>Enable JavaScript to view the interactive studio experience.</p>
-      </div>
-    </noscript>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

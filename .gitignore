@@ -1,16 +1,17 @@
-# Dependencies & build output
+# Dependencies
 node_modules/
-dist/
-.vercel/
 
-# Environment & local logs
+# Build output
+dist/
+.vite/
+
+# Local prompt docs
+Prompt/
+prompt/
+
+# Environment & editor/OS files
 .env
 .env.*
 *.log
-
-# OS files
 .DS_Store
 Thumbs.db
-
-# Local reference repository
-animatation-intro-portfolio/

@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+ * Dual-theme semantic tokens:
+ * - [data-theme="blue"] (default): Strict blue and white editorial palette
+ * - [data-theme="warm"]: Warm white editorial palette with blue-to-peach hero sky
+ */
+:root,
+[data-theme="blue"] {
+  --theme-bg: #FFFFFF;
+  --theme-bg-soft: #F7FAFF;
+  --theme-band: #EAF1FF;
+  --theme-chip-bg: #EAF1FF;
+  --theme-chip-text: #0A1A44;
+  --theme-chip-active-bg: #1D4ED8;
+  --theme-chip-active-text: #FFFFFF;
+  --theme-chip-hover-gradient: linear-gradient(135deg, #0A1A44 0%, #1D4ED8 58%, #2563EB 100%);
+
+  --theme-ink: #0A1A44;
+  --theme-muted: #5B6B8C;
+  --theme-hairline: #DCE6F8;
+
+  --theme-accent: #1D4ED8;
+  --theme-accent-soft: #7DB3FF;
+
+  --theme-sky-top: #4C8DF6;
+  --theme-sky-mid: #7DB3FF;
+  --theme-sky-bottom: #EAF1FF;
+  --theme-sky-cloud: #FFFFFF;
+  --theme-nav-hero-text: #0A1A44;
+  --theme-nav-hero-muted: rgba(10, 26, 68, 0.8);
+  --theme-nav-sticky-bg: rgba(255, 255, 255, 0.92);
+
+  --theme-panel-bg: #0A1A44;
+  --theme-panel-text: #FFFFFF;
+  --theme-panel-muted: #AFC2EC;
+  --theme-focus-ring: #1D4ED8;
+}
+
+[data-theme="warm"] {
+  --theme-bg: #FAFAF8;
+  --theme-bg-soft: #F5F4F0;
+  --theme-band: #F1EFE9;
+  --theme-chip-bg: #EFECE6;
+  --theme-chip-text: #111111;
+  --theme-chip-active-bg: #111111;
+  --theme-chip-active-text: #FAFAF8;
+  --theme-chip-hover-gradient: linear-gradient(135deg, #111111 0%, #2C2A25 58%, #46423A 100%);
+
+  --theme-ink: #111111;
+  --theme-muted: #6B6B66;
+  --theme-hairline: #E6E4DE;
+
+  --theme-accent: #111111;
+  --theme-accent-soft: #7DB3FF;
+
+  --theme-sky-top: #7DB3FF;
+  --theme-sky-mid: #BFD9FC;
+  --theme-sky-bottom: #FFD9B8;
+  --theme-sky-cloud: #FFFDF9;
+  --theme-nav-hero-text: #111111;
+  --theme-nav-hero-muted: rgba(17, 17, 17, 0.8);
+  --theme-nav-sticky-bg: rgba(250, 250, 248, 0.9);
+
+  --theme-panel-bg: #111111;
+  --theme-panel-text: #FAFAF8;
+  --theme-panel-muted: #B6B6AE;
+  --theme-focus-ring: #111111;
+}
+
+@theme inline {
+  --color-bg: var(--theme-bg);
+  --color-bg-soft: var(--theme-bg-soft);
+  --color-band: var(--theme-band);
+  --color-chip-bg: var(--theme-chip-bg);
+  --color-chip-text: var(--theme-chip-text);
+  --color-chip-active-bg: var(--theme-chip-active-bg);
+  --color-chip-active-text: var(--theme-chip-active-text);
+
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-hairline: var(--theme-hairline);
+
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
+
+  --color-sky-top: var(--theme-sky-top);
+  --color-sky-mid: var(--theme-sky-mid);
+  --color-sky-bottom: var(--theme-sky-bottom);
+
+  --color-panel-bg: var(--theme-panel-bg);
+  --color-panel-text: var(--theme-panel-text);
+  --color-panel-muted: var(--theme-panel-muted);
+
+  --font-serif: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--theme-bg);
+    color: var(--theme-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  /* Accessible, high-contrast focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--theme-focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable editorial typography helpers using Inter across display and labels */
+.font-editorial {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.label-mono {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Layered sky surface driven by active theme CSS variables */
+.sky-gradient-surface {
+  background: linear-gradient(
+    180deg,
+    var(--theme-sky-top) 0%,
+    var(--theme-sky-mid) 52%,
+    var(--theme-sky-bottom) 100%
+  );
+}
+
+/* Gliding sky birds: transform + opacity only */
+@keyframes birdGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12vw, 4vh, 0) rotate(-3deg);
+  }
+  10% {
+    opacity: var(--bird-opacity, 0.72);
+  }
+  45% {
+    transform: translate3d(44vw, -3vh, 0) rotate(-1deg);
+  }
+  88% {
+    opacity: var(--bird-opacity, 0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(112vw, -9vh, 0) rotate(-4deg);
+  }
+}
+
+@keyframes birdWingNear {
+  0%, 100% {
+    transform: rotate(-6deg) scaleY(1);
+  }
+  48% {
+    transform: rotate(-4deg) scaleY(-0.62);
+  }
+}
+
+@keyframes birdWingFar {
+  0%, 100% {
+    transform: rotate(2deg) scaleY(0.92);
+  }
+  48% {
+    transform: rotate(0deg) scaleY(-0.52);
+  }
+}
+
+.bird-glide {
+  animation-name: birdGlide;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.bird-wing-near {
+  transform-box: fill-box;
+  transform-origin: 86% 96%;
+  animation: birdWingNear var(--flap-dur, 1.15s) ease-in-out infinite;
+  animation-delay: var(--flap-delay, 0s);
+}
+
+.bird-wing-far {
+  transform-box: fill-box;
+  transform-origin: 88% 96%;
+  animation: birdWingFar var(--flap-dur, 1.15s) ease-in-out infinite;
+  animation-delay: calc(var(--flap-delay, 0s) - 0.08s);
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
