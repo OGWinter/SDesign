@@ -1,4 +1,4 @@
-// Editable copy and project portfolio data for Shakti Design.
+// Editable copy and project portfolio data for Shakti Studio.
 // Update text, stats, contact details, and project entries here without touching components.
 
 export const SERVICES_LIST = [
@@ -10,24 +10,24 @@ export const SERVICES_LIST = [
 
 export const SITE_CONTENT = {
   brand: {
-    wordmark: 'Shakti Design',
+    wordmark: 'Shakti Studio',
     loaderWordmark: 'Shakti.',
     city: 'Andhra Pradesh, India',
     tagline:
       'Graphic designer offering Brand Strategy, Brand Identity, Logo Design and Packaging Design.',
   },
   seo: {
-    title: 'Shakti Design — Brand Identity & Packaging Designer, Andhra Pradesh, India',
+    title: 'Shakti Studio — Brand Identity & Packaging Designer, Andhra Pradesh, India',
     description:
-      'Portfolio of Shakti Design, a graphic designer in Andhra Pradesh, India specializing in Brand Strategy, Brand Identity, Logo Design, and Packaging Design.',
+      'Portfolio of Shakti Studio, a graphic designer in Andhra Pradesh, India specializing in Brand Strategy, Brand Identity, Logo Design, and Packaging Design.',
     ogImage: '/og-share.png',
   },
   nav: {
-    brandLabel: 'Shakti Design',
+    brandLabel: 'Shakti Studio',
     links: [
-      { label: 'Work', href: '/#work', sectionId: 'work' },
-      { label: 'Process', href: '/#process', sectionId: 'process' },
-      { label: 'About', href: '/#about', sectionId: 'about' },
+      { label: 'Brand Worlds', href: '/#work', sectionId: 'work' },
+      { label: 'Services', href: '/#process', sectionId: 'process' },
+      { label: 'Who i’m', href: '/#about', sectionId: 'about' },
     ],
     contactCta: {
       label: 'Contact',
@@ -36,11 +36,11 @@ export const SITE_CONTENT = {
     },
   },
   hero: {
-    statementPrefix: 'I design brands with strength and clarity, from strategy to shelf.',
-    links: {
-      brandIdentity: { label: 'Brand Identity', filter: 'Brand Identity' },
-      packaging: { label: 'Packaging', filter: 'Packaging Design' },
-      contact: { label: "let's talk", href: '#contact' },
+    statement: {
+      leadBoldItalic: 'Creating brands',
+      middle: ' that feel fresh today and ',
+      accentBoldItalic: 'timeless',
+      suffix: ' tomorrow.',
     },
     // Leave value empty ('') to hide an individual stat automatically.
     stats: [
@@ -50,8 +50,8 @@ export const SITE_CONTENT = {
     ],
   },
   work: {
-    headingStart: 'Selected',
-    headingItalic: 'Work',
+    headingStart: '',
+    headingItalic: 'Brand Worlds',
     filters: ['All', ...SERVICES_LIST],
   },
   services: {
@@ -88,13 +88,13 @@ export const SITE_CONTENT = {
   },
   about: {
     eyebrow: 'About',
-    name: 'Gnana Kumar',
-    role: 'Brand & Packaging Designer',
-    cardLabel: 'Shakti Design  /  Portrait',
-    bio: 'Shakti Design is an independent graphic design practice based in Andhra Pradesh, India, focused on calm, enduring brand identities and thoughtful packaging systems.',
+    name: 'Gnana kumar',
+    role: 'creative director',
+    cardLabel: 'Shakti Studio  /  Portrait',
+    bio: 'Shakti Studio is an independent graphic design practice based in Andhra Pradesh, India, focused on calm, enduring brand identities and thoughtful packaging systems.',
     portrait: {
       src: '/portrait.webp',
-      alt: 'Portrait of Gnana Kumar, founder of Shakti Design',
+      alt: 'Portrait of Gnana Kumar, founder of Shakti Studio',
       width: 972,
       height: 972,
     },
@@ -103,7 +103,6 @@ export const SITE_CONTENT = {
       { label: 'Based in', value: 'Andhra Pradesh, India' },
       { label: 'Practice', value: 'Brand & Packaging Design' },
       { label: 'Disciplines', value: 'Strategy · Identity · Logo · Packaging' },
-      { label: 'Availability', value: 'Open for select projects' },
     ],
   },
   contact: {
@@ -111,17 +110,18 @@ export const SITE_CONTENT = {
     headlineItalic: "Let's talk.",
     email: 'gnanakumar710@gmail.com',
     whatsappUrl: 'https://wa.me/', // Replace with your WhatsApp link, e.g. 'https://wa.me/91XXXXXXXXXX'
-    whatsappLabel: 'Message on WhatsApp',
+    whatsappLabel: 'WhatsApp',
     socials: [
       {
         label: 'Instagram',
         href: 'https://www.instagram.com/shaktidesigner?lqvp=NTN3cXgyaXB2M2w4',
+        featured: true,
       },
       { label: 'Behance', href: 'https://behance.net' },
     ],
   },
   footer: {
-    wordmark: 'Shakti Design',
+    wordmark: 'Shakti Studio',
     copyright: '© 2026',
     backToTopLabel: 'Back to top',
   },

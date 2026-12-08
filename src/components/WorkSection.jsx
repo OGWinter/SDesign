@@ -113,8 +113,8 @@ export default function WorkSection({
           id="work-heading"
           className="font-editorial text-4xl text-ink sm:text-5xl lg:text-6xl"
         >
-          {SITE_CONTENT.work.headingStart}{' '}
-          <span className="italic">{SITE_CONTENT.work.headingItalic}</span>
+          {SITE_CONTENT.work.headingStart && `${SITE_CONTENT.work.headingStart} `}
+          <span className="font-bold italic">{SITE_CONTENT.work.headingItalic}</span>
         </h2>
         <span className="label-mono text-xs text-muted">{countLabel}</span>
       </div>

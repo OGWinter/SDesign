@@ -86,9 +86,9 @@ export default function AboutSection() {
 
               <div>
                 <p className="font-editorial text-2xl text-ink sm:text-3xl">
-                  {name}
+                  <span className="font-bold">{name}</span>
                 </p>
-                <p className="label-mono mt-1 text-[10px] text-muted">
+                <p className="mt-1 text-sm font-normal text-muted sm:text-base">
                   {role}
                 </p>
               </div>
@@ -149,7 +149,7 @@ export default function AboutSection() {
           {/* Facts in Small Mono Labels */}
           <dl
             data-about-reveal
-            className="mt-10 grid grid-cols-1 gap-6 border-t border-hairline pt-7 sm:grid-cols-2"
+            className="mt-10 grid grid-cols-1 gap-6 border-t border-hairline pt-7 sm:grid-cols-3"
           >
             {facts.map((fact) => (
               <div key={fact.label}>

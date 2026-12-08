@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * Shakti Design circular S-mark vector logo.
+ * Shakti Studio circular S-mark vector logo.
  * Uses a per-instance clipPath ID so multiple marks on the same page stay valid.
  */
 export default function ShaktiLogo({ className = 'h-7 w-7' }) {

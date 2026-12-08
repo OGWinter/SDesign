@@ -96,23 +96,6 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
     [clearPendingReplay, lenisRef]
   );
 
-  const jumpToSection = useCallback(
-    (sectionId, filterCategory = null) => {
-      if (filterCategory) {
-        setSelectedCategory(filterCategory);
-      }
-      const target = document.getElementById(sectionId);
-      if (!target) return;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (lenisRef?.current && !prefersReduced) {
-        lenisRef.current.scrollTo(target, { offset: -24 });
-      } else {
-        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
-      }
-    },
-    [lenisRef]
-  );
-
   return (
     <>
       <main>
@@ -159,41 +142,11 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
                 : 'translate3d(0, 26px, 0)',
             }}
           >
-            <h1 className="font-editorial max-w-3xl text-3xl text-ink sm:text-4xl lg:text-[2.75rem]">
-              I design brands with strength and clarity, from strategy to shelf—across{' '}
-              <a
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  jumpToSection('work', SITE_CONTENT.hero.links.brandIdentity.filter);
-                }}
-                className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors"
-              >
-                {SITE_CONTENT.hero.links.brandIdentity.label}
-              </a>{' '}
-              and{' '}
-              <a
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  jumpToSection('work', SITE_CONTENT.hero.links.packaging.filter);
-                }}
-                className="underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors"
-              >
-                {SITE_CONTENT.hero.links.packaging.label}
-              </a>
-              . When you&apos;re ready,{' '}
-              <a
-                href={SITE_CONTENT.hero.links.contact.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  jumpToSection('contact');
-                }}
-                className="italic underline decoration-accent decoration-2 underline-offset-4 hover:text-accent transition-colors"
-              >
-                {SITE_CONTENT.hero.links.contact.label}
-              </a>
-              .
+            <h1 className="font-editorial max-w-2xl text-3xl text-ink sm:text-4xl lg:text-[2.75rem]">
+              <span className="font-bold italic">{SITE_CONTENT.hero.statement.leadBoldItalic}</span>
+              {SITE_CONTENT.hero.statement.middle}
+              <span className="font-bold italic">{SITE_CONTENT.hero.statement.accentBoldItalic}</span>
+              {SITE_CONTENT.hero.statement.suffix}
             </h1>
 
             {visibleStats.length > 0 && (

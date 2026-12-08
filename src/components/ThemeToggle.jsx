@@ -1,5 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
+  BG_COLORS,
+  ENABLE_BG_COLOR_TOGGLE,
   ENABLE_LOADER_TOGGLE,
   ENABLE_THEME_TOGGLE,
   SKY_THEMES,
@@ -7,16 +9,26 @@ import {
 import { useTheme } from '../context/ThemeContext';
 
 export default function ThemeToggle({ hiddenForLoader = false }) {
-  const { theme, toggleTheme, loaderVariant, playLoaderVariant } = useTheme();
+  const {
+    theme,
+    toggleTheme,
+    bgColor,
+    setBgColor,
+    cycleBgColor,
+    loaderVariant,
+    playLoaderVariant,
+  } = useTheme();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  if (!ENABLE_THEME_TOGGLE && !ENABLE_LOADER_TOGGLE) {
+  if (!ENABLE_THEME_TOGGLE && !ENABLE_LOADER_TOGGLE && !ENABLE_BG_COLOR_TOGGLE) {
     return null;
   }
 
   const nextTheme = theme === 'blue' ? 'warm' : 'blue';
   const currentMeta = SKY_THEMES[theme];
+  const activeBgMeta = BG_COLORS.find((option) => option.id === bgColor) || BG_COLORS[0];
+  const activeBgHex = activeBgMeta.hex ?? (theme === 'blue' ? '#FFFFFF' : '#FAFAF8');
 
   const handleLoaderPick = (variant) => {
     window.scrollTo(0, 0);
@@ -66,6 +78,56 @@ export default function ThemeToggle({ hiddenForLoader = false }) {
               </button>
             );
           })}
+        </div>
+      )}
+
+      {ENABLE_BG_COLOR_TOGGLE && (
+        <div
+          role="group"
+          aria-label="Background color preview switcher"
+          className="flex items-center gap-1.5 rounded-full border border-hairline bg-bg/95 p-1 shadow-sm backdrop-blur-md"
+        >
+          <button
+            type="button"
+            tabIndex={hiddenForLoader ? -1 : undefined}
+            onClick={cycleBgColor}
+            aria-label={`Toggle background color. Current: ${activeBgMeta.label} (${activeBgHex})`}
+            className="label-mono flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-1 text-[10px] text-ink transition-colors hover:bg-chip-bg"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-block h-2.5 w-2.5 rounded-full border border-ink/25"
+              style={{ backgroundColor: activeBgHex }}
+            />
+            <span>Bg: {activeBgHex}</span>
+          </button>
+          <div className="flex items-center gap-1 pr-1.5">
+            {BG_COLORS.filter((option) => option.id !== 'default').map((option) => {
+              const isActive =
+                bgColor === option.id ||
+                (bgColor === 'default' &&
+                  ((theme === 'blue' && option.id === 'white') ||
+                    (theme === 'warm' && option.id === 'ivory')));
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  tabIndex={hiddenForLoader ? -1 : undefined}
+                  aria-pressed={isActive}
+                  aria-label={`Set background color to ${option.label} (${option.hex})`}
+                  title={`${option.label} (${option.hex})`}
+                  onClick={() => setBgColor(bgColor === option.id ? 'default' : option.id)}
+                  className={[
+                    'h-4 w-4 cursor-pointer rounded-full border transition-transform hover:scale-110',
+                    isActive
+                      ? 'scale-110 border-ink ring-2 ring-ink/30'
+                      : 'border-ink/25',
+                  ].join(' ')}
+                  style={{ backgroundColor: option.hex }}
+                />
+              );
+            })}
+          </div>
         </div>
       )}
 

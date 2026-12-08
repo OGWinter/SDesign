@@ -1,5 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
+  BG_COLORS,
+  BG_COLOR_STORAGE_KEY,
+  DEFAULT_BG_COLOR,
   DEFAULT_THEME,
   LOADER_VARIANT,
   LOADER_VARIANT_STORAGE_KEY,
@@ -40,6 +43,18 @@ export function ThemeProvider({ children }) {
     return DEFAULT_THEME;
   });
 
+  const [bgColor, setBgColor] = useState(() => {
+    try {
+      const saved = localStorage.getItem(BG_COLOR_STORAGE_KEY);
+      if (BG_COLORS.some((option) => option.id === saved)) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return DEFAULT_BG_COLOR;
+  });
+
   const [loaderVariant, setLoaderVariant] = useState(resolveInitialLoaderVariant);
   const [replayCount, setReplayCount] = useState(0);
   const pendingReplayRef = useRef(false);
@@ -54,6 +69,19 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   useEffect(() => {
+    if (bgColor && bgColor !== 'default') {
+      document.documentElement.setAttribute('data-bg', bgColor);
+    } else {
+      document.documentElement.removeAttribute('data-bg');
+    }
+    try {
+      localStorage.setItem(BG_COLOR_STORAGE_KEY, bgColor);
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [bgColor]);
+
+  useEffect(() => {
     try {
       localStorage.setItem(LOADER_VARIANT_STORAGE_KEY, loaderVariant);
     } catch {
@@ -63,6 +91,14 @@ export function ThemeProvider({ children }) {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'blue' ? 'warm' : 'blue'));
+  }, []);
+
+  const cycleBgColor = useCallback(() => {
+    setBgColor((prev) => {
+      const currentIndex = BG_COLORS.findIndex((option) => option.id === prev);
+      const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % BG_COLORS.length : 1;
+      return BG_COLORS[nextIndex].id;
+    });
   }, []);
 
   const playLoaderVariant = useCallback((nextVariant) => {
@@ -87,6 +123,9 @@ export function ThemeProvider({ children }) {
         theme,
         setTheme,
         toggleTheme,
+        bgColor,
+        setBgColor,
+        cycleBgColor,
         skyTheme: SKY_THEMES[theme] || SKY_THEMES.blue,
         loaderVariant,
         replayCount,

@@ -1,12 +1,23 @@
-// Central configuration for Shakti Design portfolio.
+// Central configuration for Shakti Studio portfolio.
 // Tweak layout geometry, animation timings, loader variant, and theme colours here.
 
 export const LOADER_VARIANT = 'arch'; // 'arch' | 'ring'
 export const DEFAULT_THEME = 'blue'; // 'blue' | 'warm'
 export const ENABLE_THEME_TOGGLE = true;
+export const ENABLE_BG_COLOR_TOGGLE = true;
 export const ENABLE_LOADER_TOGGLE = true;
 export const THEME_STORAGE_KEY = 'shakti_theme_preference';
+export const BG_COLOR_STORAGE_KEY = 'shakti_bg_color_preference';
+export const DEFAULT_BG_COLOR = 'default';
 export const LOADER_VARIANT_STORAGE_KEY = 'shakti_loader_variant';
+
+export const BG_COLORS = [
+  { id: 'default', label: 'Default', hex: null },
+  { id: 'peach', label: 'Warm Peach', hex: '#FBE4D6' },
+  { id: 'sky', label: 'Soft Sky', hex: '#EAF1FF' },
+  { id: 'ivory', label: 'Warm Ivory', hex: '#FAFAF8' },
+  { id: 'white', label: 'Pure White', hex: '#FFFFFF' },
+];
 
 export const GALLERY_CONFIG = {
   cardCount: {

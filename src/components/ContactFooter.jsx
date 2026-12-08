@@ -1,5 +1,5 @@
 import { SITE_CONTENT } from '../data/content';
-import ShaktiLogo from './ShaktiLogo';
+import ShaktiLockup from './ShaktiLockup';
 
 export default function ContactFooter({ lenisRef }) {
   const { contact, footer } = SITE_CONTENT;
@@ -45,44 +45,57 @@ export default function ContactFooter({ lenisRef }) {
             {contact.email}
           </a>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-6">
             {contact.whatsappUrl && (
               <a
                 href={contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="label-mono inline-flex items-center gap-2 rounded-full bg-panel-text px-5 py-3 text-[11px] font-medium text-panel-bg transition-transform hover:-translate-y-0.5"
+                className="label-mono group relative inline-flex items-center py-1 text-xs text-panel-muted transition-colors hover:text-panel-text"
               >
-                {contact.whatsappLabel} <span aria-hidden="true">↗</span>
+                <span>{contact.whatsappLabel}</span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-panel-text opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100"
+                />
               </a>
             )}
 
-            <div className="flex items-center gap-5 pl-1">
-              {contact.socials.map((social) => (
+            {contact.socials.map((social) =>
+              social.featured ? (
                 <a
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="label-mono group relative inline-flex items-center gap-1 py-1 text-xs text-panel-muted transition-colors hover:text-panel-text"
+                  className="label-mono inline-flex items-center rounded-full bg-panel-text px-5 py-2.5 text-xs font-medium text-panel-bg transition-transform hover:-translate-y-0.5"
+                >
+                  {social.label}
+                </a>
+              ) : (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label-mono group relative inline-flex items-center py-1 text-xs text-panel-muted transition-colors hover:text-panel-text"
                 >
                   <span>{social.label}</span>
-                  <span aria-hidden="true">↗</span>
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-panel-text opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 group-hover:opacity-100"
                   />
                 </a>
-              ))}
-            </div>
+              )
+            )}
           </div>
         </div>
 
         {/* Footer Bottom Bar */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-panel-muted">
-          <span className="inline-flex items-center gap-2.5 font-editorial text-lg text-panel-text">
-            <ShaktiLogo className="h-6 w-6 shrink-0 ring-1 ring-white/25" />
-            <span>{footer.wordmark}</span>
+          <span className="inline-flex items-center text-panel-text">
+            <ShaktiLockup className="h-12 w-auto sm:h-16" />
+            <span className="sr-only">{footer.wordmark}</span>
           </span>
           <span className="label-mono text-[11px]">{footer.copyright}</span>
           <a

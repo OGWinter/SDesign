@@ -19,7 +19,7 @@ import {
   getLoaderDriftDeg,
 } from '../utils/loaderChoreography';
 import { preloadImages } from '../utils/preloadImages';
-import ShaktiLogo from './ShaktiLogo';
+import ShaktiLockup from './ShaktiLockup';
 import SkyBackdrop from './SkyBackdrop';
 import SlotCounter from './SlotCounter';
 
@@ -411,7 +411,7 @@ export default function Loader({
   return (
     <div
       ref={rootRef}
-      aria-label="Loading Shakti Design portfolio"
+      aria-label="Loading Shakti Studio portfolio"
       className="fixed inset-0 z-[60] overflow-hidden"
     >
       {/* Upper sky backdrop matching #hero-sky exactly */}
@@ -507,11 +507,9 @@ export default function Loader({
         className="pointer-events-none relative z-30 flex h-full w-full flex-col justify-between p-5 sm:p-8 lg:p-10"
       >
         <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <ShaktiLogo className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
-            <span className="font-editorial text-2xl text-ink sm:text-3xl">
-              {SITE_CONTENT.brand.loaderWordmark}
-            </span>
+          <div className="flex items-center">
+            <ShaktiLockup className="h-12 w-auto text-ink sm:h-16" />
+            <span className="sr-only">{SITE_CONTENT.brand.loaderWordmark}</span>
           </div>
           <SlotCounter ref={counterRef} label="LOADING WORK" />
         </div>

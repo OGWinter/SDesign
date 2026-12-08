@@ -132,7 +132,7 @@ export default function Navbar({ lenisRef, hiddenForLoader = false }) {
           aria-label="Primary navigation"
           className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10"
         >
-          {/* Left: Logo + Wordmark */}
+          {/* Left: Circular S-mark + Brand Name */}
           <Link
             to="/"
             onClick={handleBrandClick}
