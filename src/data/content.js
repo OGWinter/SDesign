@@ -94,9 +94,9 @@ export const SITE_CONTENT = {
     bio: 'Shakti Studio is an independent graphic design practice based in Andhra Pradesh, India, focused on calm, enduring brand identities and thoughtful packaging systems.',
     portrait: {
       src: '/portrait.webp',
-      alt: 'Portrait of Gnana Kumar, founder of Shakti Studio',
-      width: 972,
-      height: 972,
+      alt: 'Portrait of Gnana kumar, creative director at Shakti Studio',
+      width: 800,
+      height: 800,
     },
     tools: ['Photoshop', 'Illustrator', 'Figma', 'InDesign', 'After Effects'],
     facts: [

@@ -9,6 +9,7 @@ export default function ShaktiLockup({ className = 'h-10 w-auto sm:h-11' }) {
       aria-hidden="true"
       viewBox="0 0 535 212"
       fill="currentColor"
+      shapeRendering="geometricPrecision"
       className={className}
     >
       <path

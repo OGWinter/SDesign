@@ -508,7 +508,7 @@ export default function Loader({
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center">
-            <ShaktiLockup className="h-12 w-auto text-ink sm:h-16" />
+            <ShaktiLockup className="h-14 w-auto text-ink sm:h-20 lg:h-24" />
             <span className="sr-only">{SITE_CONTENT.brand.loaderWordmark}</span>
           </div>
           <SlotCounter ref={counterRef} label="LOADING WORK" />

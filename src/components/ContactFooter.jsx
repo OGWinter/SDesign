@@ -1,5 +1,4 @@
 import { SITE_CONTENT } from '../data/content';
-import ShaktiLockup from './ShaktiLockup';
 
 export default function ContactFooter({ lenisRef }) {
   const { contact, footer } = SITE_CONTENT;
@@ -92,11 +91,16 @@ export default function ContactFooter({ lenisRef }) {
         </div>
 
         {/* Footer Bottom Bar */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-panel-muted">
-          <span className="inline-flex items-center text-panel-text">
-            <ShaktiLockup className="h-12 w-auto sm:h-16" />
-            <span className="sr-only">{footer.wordmark}</span>
-          </span>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 text-xs text-panel-muted">
+          <img
+            src="/shakti-logo.png"
+            alt={`${footer.wordmark} — where design meets power`}
+            width={535}
+            height={212}
+            loading="lazy"
+            decoding="async"
+            className="h-20 w-auto select-none object-contain sm:h-24 lg:h-28"
+          />
           <span className="label-mono text-[11px]">{footer.copyright}</span>
           <a
             href="#hero"

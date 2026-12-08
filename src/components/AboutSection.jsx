@@ -60,11 +60,13 @@ export default function AboutSection() {
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Left: Framed Editorial Portrait Card */}
         <div data-about-reveal className="lg:col-span-5">
-          <div className="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl border border-hairline bg-bg-soft p-3.5 sm:p-4 lg:mx-0">
-            <div className="flex h-full w-full flex-col justify-between rounded-xl border border-hairline p-4 sm:p-6">
-              <p className="label-mono text-[10px] text-muted">{cardLabel}</p>
+          <div className="mx-auto aspect-[4/5] w-full max-w-md rounded-2xl border border-hairline bg-bg-soft p-3 sm:p-4 lg:mx-0">
+            <div className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-hairline">
+              <p className="label-mono shrink-0 border-b border-hairline px-4 py-2.5 text-[10px] text-muted sm:px-5 sm:py-3">
+                {cardLabel}
+              </p>
 
-              <div className="mx-auto aspect-square w-[68%] max-w-[260px] overflow-hidden rounded-full border border-hairline bg-band">
+              <div className="relative min-h-0 w-full flex-1 overflow-hidden bg-band">
                 {portrait.src ? (
                   <img
                     src={portrait.src}
@@ -73,7 +75,7 @@ export default function AboutSection() {
                     height={portrait.height}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-center"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center p-6 text-center">
@@ -84,7 +86,7 @@ export default function AboutSection() {
                 )}
               </div>
 
-              <div>
+              <div className="shrink-0 border-t border-hairline px-4 py-3 sm:px-5 sm:py-3.5">
                 <p className="font-editorial text-2xl text-ink sm:text-3xl">
                   <span className="font-bold">{name}</span>
                 </p>
