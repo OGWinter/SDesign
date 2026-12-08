@@ -22,7 +22,7 @@ export default function ContactFooter({ lenisRef }) {
     <footer
       id="contact"
       aria-labelledby="contact-heading"
-      className="rounded-t-[2.25rem] bg-panel-bg px-4 pt-16 pb-20 text-panel-text sm:rounded-t-[3rem] sm:px-6 sm:pt-24 sm:pb-24 lg:px-10 [&_*]:focus-visible:outline-white"
+      className="rounded-t-[2.25rem] bg-panel-bg px-4 pt-16 pb-28 text-panel-text sm:rounded-t-[3rem] sm:px-6 sm:pt-24 sm:pb-24 lg:px-10 [&_*]:focus-visible:outline-white"
     >
       <div className="mx-auto max-w-7xl">
         <p className="label-mono text-xs text-panel-muted">Contact</p>

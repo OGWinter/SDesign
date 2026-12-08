@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ThemeToggle from './components/ThemeToggle';
 import { ThemeProvider } from './context/ThemeContext';
 import { useLenis } from './hooks/useLenis';
 import HomePage from './pages/HomePage';
-import WorkDetailPage from './pages/WorkDetailPage';
+
+const WorkDetailPage = lazy(() => import('./pages/WorkDetailPage'));
 
 function AppShell() {
   const lenisRef = useLenis();
@@ -49,7 +50,11 @@ function AppShell() {
         />
         <Route
           path="/work/:slug"
-          element={<WorkDetailPage lenisRef={lenisRef} />}
+          element={
+            <Suspense fallback={<div className="min-h-screen bg-bg" />}>
+              <WorkDetailPage lenisRef={lenisRef} />
+            </Suspense>
+          }
         />
         <Route
           path="*"

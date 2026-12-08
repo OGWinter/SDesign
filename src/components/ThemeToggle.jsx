@@ -42,7 +42,7 @@ export default function ThemeToggle({ hiddenForLoader = false }) {
     <div
       aria-hidden={hiddenForLoader}
       className={[
-        'fixed bottom-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:bottom-4 sm:right-4',
+        'fixed bottom-3 left-3 right-3 z-50 flex flex-wrap items-center justify-end gap-2 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:bottom-4 sm:left-auto sm:right-4',
         hiddenForLoader
           ? 'pointer-events-none opacity-0 translate-y-3'
           : 'opacity-100 translate-y-0',

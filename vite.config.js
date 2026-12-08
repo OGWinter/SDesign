@@ -13,4 +13,14 @@ export default defineConfig({
   define: {
     __HAS_SKY_WEBP__: JSON.stringify(hasSkyWebp),
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-motion': ['gsap', 'lenis'],
+        },
+      },
+    },
+  },
 });

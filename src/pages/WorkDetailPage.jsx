@@ -79,46 +79,52 @@ export default function WorkDetailPage({ lenisRef }) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 pt-24 pb-20 sm:px-6 lg:px-10">
-      {/* Small "Back" link with curled arrow that stretches into a long arrow on hover */}
+      {/* Back pill with smooth fill sweep and continuous left-gliding arrow */}
       <Link
         to="/#work"
-        className="group inline-flex items-center gap-3 py-1 text-ink hover:text-accent transition-colors"
+        className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full border border-hairline bg-bg-soft px-4 py-2 text-ink transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-x-1 active:scale-[0.98]"
       >
-        <svg
+        <span
           aria-hidden="true"
-          viewBox="0 0 56 20"
-          fill="none"
-          className="h-5 w-14 overflow-visible"
+          style={{ backgroundImage: 'var(--theme-chip-hover-gradient)' }}
+          className="pointer-events-none absolute inset-0 translate-y-full rounded-full opacity-0 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
+        />
+
+        <span
+          aria-hidden="true"
+          className="relative z-10 flex h-4 w-5 items-center overflow-hidden"
         >
-          <path
-            d="M8 4L2 10L8 16"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="transition-transform duration-300 ease-out group-hover:-translate-x-1"
-          />
-          <line
-            x1="2"
-            y1="10"
-            x2="52"
-            y2="10"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            style={{ transformOrigin: '2px 10px' }}
-            className="scale-x-[0.38] transition-transform duration-300 ease-out group-hover:-translate-x-1 group-hover:scale-x-100"
-          />
-          <path
-            d="M21 10C26 10 29 4 23.5 3.5C19.5 3.1 18.5 7.5 21.5 9.2"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            style={{ transformOrigin: '22px 8px' }}
-            className="opacity-100 scale-100 transition-[opacity,transform] duration-200 ease-out group-hover:opacity-0 group-hover:scale-75"
-          />
-        </svg>
-        <span className="label-mono text-xs">Back</span>
+          <svg
+            viewBox="0 0 20 16"
+            fill="none"
+            className="h-4 w-5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-5"
+          >
+            <path
+              d="M7.5 3L2.5 8L7.5 13M3 8H17.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 20 16"
+            fill="none"
+            className="absolute inset-0 h-4 w-5 shrink-0 translate-x-5 text-chip-active-text transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0"
+          >
+            <path
+              d="M7.5 3L2.5 8L7.5 13M3 8H17.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+
+        <span className="label-mono relative z-10 text-xs transition-colors duration-300 group-hover:text-chip-active-text">
+          Back
+        </span>
       </Link>
 
       {/* Project Title & Metadata */}
