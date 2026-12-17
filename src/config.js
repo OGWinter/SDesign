@@ -72,6 +72,7 @@ export const LOADER_TIMINGS = {
   minPreloadMs: 3500,
   totalDurationMs: 6000,
   reducedMotionFadeMs: 1000,
+  playOnReload: true,
   sessionStorageKey: 'shakti_loader_seen',
   arch: {
     firstCardDropEnd: 1.0,

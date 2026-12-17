@@ -23,6 +23,8 @@ import ShaktiLockup from './ShaktiLockup';
 import SkyBackdrop from './SkyBackdrop';
 import SlotCounter from './SlotCounter';
 
+let hasCompletedLoaderInPage = false;
+
 function resolveActiveVariant() {
   if (typeof window !== 'undefined') {
     const param = new URLSearchParams(window.location.search).get('loader');
@@ -41,6 +43,9 @@ export function shouldSkipLoaderInSession() {
   }
   if (window.location.hash) {
     return true;
+  }
+  if (LOADER_TIMINGS.playOnReload) {
+    return hasCompletedLoaderInPage;
   }
   try {
     return sessionStorage.getItem(LOADER_TIMINGS.sessionStorageKey) === '1';
@@ -106,6 +111,7 @@ export default function Loader({
     const finishLoader = (handoff = { rotationOffsetDeg: 0, velocityPerFrame: 0 }) => {
       if (completedRef.current) return;
       completedRef.current = true;
+      hasCompletedLoaderInPage = true;
       try {
         sessionStorage.setItem(LOADER_TIMINGS.sessionStorageKey, '1');
       } catch {
