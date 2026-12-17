@@ -16,6 +16,7 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
   const heroSkyRef = useRef(null);
   const heroGalleryRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [statementView, setStatementView] = useState('spotlight'); // 'spotlight' | 'older'
 
   const [showLoader, setShowLoader] = useState(
     () => consumePendingReplay() || !shouldSkipLoaderInSession()
@@ -96,6 +97,20 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
     [clearPendingReplay, lenisRef]
   );
 
+  const scrollToSection = useCallback(
+    (sectionId) => {
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (lenisRef?.current && !prefersReduced) {
+        lenisRef.current.scrollTo(target, { offset: -24 });
+      } else {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    },
+    [lenisRef]
+  );
+
   return (
     <>
       <main>
@@ -132,9 +147,23 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
         </div>
 
         {/* Hero Statement Band */}
-        <div className="border-b border-hairline bg-bg px-4 py-10 sm:px-6 sm:py-14 lg:px-10">
+        <div
+          className={[
+            'relative overflow-hidden border-b border-hairline bg-bg px-4 sm:px-6 lg:px-10',
+            statementView === 'spotlight'
+              ? 'py-14 sm:py-20 lg:py-24'
+              : 'py-10 sm:py-14',
+          ].join(' ')}
+        >
+          {statementView === 'spotlight' && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full border-[24px] border-[#FA7F50] sm:-top-14 sm:-right-14 sm:h-56 sm:w-56 sm:border-[32px]"
+            />
+          )}
+
           <div
-            className="mx-auto flex max-w-7xl flex-col justify-between gap-8 transition-[opacity,transform] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] lg:flex-row lg:items-end"
+            className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-8 transition-[opacity,transform] duration-[950ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] lg:flex-row lg:items-end"
             style={{
               opacity: contentRevealed ? 1 : 0,
               transform: contentRevealed
@@ -142,23 +171,97 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
                 : 'translate3d(0, 26px, 0)',
             }}
           >
-            <h1 className="font-editorial max-w-2xl text-3xl text-ink sm:text-4xl lg:text-[2.75rem]">
-              <span className="font-bold italic">{SITE_CONTENT.hero.statement.leadBoldItalic}</span>
-              {SITE_CONTENT.hero.statement.middle}
-              <span className="font-bold italic">{SITE_CONTENT.hero.statement.accentBoldItalic}</span>
-              {SITE_CONTENT.hero.statement.suffix}
-            </h1>
+            <div>
+              <h1
+                className={
+                  statementView === 'spotlight'
+                    ? 'max-w-2xl text-4xl font-normal leading-[1.04] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[4rem]'
+                    : 'font-editorial max-w-2xl text-3xl text-ink sm:text-4xl lg:text-[2.75rem]'
+                }
+              >
+                <span className="font-bold italic">
+                  {SITE_CONTENT.hero.statement.leadBoldItalic}
+                </span>
+                {SITE_CONTENT.hero.statement.middle}
+                <span className="font-bold italic">
+                  {SITE_CONTENT.hero.statement.accentBoldItalic}
+                </span>
+                {SITE_CONTENT.hero.statement.suffix}
+              </h1>
 
-            {visibleStats.length > 0 && (
-              <dl className="flex flex-wrap gap-8">
-                {visibleStats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="label-mono text-[11px] text-muted">{stat.label}</dt>
-                    <dd className="mt-1 text-xl font-medium text-ink">{stat.value}</dd>
+              {statementView === 'spotlight' && (
+                <>
+                  <p className="mt-6 max-w-md text-sm leading-relaxed text-ink/80 sm:text-[15px]">
+                    {SITE_CONTENT.hero.subcopy}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={`#${SITE_CONTENT.hero.ctas.primary.sectionId}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(SITE_CONTENT.hero.ctas.primary.sectionId);
+                      }}
+                      className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-xs font-semibold text-bg transition-transform hover:-translate-y-0.5"
+                    >
+                      {SITE_CONTENT.hero.ctas.primary.label}
+                    </a>
+                    <a
+                      href={`#${SITE_CONTENT.hero.ctas.secondary.sectionId}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollToSection(SITE_CONTENT.hero.ctas.secondary.sectionId);
+                      }}
+                      className="inline-flex items-center rounded-full border border-ink/40 px-6 py-3 text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-ink/5"
+                    >
+                      {SITE_CONTENT.hero.ctas.secondary.label}
+                    </a>
                   </div>
-                ))}
-              </dl>
-            )}
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-col items-start gap-6 lg:items-end">
+              {visibleStats.length > 0 && (
+                <dl className="flex flex-wrap gap-8">
+                  {visibleStats.map((stat) => (
+                    <div key={stat.label}>
+                      <dt className="label-mono text-[11px] text-muted">{stat.label}</dt>
+                      <dd className="mt-1 text-xl font-medium text-ink">{stat.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+
+              <div
+                role="group"
+                aria-label="Hero statement style toggle"
+                className="inline-flex items-center gap-1 rounded-full border border-hairline bg-bg-soft p-1"
+              >
+                {[
+                  { id: 'spotlight', label: 'Spotlight' },
+                  { id: 'older', label: 'Older' },
+                ].map((option) => {
+                  const active = statementView === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setStatementView(option.id)}
+                      className={[
+                        'label-mono cursor-pointer rounded-full px-3 py-1.5 text-[10px] transition-colors',
+                        active
+                          ? 'bg-chip-active-bg text-chip-active-text'
+                          : 'text-ink hover:bg-chip-bg',
+                      ].join(' ')}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>

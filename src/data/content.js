@@ -42,6 +42,12 @@ export const SITE_CONTENT = {
       accentBoldItalic: 'timeless',
       suffix: ' tomorrow.',
     },
+    subcopy:
+      'I design identities, logos and packaging for businesses that want to be remembered. Every project starts with listening and ends with a brand you can grow into.',
+    ctas: {
+      primary: { label: 'See my work', sectionId: 'work' },
+      secondary: { label: 'Start a project', sectionId: 'contact' },
+    },
     // Leave value empty ('') to hide an individual stat automatically.
     stats: [
       { value: '', label: 'projects' },
@@ -52,6 +58,15 @@ export const SITE_CONTENT = {
   work: {
     headingStart: '',
     headingItalic: 'Brand Worlds',
+    worldsHeadlineLead: 'Creating brands that feel fresh today and timeless tomorrow.',
+    worldsIntro:
+      'A great brand is more than a logo. It is the colour you remember, the voice you recognise and the package you want to keep. Here are eight worlds, each built from one clear idea.',
+    ctaCard: {
+      headline: 'Your brand could be the next world.',
+      description:
+        "Tell me what you're building, and we'll shape how it looks, sounds and feels.",
+      buttonLabel: 'Start a project',
+    },
     filters: ['All', ...SERVICES_LIST],
   },
   services: {
