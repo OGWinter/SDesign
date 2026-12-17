@@ -31,8 +31,8 @@ export default function ContactFooter({ lenisRef }) {
           id="contact-heading"
           className="font-editorial mt-4 max-w-3xl text-4xl sm:text-6xl lg:text-7xl"
         >
-          {contact.headlineStart}{' '}
-          <span className="italic">{contact.headlineItalic}</span>
+          <span className="block font-bold">{contact.headlineStart}</span>
+          <span className="block font-bold">{contact.headlineItalic}</span>
         </h2>
 
         {/* Big Email Link + WhatsApp + Socials */}

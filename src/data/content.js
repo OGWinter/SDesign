@@ -106,8 +106,8 @@ export const SITE_CONTENT = {
     ],
   },
   contact: {
-    headlineStart: 'Have a brand in mind?',
-    headlineItalic: "Let's talk.",
+    headlineStart: "Let's turn ideas",
+    headlineItalic: 'into identity',
     email: 'gnanakumar710@gmail.com',
     whatsappUrl: 'https://wa.me/', // Replace with your WhatsApp link, e.g. 'https://wa.me/91XXXXXXXXXX'
     whatsappLabel: 'WhatsApp',
