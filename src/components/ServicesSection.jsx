@@ -100,6 +100,7 @@ export default function ServicesSection() {
             clearProps: 'transform',
           }
         );
+        ScrollTrigger.refresh();
         return;
       }
 

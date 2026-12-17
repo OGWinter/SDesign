@@ -1,16 +1,22 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AboutSection from '../components/AboutSection';
 import ContactFooter from '../components/ContactFooter';
 import DriftingPetals from '../components/DriftingPetals';
 import HeroGallery from '../components/HeroGallery';
-import Loader, { shouldSkipLoaderInSession } from '../components/Loader';
+import Loader from '../components/Loader';
 import ServicesSection from '../components/ServicesSection';
 import SkyBackdrop from '../components/SkyBackdrop';
 import WorkSection from '../components/WorkSection';
 import { useTheme } from '../context/ThemeContext';
 import { SITE_CONTENT } from '../data/content';
+import { shouldSkipLoaderInSession } from '../utils/loaderChoreography';
 
-export default function HomePage({ lenisRef, onLoaderActiveChange }) {
+export default function HomePage({
+  lenisRef,
+  onLoaderActiveChange,
+  onLoaderMountedChange,
+}) {
   const { loaderVariant, replayCount, consumePendingReplay, clearPendingReplay } = useTheme();
   const visibleStats = SITE_CONTENT.hero.stats.filter((stat) => Boolean(stat.value));
   const heroSkyRef = useRef(null);
@@ -49,6 +55,13 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
     return () => clearTimeout(unmountTimerRef.current);
   }, []);
 
+  // Guarantee reload with active Loader starts cleanly at scrollY=0 before heroSkyRef is measured
+  useLayoutEffect(() => {
+    if (showLoader && !window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [showLoader]);
+
   useEffect(() => {
     onLoaderActiveChange?.(showLoader && !contentRevealed);
   }, [showLoader, contentRevealed, onLoaderActiveChange]);
@@ -64,13 +77,29 @@ export default function HomePage({ lenisRef, onLoaderActiveChange }) {
     return undefined;
   }, [showLoader]);
 
+  // Prevent scroll wheel/touch/Lenis scrolling beneath the active Loader without shifting scrollbar gutter
   useEffect(() => {
+    onLoaderMountedChange?.(loaderMounted);
     if (!loaderMounted) {
       lenisRef?.current?.start?.();
-    } else {
-      lenisRef?.current?.stop?.();
+      const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+      return () => cancelAnimationFrame(raf);
     }
-  }, [loaderMounted, lenisRef]);
+    lenisRef?.current?.stop?.();
+    const blockScroll = (e) => e.preventDefault();
+    window.addEventListener('wheel', blockScroll, { passive: false });
+    window.addEventListener('touchmove', blockScroll, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', blockScroll);
+      window.removeEventListener('touchmove', blockScroll);
+    };
+  }, [loaderMounted, lenisRef, onLoaderMountedChange]);
+
+  // Keep ScrollTrigger coordinates accurate after toggling Spotlight/Older hero band
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(raf);
+  }, [statementView]);
 
   const handleRevealContent = useCallback(() => {
     setContentRevealed(true);

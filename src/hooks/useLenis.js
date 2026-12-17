@@ -9,8 +9,10 @@ gsap.registerPlugin(ScrollTrigger);
  * Initializes Lenis smooth scrolling synchronized with GSAP ScrollTrigger.
  * Automatically disables smooth scroll inertia when prefers-reduced-motion is enabled.
  */
-export function useLenis() {
+export function useLenis(paused = false) {
   const lenisRef = useRef(null);
+  const pausedRef = useRef(paused);
+  pausedRef.current = paused;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,6 +28,9 @@ export function useLenis() {
     });
 
     lenisRef.current = lenis;
+    if (pausedRef.current) {
+      lenis.stop();
+    }
     lenis.on('scroll', ScrollTrigger.update);
 
     const tick = (time) => {
@@ -52,6 +57,15 @@ export function useLenis() {
       lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    if (!lenisRef.current) return;
+    if (paused) {
+      lenisRef.current.stop();
+    } else {
+      lenisRef.current.start();
+    }
+  }, [paused]);
 
   return lenisRef;
 }

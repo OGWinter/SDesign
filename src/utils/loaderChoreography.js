@@ -12,6 +12,31 @@ const DEG_TO_RAD = Math.PI / 180;
 const DRIFT_RAMP_START_SEC = 4.35;
 const DRIFT_RAMP_END_SEC = 5.25;
 
+let hasCompletedLoaderInPage = false;
+
+export function markLoaderCompletedInPage() {
+  hasCompletedLoaderInPage = true;
+}
+
+export function shouldSkipLoaderInSession() {
+  if (typeof window === 'undefined') return true;
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('replay') === '1' || params.get('loader')) {
+    return false;
+  }
+  if (window.location.hash) {
+    return true;
+  }
+  if (LOADER_TIMINGS.playOnReload) {
+    return hasCompletedLoaderInPage;
+  }
+  try {
+    return sessionStorage.getItem(LOADER_TIMINGS.sessionStorageKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
 function easeOutCubic(t) {
   const c = clamp(t, 0, 1);
   return 1 - Math.pow(1 - c, 3);

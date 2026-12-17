@@ -9,13 +9,15 @@ import HomePage from './pages/HomePage';
 const WorkDetailPage = lazy(() => import('./pages/WorkDetailPage'));
 
 function AppShell() {
-  const lenisRef = useLenis();
   const { pathname, hash } = useLocation();
   const [loaderActive, setLoaderActive] = useState(false);
+  const [loaderScrollLocked, setLoaderScrollLocked] = useState(false);
+  const lenisRef = useLenis(loaderScrollLocked && pathname === '/');
 
   useEffect(() => {
     if (pathname !== '/') {
       setLoaderActive(false);
+      setLoaderScrollLocked(false);
     }
   }, [pathname]);
 
@@ -45,6 +47,7 @@ function AppShell() {
             <HomePage
               lenisRef={lenisRef}
               onLoaderActiveChange={setLoaderActive}
+              onLoaderMountedChange={setLoaderScrollLocked}
             />
           }
         />
@@ -62,6 +65,7 @@ function AppShell() {
             <HomePage
               lenisRef={lenisRef}
               onLoaderActiveChange={setLoaderActive}
+              onLoaderMountedChange={setLoaderScrollLocked}
             />
           }
         />

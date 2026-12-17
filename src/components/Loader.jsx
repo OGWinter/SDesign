@@ -17,12 +17,11 @@ import {
   computeArchCardPose,
   computeRingCardPose,
   getLoaderDriftDeg,
+  markLoaderCompletedInPage,
 } from '../utils/loaderChoreography';
 import { preloadImages } from '../utils/preloadImages';
 import SkyBackdrop from './SkyBackdrop';
 import SlotCounter from './SlotCounter';
-
-let hasCompletedLoaderInPage = false;
 
 function resolveActiveVariant() {
   if (typeof window !== 'undefined') {
@@ -32,25 +31,6 @@ function resolveActiveVariant() {
     }
   }
   return LOADER_VARIANT;
-}
-
-export function shouldSkipLoaderInSession() {
-  if (typeof window === 'undefined') return true;
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('replay') === '1' || params.get('loader')) {
-    return false;
-  }
-  if (window.location.hash) {
-    return true;
-  }
-  if (LOADER_TIMINGS.playOnReload) {
-    return hasCompletedLoaderInPage;
-  }
-  try {
-    return sessionStorage.getItem(LOADER_TIMINGS.sessionStorageKey) === '1';
-  } catch {
-    return false;
-  }
 }
 
 export default function Loader({
@@ -66,14 +46,18 @@ export default function Loader({
     [variantOverride]
   );
 
-  const [viewport, setViewport] = useState(() => ({
-    width: typeof window !== 'undefined' ? window.innerWidth : 1440,
-    height: typeof window !== 'undefined' ? window.innerHeight : 900,
-  }));
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.innerWidth < GALLERY_CONFIG.mobileBreakpoint
+      : false
+  );
+  const viewportHeightRef = useRef(
+    typeof window !== 'undefined' ? window.innerHeight : 900
+  );
 
   const metrics = useMemo(
-    () => getResponsiveGalleryMetrics(viewport.width),
-    [viewport.width]
+    () => getResponsiveGalleryMetrics(isMobileViewport ? GALLERY_CONFIG.mobileBreakpoint - 1 : GALLERY_CONFIG.mobileBreakpoint),
+    [isMobileViewport]
   );
   const cards = useMemo(
     () => getGalleryCards(metrics.cardCount),
@@ -94,7 +78,8 @@ export default function Loader({
 
   useEffect(() => {
     const onResize = () => {
-      setViewport({ width: window.innerWidth, height: window.innerHeight });
+      viewportHeightRef.current = window.innerHeight;
+      setIsMobileViewport(window.innerWidth < GALLERY_CONFIG.mobileBreakpoint);
     };
     window.addEventListener('resize', onResize, { passive: true });
     return () => window.removeEventListener('resize', onResize);
@@ -110,7 +95,7 @@ export default function Loader({
     const finishLoader = (handoff = { rotationOffsetDeg: 0, velocityPerFrame: 0 }) => {
       if (completedRef.current) return;
       completedRef.current = true;
-      hasCompletedLoaderInPage = true;
+      markLoaderCompletedInPage();
       try {
         sessionStorage.setItem(LOADER_TIMINGS.sessionStorageKey, '1');
       } catch {
@@ -153,13 +138,14 @@ export default function Loader({
     });
 
     // Measure hero sky vertical delta at scrollY = 0 so 4..6s lands directly inside #hero-sky
+    const initialVh = viewportHeightRef.current;
     const heroRect = heroSkyRef?.current?.getBoundingClientRect();
     const scrollYOffset = window.scrollY || window.pageYOffset || 0;
     const heroTopAtZero = heroRect ? heroRect.top + scrollYOffset : 0;
-    const heroHeight = heroRect ? heroRect.height : viewport.height * 0.7;
+    const heroHeight = heroRect ? heroRect.height : initialVh * 0.7;
     const heroBottomAtZero = heroTopAtZero + heroHeight;
     const heroCenterY = heroTopAtZero + heroHeight / 2;
-    const heroDeltaY = heroCenterY - viewport.height / 2;
+    const heroDeltaY = heroCenterY - initialVh / 2;
 
     if (skyTopRef.current) {
       skyTopRef.current.style.height = `${Math.round(heroHeight)}px`;
@@ -332,11 +318,13 @@ export default function Loader({
           skyLowerExtRef.current.style.opacity = (skyProgress * (1 - lowerOutEase)).toFixed(4);
         }
 
+        const currentVh = viewportHeightRef.current;
+
         // Align 3D perspective-origin smoothly with #hero-sky center (3.65..5.65s) so handoff has 0px camera shift
         if (stage3DRef.current) {
           const perspP = Math.max(0, Math.min(1, (tSec - 3.65) / 2.0));
           const perspEase = perspP * perspP * (3 - 2 * perspP);
-          const originY = viewport.height * 0.5 + (heroCenterY - viewport.height * 0.5) * perspEase;
+          const originY = currentVh * 0.5 + (heroCenterY - currentVh * 0.5) * perspEase;
           stage3DRef.current.style.perspectiveOrigin = `50% ${originY.toFixed(1)}px`;
         }
 
@@ -373,7 +361,7 @@ export default function Loader({
                   total: cards.length,
                   tSec,
                   metrics,
-                  viewportHeight: viewport.height,
+                  viewportHeight: currentVh,
                   heroDeltaY,
                 });
 
@@ -391,7 +379,7 @@ export default function Loader({
             : 0;
           const leadDropP = Math.min(1, tSec / 0.92);
           const leadEased = 1 - Math.pow(1 - leadDropP, 3);
-          const leadY = -viewport.height * 0.62 * (1 - leadEased);
+          const leadY = -currentVh * 0.62 * (1 - leadEased);
           const streakScaleY = showStreak ? Math.max(0.05, 1 - leadDropP * 0.92) : 0;
 
           const archScale = metrics.isMobile ? 0.56 : 0.54;
@@ -411,7 +399,7 @@ export default function Loader({
       preloader.cancel();
       tl.kill();
     };
-  }, [cards, heroSkyRef, metrics, onComplete, onImperativeHandoff, onRevealContent, skyTheme.optionalImage, variant, viewport.height]);
+  }, [cards, heroSkyRef, metrics, onComplete, onImperativeHandoff, onRevealContent, skyTheme.optionalImage, variant]);
 
   return (
     <div
