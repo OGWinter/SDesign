@@ -6,7 +6,7 @@ import {
   LOADER_TIMINGS,
   LOADER_VARIANT,
 } from '../config';
-import { getGalleryCards, SITE_CONTENT } from '../data/content';
+import { getGalleryCards } from '../data/content';
 import { useTheme } from '../context/ThemeContext';
 import {
   formatCardTransform,
@@ -19,7 +19,6 @@ import {
   getLoaderDriftDeg,
 } from '../utils/loaderChoreography';
 import { preloadImages } from '../utils/preloadImages';
-import ShaktiLockup from './ShaktiLockup';
 import SkyBackdrop from './SkyBackdrop';
 import SlotCounter from './SlotCounter';
 
@@ -507,16 +506,12 @@ export default function Loader({
         </div>
       </div>
 
-      {/* Shared Loader Chrome (Top-left wordmark, Top-right counter, Bottom-left icon) */}
+      {/* Shared Loader Chrome (Top-right counter, Bottom-left icon) */}
       <div
         ref={chromeRef}
         className="pointer-events-none relative z-30 flex h-full w-full flex-col justify-between p-5 sm:p-8 lg:p-10"
       >
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-center">
-            <ShaktiLockup className="h-14 w-auto text-ink sm:h-20 lg:h-24" />
-            <span className="sr-only">{SITE_CONTENT.brand.loaderWordmark}</span>
-          </div>
+        <div className="flex items-start justify-end gap-4">
           <SlotCounter ref={counterRef} label="LOADING WORK" />
         </div>
 

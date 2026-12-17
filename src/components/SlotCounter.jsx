@@ -9,8 +9,8 @@ function smoothstep01(t) {
 }
 
 /**
- * 3-digit vertical slot-machine counter (000% -> 100%) with DM Mono light numerals
- * and an accent "%" glyph. Strip positions are updated imperatively at 60fps via refs
+ * 3-digit vertical slot-machine counter (000% -> 100%) with light numerals
+ * and a matching "%" glyph. Strip positions are updated imperatively at 60fps via refs
  * using GPU-only translate3d transforms.
  */
 const SlotCounter = forwardRef(function SlotCounter({ label = 'LOADING WORK' }, ref) {
@@ -101,7 +101,7 @@ const SlotCounter = forwardRef(function SlotCounter({ label = 'LOADING WORK' }, 
           </div>
         </div>
 
-        <span className="ml-0.5 text-3xl font-normal text-accent sm:text-4xl lg:text-5xl">
+        <span className="ml-0.5 text-3xl font-normal text-ink sm:text-4xl lg:text-5xl">
           %
         </span>
       </div>
