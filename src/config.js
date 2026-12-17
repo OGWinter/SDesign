@@ -6,9 +6,12 @@ export const DEFAULT_THEME = 'blue'; // 'blue' | 'warm'
 export const ENABLE_THEME_TOGGLE = true;
 export const ENABLE_BG_COLOR_TOGGLE = true;
 export const ENABLE_LOADER_TOGGLE = true;
+export const ENABLE_NAV_LINKS_TOGGLE = true;
 export const THEME_STORAGE_KEY = 'shakti_theme_preference';
 export const BG_COLOR_STORAGE_KEY = 'shakti_bg_color_preference';
 export const DEFAULT_BG_COLOR = 'default';
+export const DEFAULT_SHOW_NAV_LINKS = true;
+export const NAV_LINKS_STORAGE_KEY = 'shakti_nav_links_preference';
 export const LOADER_VARIANT_STORAGE_KEY = 'shakti_loader_variant';
 
 export const BG_COLORS = [

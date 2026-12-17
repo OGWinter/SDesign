@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { NAV_CONFIG } from '../config';
+import { useTheme } from '../context/ThemeContext';
 import { SITE_CONTENT } from '../data/content';
 import ShaktiLogo from './ShaktiLogo';
 
 export default function Navbar({ lenisRef, hiddenForLoader = false }) {
+  const { showNavLinks } = useTheme();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const isHome = pathname === '/';
@@ -143,19 +145,21 @@ export default function Navbar({ lenisRef, hiddenForLoader = false }) {
           </Link>
 
           {/* Center: Work / Process / About (tablet & desktop) */}
-          <ul className="hidden sm:flex items-center gap-7 text-[13px]">
-            {SITE_CONTENT.nav.links.map((item) => (
-              <li key={item.sectionId}>
-                <a
-                  href={item.href}
-                  onClick={(e) => handleSectionLink(e, item.sectionId)}
-                  className="hover:opacity-65 transition-opacity py-1"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          {showNavLinks && (
+            <ul className="hidden sm:flex items-center gap-7 text-[13px]">
+              {SITE_CONTENT.nav.links.map((item) => (
+                <li key={item.sectionId}>
+                  <a
+                    href={item.href}
+                    onClick={(e) => handleSectionLink(e, item.sectionId)}
+                    className="hover:opacity-65 transition-opacity py-1"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
 
           {/* Right: Contact (tablet & desktop) */}
           <div className="hidden sm:flex items-center">
@@ -168,20 +172,30 @@ export default function Navbar({ lenisRef, hiddenForLoader = false }) {
             </a>
           </div>
 
-          {/* Mobile Menu Toggle (< 640px) */}
-          <button
-            type="button"
-            className="sm:hidden label-mono text-[11px] px-3 py-1.5 rounded-full border border-current/25"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-          >
-            {mobileMenuOpen ? 'Close' : 'Menu'}
-          </button>
+          {/* Mobile Menu Toggle or Direct Contact (< 640px) */}
+          {showNavLinks ? (
+            <button
+              type="button"
+              className="sm:hidden label-mono text-[11px] px-3 py-1.5 rounded-full border border-current/25"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? 'Close' : 'Menu'}
+            </button>
+          ) : (
+            <a
+              href={SITE_CONTENT.nav.contactCta.href}
+              onClick={(e) => handleSectionLink(e, SITE_CONTENT.nav.contactCta.sectionId)}
+              className="sm:hidden label-mono text-[11px] px-3 py-1.5 rounded-full border border-current/25"
+            >
+              {SITE_CONTENT.nav.contactCta.label}
+            </a>
+          )}
         </nav>
 
         {/* Mobile Drawer */}
-        {mobileMenuOpen && (
+        {showNavLinks && mobileMenuOpen && (
           <div
             id="mobile-nav-drawer"
             className="sm:hidden border-t border-hairline bg-bg text-ink px-4 py-4"

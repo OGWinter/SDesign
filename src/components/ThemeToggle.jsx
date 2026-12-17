@@ -3,6 +3,7 @@ import {
   BG_COLORS,
   ENABLE_BG_COLOR_TOGGLE,
   ENABLE_LOADER_TOGGLE,
+  ENABLE_NAV_LINKS_TOGGLE,
   ENABLE_THEME_TOGGLE,
   SKY_THEMES,
 } from '../config';
@@ -15,13 +16,20 @@ export default function ThemeToggle({ hiddenForLoader = false }) {
     bgColor,
     setBgColor,
     cycleBgColor,
+    showNavLinks,
+    toggleNavLinks,
     loaderVariant,
     playLoaderVariant,
   } = useTheme();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  if (!ENABLE_THEME_TOGGLE && !ENABLE_LOADER_TOGGLE && !ENABLE_BG_COLOR_TOGGLE) {
+  if (
+    !ENABLE_THEME_TOGGLE &&
+    !ENABLE_LOADER_TOGGLE &&
+    !ENABLE_BG_COLOR_TOGGLE &&
+    !ENABLE_NAV_LINKS_TOGGLE
+  ) {
     return null;
   }
 
@@ -48,6 +56,28 @@ export default function ThemeToggle({ hiddenForLoader = false }) {
           : 'opacity-100 translate-y-0',
       ].join(' ')}
     >
+      {ENABLE_NAV_LINKS_TOGGLE && (
+        <button
+          type="button"
+          tabIndex={hiddenForLoader ? -1 : undefined}
+          aria-pressed={showNavLinks}
+          onClick={toggleNavLinks}
+          aria-label={`${showNavLinks ? 'Hide' : 'Show'} top navigation links`}
+          className="flex cursor-pointer items-center gap-2 rounded-full border border-hairline bg-bg/95 px-3 py-1.5 text-xs text-ink shadow-sm backdrop-blur-md transition-transform hover:scale-[1.02] active:scale-[0.98] sm:px-3.5 sm:py-2"
+        >
+          <span
+            aria-hidden="true"
+            className={[
+              'inline-block h-2 w-2 rounded-full transition-colors',
+              showNavLinks ? 'bg-accent' : 'bg-muted/40',
+            ].join(' ')}
+          />
+          <span className="label-mono text-[10px]">
+            Nav: {showNavLinks ? 'Shown' : 'Hidden'}
+          </span>
+        </button>
+      )}
+
       {ENABLE_LOADER_TOGGLE && (
         <div
           role="group"

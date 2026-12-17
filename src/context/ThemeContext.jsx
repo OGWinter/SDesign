@@ -3,9 +3,11 @@ import {
   BG_COLORS,
   BG_COLOR_STORAGE_KEY,
   DEFAULT_BG_COLOR,
+  DEFAULT_SHOW_NAV_LINKS,
   DEFAULT_THEME,
   LOADER_VARIANT,
   LOADER_VARIANT_STORAGE_KEY,
+  NAV_LINKS_STORAGE_KEY,
   SKY_THEMES,
   THEME_STORAGE_KEY,
 } from '../config';
@@ -55,6 +57,18 @@ export function ThemeProvider({ children }) {
     return DEFAULT_BG_COLOR;
   });
 
+  const [showNavLinks, setShowNavLinks] = useState(() => {
+    try {
+      const saved = localStorage.getItem(NAV_LINKS_STORAGE_KEY);
+      if (saved === 'true' || saved === 'false') {
+        return saved === 'true';
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return DEFAULT_SHOW_NAV_LINKS;
+  });
+
   const [loaderVariant, setLoaderVariant] = useState(resolveInitialLoaderVariant);
   const [replayCount, setReplayCount] = useState(0);
   const pendingReplayRef = useRef(false);
@@ -83,6 +97,14 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     try {
+      localStorage.setItem(NAV_LINKS_STORAGE_KEY, String(showNavLinks));
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [showNavLinks]);
+
+  useEffect(() => {
+    try {
       localStorage.setItem(LOADER_VARIANT_STORAGE_KEY, loaderVariant);
     } catch {
       // Ignore storage access errors
@@ -91,6 +113,10 @@ export function ThemeProvider({ children }) {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'blue' ? 'warm' : 'blue'));
+  }, []);
+
+  const toggleNavLinks = useCallback(() => {
+    setShowNavLinks((prev) => !prev);
   }, []);
 
   const cycleBgColor = useCallback(() => {
@@ -126,6 +152,9 @@ export function ThemeProvider({ children }) {
         bgColor,
         setBgColor,
         cycleBgColor,
+        showNavLinks,
+        setShowNavLinks,
+        toggleNavLinks,
         skyTheme: SKY_THEMES[theme] || SKY_THEMES.blue,
         loaderVariant,
         replayCount,
