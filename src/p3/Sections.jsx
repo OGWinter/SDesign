@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { SITE, SERVICES, WORK, STEPS, TOOLS, shot } from './data'
+import { SITE, SERVICES, WORK, STEPS, TOOLS, shot, frame, FRAMES } from './data'
 import { Mark } from './Chrome'
 
 const Viewer = lazy(() => import('./Viewer'))
@@ -171,24 +171,40 @@ export function Services() {
 }
 
 /* ---------- Turn it around: the Blender model, live in three.js ---------- */
+// If the model or WebGL fails, show the finished render instead of letting the error take the whole page down.
+class StillOnError extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch() { this.props.onFail() }
+  render() { return this.state.failed ? this.props.still : this.props.children }
+}
+
 export function Turn() {
   const ref = useRef(null)
   const [near, setNear] = useState(false)
+  const [failed, setFailed] = useState(false)
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect() } }, { rootMargin: '600px' })
     io.observe(ref.current); return () => io.disconnect()
   }, [])
+  const still = <img className="turn-still" src={frame('land', FRAMES - 1)} alt="The finished Shakti box, rendered in Blender" width="1280" height="800" />
   return (
     <section className="turn" ref={ref}>
       <div className="turn-in wrap">
         <div className="turn-copy">
           <p className="label mono">(In 3D)</p>
           <Title>Turn it <em>around.</em></Title>
-          <p>This is the box from the top of the page, modelled in Blender from its flat dieline and running live in your browser. Drag it to see every side.</p>
-          <p className="mono turn-tip">Drag to rotate</p>
+          {failed
+            ? <p>This is the box from the top of the page, modelled in Blender from its flat dieline and rendered in Cycles.</p>
+            : <p>This is the box from the top of the page, modelled in Blender from its flat dieline and running live in your browser. Drag it to see every side.</p>}
+          {!failed && <p className="mono turn-tip">Drag to rotate</p>}
         </div>
-        <div className="turn-stage" data-cursor="Drag">
-          {near && <Suspense fallback={<div className="turn-wait mono">Loading model…</div>}><Viewer /></Suspense>}
+        <div className="turn-stage" data-cursor={failed ? undefined : 'Drag'}>
+          {near && (
+            <StillOnError still={still} onFail={() => setFailed(true)}>
+              <Suspense fallback={<div className="turn-wait mono">Loading model…</div>}><Viewer /></Suspense>
+            </StillOnError>
+          )}
         </div>
       </div>
     </section>

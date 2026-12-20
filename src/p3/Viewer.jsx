@@ -1,9 +1,30 @@
-// Live three.js view of the Blender-modelled Shakti box (exported from blender/hero.py as a GLB).
-import { Suspense, useEffect, useRef, useState } from 'react'
+// Live three.js view of the Blender-modelled Shakti box (blender/hero.py exports it, blender/glb2json.py packs it).
+import { Suspense, use, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { OrbitControls, useGLTF, Environment, Lightformer, ContactShadows } from '@react-three/drei'
+import { OrbitControls, Environment, Lightformer, ContactShadows } from '@react-three/drei'
+import { TextureLoader } from 'three'
+import { GLTFLoader } from 'three-stdlib'
 
-const URL_GLB = './p3/shakti-box.json' // glTF with the buffer embedded (made by blender/glb2json.py)
+const MODEL = './p3/shakti-box.json' // glTF with its buffer embedded as base64
+
+// GLTFLoader reads an embedded buffer with fetch() on a data: URL and its textures with fetch() on blob: URLs, which
+// stricter hosts (the Claude preview among them) block. So decode the buffer here, hand it straight to the parser,
+// and load textures through <img>, which every host allows.
+function loadModel() {
+  return fetch(MODEL).then(r => { if (!r.ok) throw new Error(`${MODEL}: HTTP ${r.status}`); return r.json() }).then(json => {
+    const uri = json.buffers[0].uri
+    const bin = Uint8Array.from(atob(uri.slice(uri.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer
+    const loader = new GLTFLoader()
+    loader.register(parser => {
+      parser.loadBuffer = () => Promise.resolve(bin)
+      parser.textureLoader = new TextureLoader(parser.options.manager)
+      return { name: 'shakti_inline_buffer' }
+    })
+    return loader.parseAsync(json, './p3/')
+  })
+}
+const model = loadModel() // starts as soon as this chunk loads, which happens when the section comes near
+model.catch(() => {}) // a failure is shown by the error boundary in Sections.jsx, not as an unhandled rejection
 
 // OrbitControls blocks all touch scrolling on its canvas; let vertical swipes scroll the page and horizontal ones turn the box.
 function TouchScroll({ controls }) {
@@ -12,7 +33,7 @@ function TouchScroll({ controls }) {
 }
 
 function Box() {
-  const { scene } = useGLTF(URL_GLB)
+  const { scene } = use(model)
   useEffect(() => { scene.traverse(o => { if (o.isMesh) { o.castShadow = true; if (o.material.map) o.material.map.anisotropy = 8 } }) }, [scene])
   return <primitive object={scene} position={[0, -0.72, 0]} />
 }
@@ -45,4 +66,3 @@ export default function Viewer() {
     </div>
   )
 }
-useGLTF.preload(URL_GLB)
