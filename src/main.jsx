@@ -12,9 +12,10 @@ if (import.meta.env.DEV && params.get('render')) {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
   if (location.hash) history.replaceState(null, '', location.pathname + location.search)
   window.scrollTo(0, 0)
-  // Prototype 1 = previous build (src/p1), prototype 2 = current design (default). Each loads only its own code and styles.
-  const proto = params.get('p') === '1' ? 1 : 2
-  const load = proto === 1 ? import('./p1/App.jsx') : import('./App.jsx')
+  // Prototype 1 = first React build (src/p1), 2 = redesign (src/), 3 = GSAP + Blender build (src/p3).
+  // Each loads only its own code and styles. With no ?p=, VITE_DEFAULT_PROTO decides (2 unless set).
+  const proto = [1, 2, 3].includes(+params.get('p')) ? +params.get('p') : +(import.meta.env.VITE_DEFAULT_PROTO || 2)
+  const load = proto === 1 ? import('./p1/App.jsx') : proto === 3 ? import('./p3/App.jsx') : import('./App.jsx')
   load.then(({ default: App }) => createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>))
   mountSwitch(proto)
 }

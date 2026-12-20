@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  :root { --blue:#251FB3; --navy:#0B1040; --ink:#0B1040; --paper:#F7F8FC; --mute:#5A6190; }
+  * { margin:0; box-sizing:border-box; }
+  body { background:transparent; font-family:'Inter Tight',sans-serif; color:var(--ink); }
+  .tex { position:relative; overflow:hidden; margin:0 0 40px; }
+  .mono { font-family:'Geist Mono',monospace; letter-spacing:.18em; text-transform:uppercase; }
+  .serif { font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; }
+  .abs { position:absolute; }
+  .center { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .rot { transform-origin:center; }
+</style></head>
+<body>
+<script>
+const dims = DIMS, P = dims.PX
+const W = dims.W*P, D = dims.D*P, H = dims.H*P, T = dims.T*P
+const BLUE = '#251FB3', NAVY = '#0B1040'
+// The Shakti mark: a disc with three strokes (same as the favicon)
+const mark = (size, disc = BLUE, line = '#fff') => `<svg width="${size}" height="${size}" viewBox="0 0 100 100"><clipPath id="c${size}${disc.slice(1)}"><circle cx="50" cy="50" r="50"/></clipPath><g clip-path="url(#c${size}${disc.slice(1)})"><circle cx="50" cy="50" r="50" fill="${disc}"/><g stroke="${line}" stroke-width="7.6" stroke-linecap="square"><line x1="65" y1="-3" x2="28" y2="42.6"/><line x1="27.4" y1="32.2" x2="65.2" y2="67.4"/><line x1="65" y1="56.6" x2="29.5" y2="103"/></g></g></svg>`
+const barcode = (w, h, seed = 7) => { let s = seed, x = 0, out = ''; while (x < w - 6) { s = (s * 9301 + 49297) % 233280; const bw = 2 + Math.floor(s / 233280 * 7); if ((s >> 3) % 3) out += `<rect x="${x}" y="0" width="${bw}" height="${h}" fill="${NAVY}"/>`; x += bw + 2 } return `<svg width="${w}" height="${h}">${out}</svg>` }
+const textures = []
+const add = (id, w, h, html, bg = 'transparent') => textures.push(`<div class="tex" id="${id}" style="width:${w}px;height:${h}px;background:${bg}">${html}</div>`)
+
+/* ---------- Shakti carton dieline: columns L | F | R | B, lid + tuck above B, bottom under F ---------- */
+const panel = (x, y, w, h, bg, inner = '') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg};overflow:hidden">${inner}</div>`
+const body = T + D
+let die = ''
+// left side
+die += panel(0, body, D, H, '#F7F8FC', `
+  <div class="abs mono" style="left:70px;top:80px;font-size:22px;color:${BLUE}">N° 01 / 04</div>
+  <div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:96px;font-weight:700;letter-spacing:-.03em;color:${BLUE}">brands people <span class="serif" style="font-size:108px">remember</span></div>
+  <div class="abs mono" style="left:70px;bottom:80px;font-size:20px;color:#5A6190">Studio edition</div>`)
+// front
+die += panel(D, body, W, H, BLUE, `
+  <div class="abs mono" style="left:80px;top:80px;font-size:22px;color:rgba(255,255,255,.75)">Shakti Studio</div>
+  <div class="abs mono" style="right:80px;top:80px;font-size:22px;color:rgba(255,255,255,.75)">N° 01</div>
+  <div class="abs center" style="left:0;right:0;top:300px">${mark(380, '#fff', BLUE)}</div>
+  <div class="abs" style="left:0;right:0;top:760px;text-align:center;font-size:190px;font-weight:700;letter-spacing:-.05em;color:#fff;line-height:1">shakti.</div>
+  <div class="abs serif" style="left:0;right:0;top:985px;text-align:center;font-size:64px;color:#C9CDFF">where design meets power</div>
+  <div class="abs" style="left:80px;right:80px;bottom:150px;height:2px;background:rgba(255,255,255,.5)"></div>
+  <div class="abs mono" style="left:0;right:0;bottom:85px;text-align:center;font-size:21px;color:#fff">Strategy · Identity · Logo · Packaging</div>`)
+// right side
+die += panel(D + W, body, D, H, '#F7F8FC', `
+  <div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap" class="mono"><span class="mono" style="font-size:30px;color:${BLUE}">Shakti Studio — Andhra Pradesh, India</span></div>
+  <div class="abs center" style="left:0;right:0;bottom:90px">${mark(120)}</div>
+  <div class="abs center" style="left:0;right:0;top:90px;font-size:60px;font-weight:700;color:${BLUE};letter-spacing:-.04em">S.</div>`)
+// back
+die += panel(2 * D + W, body, W, H, '#F7F8FC', `
+  <div class="abs" style="left:90px;top:110px">${mark(110)}</div>
+  <div class="abs" style="left:90px;top:290px;right:90px;font-size:64px;font-weight:600;letter-spacing:-.035em;line-height:1.05;color:${NAVY}">Every brand starts as a <span class="serif" style="color:${BLUE};font-size:72px">flat idea.</span></div>
+  <div class="abs" style="left:90px;top:520px;right:120px;font-size:30px;line-height:1.5;color:#5A6190">This box was designed, folded and photographed to show how the studio works: strategy first, then identity, then a pack you can hold.</div>
+  <div class="abs mono" style="left:90px;top:800px;font-size:20px;line-height:2.2;color:${NAVY}">Brand strategy<br>Brand identity<br>Logo design<br>Packaging design</div>
+  <div class="abs" style="left:90px;bottom:150px;background:#fff;padding:22px 26px 14px">${barcode(330, 120)}<div class="mono" style="font-size:16px;margin-top:8px;color:${NAVY}">8 901234 567890</div></div>
+  <div class="abs mono" style="right:90px;bottom:160px;text-align:right;font-size:20px;line-height:2;color:${BLUE}">@shaktidesigner<br>Made in India</div>`)
+// lid (content rotated 180deg so it reads from the front once folded)
+die += panel(2 * D + W, T, W, D, BLUE, `<div class="abs center" style="inset:0;transform:rotate(180deg)">
+  <div style="display:flex;align-items:center;gap:34px">${mark(170, '#fff', BLUE)}<div style="font-size:120px;font-weight:700;letter-spacing:-.05em;color:#fff">shakti.</div></div></div>`)
+// tuck flap
+die += panel(2 * D + W, 0, W, T, '#1d189a')
+// bottom
+die += panel(D, body + H, W, D, '#F7F8FC', `<div class="abs center mono" style="inset:0;font-size:22px;color:#5A6190;transform:rotate(180deg);line-height:2">Designed in Andhra Pradesh<br>Printed on recycled board</div>`)
+add('dieline', 2 * W + 2 * D, T + 2 * D + H, die)
+
+/* ---------- Aranya Organics (spice boxes + tin) ---------- */
+const hills = (w, color) => `<svg width="${w}" height="${w * .42}" viewBox="0 0 400 168" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 150 L90 70 L140 110 L210 30 L290 120 L330 90 L390 150"/><path d="M10 150 H390"/></svg>`
+const aranyaFront = (name, sun) => `<div class="abs center" style="inset:0;background:${BLUE};color:#fff">
+  <div class="abs mono" style="top:60px;left:0;right:0;text-align:center;font-size:20px;color:#C9CDFF">Single origin spice</div>
+  <div style="position:relative;margin-top:-60px">${hills(440, '#fff')}<div class="abs" style="right:70px;top:-20px;width:70px;height:70px;border-radius:50%;background:${sun}"></div></div>
+  <div style="font-size:96px;font-weight:700;letter-spacing:.12em;margin-top:70px">ARANYA</div>
+  <div class="mono" style="font-size:24px;color:#C9CDFF;margin-top:10px">Organics</div>
+  <div style="width:360px;height:2px;background:rgba(255,255,255,.6);margin:56px 0 40px"></div>
+  <div class="serif" style="font-size:64px">${name}</div>
+  <div class="mono" style="font-size:20px;color:#C9CDFF;margin-top:16px">Eastern Ghats · 100 g</div></div>`
+add('aranya-turmeric', 640, 1000, aranyaFront('Turmeric', '#FFB703'))
+add('aranya-chilli', 640, 1000, aranyaFront('Red chilli', '#EF476F'))
+add('aranya-pepper', 640, 1000, aranyaFront('Black pepper', '#9AA0C8'))
+add('aranya-side', 400, 1000, `<div class="abs center" style="inset:0;background:#1d189a"><div class="mono" style="transform:rotate(-90deg);white-space:nowrap;font-size:30px;color:#fff">Aranya Organics · Eastern Ghats</div></div>`)
+add('aranya-top', 640, 400, `<div class="abs center" style="inset:0;background:#1d189a">${hills(260, 'rgba(255,255,255,.8)')}</div>`)
+add('aranya-tin', 2048, 520, `<div class="abs" style="inset:0;background:#fff;display:flex">${[0, 1].map(() => `<div class="center" style="width:50%;height:100%"><div style="font-size:96px;font-weight:700;letter-spacing:.14em;color:${BLUE}">ARANYA</div><div class="mono" style="font-size:28px;color:#5A6190;margin-top:16px">Garam masala · 200 g</div><div style="margin-top:26px">${hills(220, BLUE)}</div></div>`).join('')}</div>`)
+
+/* ---------- Kalam Stationery ---------- */
+const ruled = (gap, col) => `repeating-linear-gradient(0deg, ${col} 0 2px, transparent 2px ${gap}px)`
+add('kalam-notebook', 900, 1240, `<div class="abs" style="inset:0;background:${BLUE};background-image:${ruled(56, 'rgba(255,255,255,.07)')}">
+  <div class="abs" style="left:90px;top:420px;font-size:210px;font-weight:700;letter-spacing:-.06em;color:#fff">kalam</div>
+  <div class="abs mono" style="left:96px;top:690px;font-size:26px;color:#C9CDFF">Notes · A5 · 96 pages</div>
+  <div class="abs mono" style="left:96px;bottom:80px;font-size:20px;color:rgba(255,255,255,.6)">Vijayawada</div></div>`)
+add('kalam-sheet', 1240, 1754, `<div class="abs" style="inset:0;background:#FDFDFD">
+  <div class="abs" style="left:120px;top:120px;font-size:84px;font-weight:700;letter-spacing:-.06em;color:${BLUE}">kalam</div>
+  <div class="abs" style="left:120px;top:240px;width:140px;height:8px;background:${BLUE}"></div>
+  <div class="abs mono" style="right:120px;top:140px;text-align:right;font-size:20px;line-height:2;color:#5A6190">Kalam Stationery<br>Benz Circle, Vijayawada<br>hello@kalam.in</div>
+  ${Array.from({ length: 15 }, (_, i) => `<div class="abs" style="left:120px;top:${480 + i * 62}px;height:14px;border-radius:7px;width:${i % 5 === 4 ? 520 : 960 - (i * 37 % 140)}px;background:#E3E6F5"></div>`).join('')}
+  <div class="abs serif" style="left:120px;bottom:240px;font-size:64px;color:${BLUE}">Anjali</div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:40px;background:${ruled(10, 'rgba(37,31,179,.25)')}"></div></div>`)
+add('kalam-card-front', 1050, 600, `<div class="abs" style="inset:0;background:${BLUE};background-image:${ruled(44, 'rgba(255,255,255,.08)')}"><div class="abs" style="left:90px;top:170px;font-size:170px;font-weight:700;letter-spacing:-.06em;color:#fff">kalam</div></div>`)
+add('kalam-card-back', 1050, 600, `<div class="abs" style="inset:0;background:#FDFDFD">
+  <div class="abs" style="left:90px;top:200px;font-size:66px;font-weight:600;letter-spacing:-.03em;color:${NAVY}">Anjali Rao</div>
+  <div class="abs" style="left:92px;top:290px;font-size:34px;color:#5A6190">Founder</div>
+  <div class="abs mono" style="left:92px;bottom:80px;font-size:20px;color:${BLUE}">hello@kalam.in · +91 98480 00000</div>
+  <div class="abs" style="right:90px;top:90px;width:90px;height:10px;background:${BLUE}"></div></div>`)
+add('kalam-pencil', 1024, 128, `<div class="abs" style="inset:0;background:${BLUE};display:flex;align-items:center;padding-left:300px;gap:40px"><div style="font-size:64px;font-weight:700;letter-spacing:-.05em;color:#fff">kalam</div><div class="mono" style="font-size:24px;color:#C9CDFF">HB · 02</div></div>`)
+
+/* ---------- Veda Coffee: bag wraps front | side | back | side ---------- */
+const BW = 900, BD = 520 // bag perimeter parts in px (front width, side depth)
+const vedaMark = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="${c}"/><path d="M26 54 A24 24 0 0 0 74 54" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="36" r="7" fill="#fff"/></svg>`
+add('veda-bag', 2 * BW + 2 * BD, 1500, `<div class="abs" style="inset:0;background:#FBFAF7;display:flex">
+  <div style="width:${BW}px;height:100%;position:relative" class="center">
+    <div class="abs mono" style="top:300px;left:0;right:0;text-align:center;font-size:24px;color:#5A6190">Lot 07 · Harvest 2026</div>
+    <div style="margin-top:-40px">${vedaMark(260, BLUE)}</div>
+    <div style="font-size:150px;font-weight:700;letter-spacing:.16em;color:${NAVY};margin-top:50px;padding-left:.16em">VEDA</div>
+    <div class="mono" style="font-size:26px;color:${BLUE};margin-top:14px">Araku Valley · Medium roast</div>
+    <div class="abs serif" style="bottom:300px;left:0;right:0;text-align:center;font-size:58px;color:${NAVY}">coffee that tells you where it grew</div>
+    <div class="abs mono" style="bottom:200px;left:0;right:0;text-align:center;font-size:26px;color:#5A6190">250 g · whole bean</div></div>
+  <div style="width:${BD}px;height:100%;background:${BLUE}" class="center"><div class="mono" style="transform:rotate(-90deg);white-space:nowrap;font-size:30px;color:#fff">Grown at 1,100 m · Araku</div></div>
+  <div style="width:${BW}px;height:100%;position:relative"><div class="abs" style="left:110px;right:110px;top:380px;font-size:40px;line-height:1.45;color:${NAVY}">Hand-picked by the farmers of the Araku Valley and roasted in small batches in Visakhapatnam.</div><div class="abs mono" style="left:110px;top:760px;font-size:22px;line-height:2.2;color:#5A6190">Notes: jaggery, orange, cocoa<br>Altitude: 1,100 m<br>Process: washed</div></div>
+  <div style="width:${BD}px;height:100%;background:${BLUE}" class="center"><div class="center">${vedaMark(140, '#fff')}</div></div></div>`)
+add('veda-cup', 2048, 400, `<div class="abs" style="inset:0;background:#FBFAF7;display:flex">${[0, 1, 2].map(() => `<div class="center" style="flex:1;flex-direction:row;gap:30px">${vedaMark(150, BLUE)}<div style="font-size:90px;font-weight:700;letter-spacing:.16em;color:${NAVY}">VEDA</div></div>`).join('')}</div>`)
+
+/* ---------- Nila Skincare ---------- */
+add('nila-bottle', 2048, 700, `<div class="abs" style="inset:0;background:#F4F5FB;display:flex">${[0, 1].map(() => `<div class="center" style="flex:1"><div style="font-size:200px;font-weight:500;letter-spacing:-.04em;color:${BLUE}">nila</div><div class="mono" style="font-size:28px;color:#5A6190;margin-top:6px">Calming cleanser</div><div class="mono" style="font-size:22px;color:#9AA0C8;margin-top:40px">200 ml</div></div>`).join('')}</div>`)
+add('nila-jar', 2048, 420, `<div class="abs" style="inset:0;background:#F4F5FB;display:flex">${[0, 1, 2].map(() => `<div class="center" style="flex:1"><div style="font-size:130px;font-weight:500;letter-spacing:-.04em;color:${BLUE}">nila</div><div class="mono" style="font-size:22px;color:#5A6190">Night cream · 50 g</div></div>`).join('')}</div>`)
+add('nila-lid', 512, 512, `<div class="abs center" style="inset:0;background:${BLUE};border-radius:50%"><div style="font-size:120px;font-weight:500;letter-spacing:-.04em;color:#fff">n.</div></div>`, BLUE)
+add('nila-box', 700, 1400, `<div class="abs" style="inset:0;background:${BLUE}"><div class="abs" style="left:0;right:0;top:520px;text-align:center;font-size:190px;font-weight:500;letter-spacing:-.04em;color:#fff">nila</div><div class="abs mono" style="left:0;right:0;top:760px;text-align:center;font-size:24px;color:#C9CDFF">Calming cleanser</div><div class="abs mono" style="left:0;right:0;bottom:90px;text-align:center;font-size:20px;color:rgba(255,255,255,.6)">For sensitive skin</div></div>`)
+
+document.body.innerHTML = textures.join('')
+</script>
+</body></html>

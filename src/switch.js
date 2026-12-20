@@ -1,6 +1,6 @@
-// Small floating switch to flip between prototype 1 (?p=1) and prototype 2 (default).
+// Small floating switch to flip between prototypes (?p=1, ?p=2, ?p=3).
 // Plain DOM so it works the same on top of either app. Each choice is a normal link (full page load).
-export function mountSwitch(current) {
+export function mountSwitch(current, all = [1, 2, 3]) {
   const style = document.createElement('style')
   style.textContent = `
 .proto-switch { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: flex; align-items: center; gap: 2px;
@@ -19,9 +19,9 @@ export function mountSwitch(current) {
   nav.className = 'proto-switch'
   nav.setAttribute('aria-label', 'Switch prototype')
   nav.innerHTML = '<span>Prototype</span>'
-  for (const n of [1, 2]) {
+  for (const n of all) {
     const a = document.createElement('a')
-    a.href = location.pathname + (n === 1 ? '?p=1' : '')
+    a.href = location.pathname + '?p=' + n
     a.textContent = n
     a.setAttribute('aria-label', `Prototype ${n}`)
     if (n === current) a.setAttribute('aria-current', 'page')
