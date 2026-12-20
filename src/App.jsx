@@ -1,3 +1,4 @@
+import './styles.css'
 import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import Lenis from 'lenis'

@@ -16,3 +16,12 @@ npm run dev
 
 ## Deploy to Vercel
 Push this folder to a GitHub repo and import it in Vercel (framework: Vite). Or run `npm run build` and upload the `dist` folder.
+
+## Prototype switch
+
+The site holds two versions, with a small "Prototype 1 / 2" switch in the bottom-left corner:
+
+- **Prototype 2** (default, `/`): the current design, code in `src/`.
+- **Prototype 1** (`/?p=1`): the previous build, code in `src/p1/`.
+
+The switch lives in `src/switch.js` and `src/main.jsx` decides which version to load. To remove it later, delete the `mountSwitch(proto)` line in `src/main.jsx` (and `src/p1/` if you no longer need prototype 1).
