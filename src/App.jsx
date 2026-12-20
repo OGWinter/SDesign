@@ -1,86 +1,61 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import ThemeToggle from './components/ThemeToggle';
-import { ThemeProvider } from './context/ThemeContext';
-import { useLenis } from './hooks/useLenis';
-import HomePage from './pages/HomePage';
+import { useCallback, useEffect, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'motion/react'
+import Lenis from 'lenis'
+import ClickSpark from './components/reactbits/ClickSpark'
+import { Loader, Nav, Hero, Marquee, Work, Services, Process, About, Contact, Footer } from './components/Sections'
 
-const WorkDetailPage = lazy(() => import('./pages/WorkDetailPage'));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function AppShell() {
-  const { pathname, hash } = useLocation();
-  const [loaderActive, setLoaderActive] = useState(false);
-  const [loaderScrollLocked, setLoaderScrollLocked] = useState(false);
-  const lenisRef = useLenis(loaderScrollLocked && pathname === '/');
-
+function Cursor() {
+  const x = useMotionValue(-100), y = useMotionValue(-100)
+  const sx = useSpring(x, { stiffness: 500, damping: 40 }), sy = useSpring(y, { stiffness: 500, damping: 40 })
+  const [label, setLabel] = useState(''), [hot, setHot] = useState(false)
   useEffect(() => {
-    if (pathname !== '/') {
-      setLoaderActive(false);
-      setLoaderScrollLocked(false);
+    const m = e => {
+      x.set(e.clientX); y.set(e.clientY)
+      const t = e.target.closest?.('a,button,[data-cursor],input,textarea,label')
+      setHot(!!t); setLabel(t?.closest('[data-cursor]')?.dataset.cursor || '')
     }
-  }, [pathname]);
-
-  useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        requestAnimationFrame(() => target.scrollIntoView());
-        return;
-      }
-    }
-
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname, hash, lenisRef]);
-
+    addEventListener('pointermove', m); return () => removeEventListener('pointermove', m)
+  }, [x, y])
   return (
-    <div className="min-h-screen bg-bg text-ink">
-      <Navbar lenisRef={lenisRef} hiddenForLoader={loaderActive} />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <HomePage
-              lenisRef={lenisRef}
-              onLoaderActiveChange={setLoaderActive}
-              onLoaderMountedChange={setLoaderScrollLocked}
-            />
-          }
-        />
-        <Route
-          path="/work/:slug"
-          element={
-            <Suspense fallback={<div className="min-h-screen bg-bg" />}>
-              <WorkDetailPage lenisRef={lenisRef} />
-            </Suspense>
-          }
-        />
-        <Route
-          path="*"
-          element={
-            <HomePage
-              lenisRef={lenisRef}
-              onLoaderActiveChange={setLoaderActive}
-              onLoaderMountedChange={setLoaderScrollLocked}
-            />
-          }
-        />
-      </Routes>
-      <ThemeToggle hiddenForLoader={loaderActive} />
-    </div>
-  );
+    <motion.div className={`cursor ${hot ? 'hot' : ''} ${label ? 'big' : ''}`} style={{ x: sx, y: sy }} aria-hidden="true">
+      <span>{label}</span>
+    </motion.div>
+  )
 }
 
 export default function App() {
+  const [ready, setReady] = useState(still)
+  const done = useCallback(() => setReady(true), [])
+  const fine = matchMedia('(pointer: fine)').matches
+
+  useEffect(() => {
+    if (still) return
+    const lenis = new Lenis({ lerp: 0.1 })
+    window.__lenis = lenis
+    const go = e => { const a = e.target.closest?.('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); const el = h === '#top' ? 0 : document.querySelector(h); if (el === null) return; e.preventDefault(); lenis.scrollTo(el, { offset: h === '#work' ? 0 : -70, duration: 1.4 }) }
+    document.addEventListener('click', go)
+    let id; const raf = t => { lenis.raf(t); id = requestAnimationFrame(raf) }; id = requestAnimationFrame(raf)
+    return () => { cancelAnimationFrame(id); document.removeEventListener('click', go); lenis.destroy() }
+  }, [])
+  useEffect(() => { document.documentElement.classList.toggle('lock', !ready); window.__lenis?.[ready ? 'start' : 'stop']() }, [ready])
+
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </ThemeProvider>
-  );
+    <ClickSpark sparkColor="#251FB3" sparkSize={10} sparkRadius={22} sparkCount={8} duration={450}>
+      <AnimatePresence>{!ready && <Loader key="l" onDone={done} />}</AnimatePresence>
+      {fine && !still && <Cursor />}
+      <Nav ready={ready} />
+      <main>
+        <Hero ready={ready} />
+        <Marquee />
+        <Work />
+        <Services />
+        <Process />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
+    </ClickSpark>
+  )
 }
