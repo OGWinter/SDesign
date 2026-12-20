@@ -33,13 +33,18 @@ export default function App() {
   useEffect(() => {
     if (still) return
     const lenis = new Lenis({ lerp: 0.1 })
+    lenis.scrollTo(0, { immediate: true, force: true })
     window.__lenis = lenis
     const go = e => { const a = e.target.closest?.('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); const el = h === '#top' ? 0 : document.querySelector(h); if (el === null) return; e.preventDefault(); lenis.scrollTo(el, { offset: h === '#work' ? 0 : -70, duration: 1.4 }) }
     document.addEventListener('click', go)
     let id; const raf = t => { lenis.raf(t); id = requestAnimationFrame(raf) }; id = requestAnimationFrame(raf)
     return () => { cancelAnimationFrame(id); document.removeEventListener('click', go); lenis.destroy() }
   }, [])
-  useEffect(() => { document.documentElement.classList.toggle('lock', !ready); window.__lenis?.[ready ? 'start' : 'stop']() }, [ready])
+  useEffect(() => {
+    document.documentElement.classList.toggle('lock', !ready)
+    window.__lenis?.[ready ? 'start' : 'stop']()
+    if (ready) { window.scrollTo(0, 0); window.__lenis?.scrollTo(0, { immediate: true, force: true }) }
+  }, [ready])
 
   return (
     <ClickSpark sparkColor="#251FB3" sparkSize={10} sparkRadius={22} sparkCount={8} duration={450}>
