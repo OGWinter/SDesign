@@ -3,7 +3,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, useGLTF, Environment, Lightformer, ContactShadows } from '@react-three/drei'
 
-const URL_GLB = './p3/shakti-box.glb'
+const URL_GLB = './p3/shakti-box.json' // glTF with the buffer embedded (made by blender/glb2json.py)
 
 // OrbitControls blocks all touch scrolling on its canvas; let vertical swipes scroll the page and horizontal ones turn the box.
 function TouchScroll({ controls }) {

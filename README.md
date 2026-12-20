@@ -32,7 +32,7 @@ The switch lives in `src/switch.js` and `src/main.jsx` decides which version to 
 Everything 3D in prototype 3 comes from the scripts in `blender/`, run with Blender's Python (Blender 4.2+ or `pip install bpy`):
 
 - `textures.html` + `textures.cjs`: the print artwork (dieline, labels) rendered to `blender/tex/*.png` with headless Chrome.
-- `hero.py`: builds the box as hinged panels from the flat dieline and renders the fold. `render_all.sh` renders 80 landscape and 80 portrait frames; `python hero.py --glb public/p3/shakti-box.glb` exports the model used by the live 3D viewer.
+- `hero.py`: builds the box as hinged panels from the flat dieline and renders the fold. `render_all.sh` renders 80 landscape and 80 portrait frames; `python hero.py --glb box.glb` exports the model, and `python glb2json.py box.glb ../public/p3/shakti-box.json` turns it into the self-contained glTF file the live 3D viewer loads.
 - `products.py`: product photography for the four sample projects (Cycles stills).
 - `export_web.py`: converts the renders in `blender/out/` to WebP in `public/p3/`.
 
