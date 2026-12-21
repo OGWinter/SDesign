@@ -40,7 +40,9 @@ export function Hero({ anchorRef, dotRef, intro }) {
     const q = gsap.utils.selector(root)
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     // the services strip: drifts on its own and speeds up with the scroll
-    const drift = gsap.to(marq.current, { xPercent: -50, repeat: -1, duration: 34, ease: 'none', paused: reduced })
+    // two identical halves, each wider than any screen (the words repeat inside a half), so sliding one half's width
+    // and jumping back is seamless; the speed stays about 32 px a second whatever the width
+    const drift = gsap.to(marq.current, { xPercent: -50, repeat: -1, duration: Math.max(20, marq.current.scrollWidth / 2 / 32), ease: 'none', paused: reduced })
     const st = ScrollTrigger.create({
       trigger: root.current, start: 'top top', end: 'bottom top',
       onUpdate: s => { if (!reduced) gsap.to(drift, { timeScale: 1 + Math.min(5, Math.abs(s.getVelocity()) / 260), duration: 0.2, overwrite: true, onComplete: () => gsap.to(drift, { timeScale: 1, duration: 0.8 }) }) },
@@ -101,7 +103,7 @@ export function Hero({ anchorRef, dotRef, intro }) {
         <div className="h-marq-in" ref={marq}>
           {[0, 1].map(k => (
             <span key={k} className="h-marq-set">
-              {SERVICES.map(s => <span key={s.id} className="h-marq-item">{s.name}<svg viewBox="-10 -10 20 20"><path d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z" /></svg></span>)}
+              {[0, 1, 2, 3].flatMap(r => SERVICES.map(s => ({ ...s, key: `${r}-${s.id}` }))).map(s => <span key={s.key} className="h-marq-item">{s.name}<svg viewBox="-10 -10 20 20"><path d="M0 -9Q0 0 9 0Q0 0 0 9Q0 0 -9 0Q0 0 0 -9Z" /></svg></span>)}
             </span>
           ))}
         </div>
