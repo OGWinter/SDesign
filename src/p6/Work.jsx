@@ -42,7 +42,7 @@ function Project({ p, flip, spotRef, onOpen }) {
         <span className="pj-line"><span className="pj-name">{p.name}</span><span className="pj-spot" ref={spotRef} /></span>
       </h3>
       <div className="pj-body">
-        <button className="pj-key" type="button" onClick={() => onOpen(p, 0)} style={{ aspectRatio: `${key.w} / ${key.h}` }} aria-label={`Open ${p.name} images`}>
+        <button className="pj-key" type="button" data-cursor="view" onClick={() => onOpen(p, 0)} style={{ aspectRatio: `${key.w} / ${key.h}` }} aria-label={`Open ${p.name} images`}>
           <img src={img(key.id)} alt={key.alt} width={key.w} height={key.h} loading="lazy" decoding="async" />
           <span className="pj-view">View all {p.images.length}</span>
         </button>
@@ -53,7 +53,7 @@ function Project({ p, flip, spotRef, onOpen }) {
           </dl>
           <div className="pj-thumbs">
             {p.images.slice(1).map((im, j) => (
-              <button type="button" key={im.id} onClick={() => onOpen(p, j + 1)} style={{ aspectRatio: `${im.w} / ${im.h}` }} aria-label={`Open image ${j + 2} of ${p.images.length}`}>
+              <button type="button" data-cursor="view" key={im.id} onClick={() => onOpen(p, j + 1)} style={{ aspectRatio: `${im.w} / ${im.h}` }} aria-label={`Open image ${j + 2} of ${p.images.length}`}>
                 <img src={img(im.id)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
               </button>
             ))}

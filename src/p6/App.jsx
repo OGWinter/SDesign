@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 import { Hero } from './Hero'
 import { Guide } from './Guide'
+import { Cursor } from './Cursor'
 import { Work, Viewer } from './Work'
 import { Services, Contact, Footer } from './Sections'
 import { PROJECTS, SERVICES_SPOT, CONTACT_SPOT } from './data'
@@ -15,7 +16,8 @@ ScrollTrigger.config({ ignoreMobileResize: true })
 
 const Lab = import.meta.env.DEV ? lazy(() => import('./Lab')) : null
 
-// Prototype 5: the site is guided by a little cartoon of Gnana.
+// Prototype 6: the site is guided by a little cartoon of Gnana (second round: new character, mouse follower,
+// what he does, his toolbox in 3D).
 export default function App() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('lab')) return <div className="p6"><Suspense><Lab /></Suspense></div>
   return <Site />
@@ -74,6 +76,7 @@ function Site() {
       <Footer guide={guide} />
       <Guide rootRef={root} spots={spots} dotRef={dot} intro={intro} apiRef={guide} />
       <Viewer item={view} onClose={close} onMove={move} />
+      <Cursor />
     </div>
   )
 }

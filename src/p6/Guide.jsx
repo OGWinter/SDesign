@@ -5,6 +5,7 @@ import { LINES } from './data'
 
 // The character's drawing box (see Character.jsx): 248 x 362 units, x = 0 is 124 units in, the ground 352 units down.
 const BW = 248, MID = 124, GROUND = 352
+const WAIT = 1.55 // the walk-in starts while the headline's "idea" is being sketched (Hero.jsx)
 const clamp = gsap.utils.clamp
 const easeIO = t => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2)
 
@@ -89,8 +90,8 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       turn(-1, 0)
       BALL.style.visibility = 'visible'
       const dur = clamp(0.9, 2.4, dist / (212 * 1.9 * kh)) // 212 units/s is his ground speed at walk(1)
-      const walk = gsap.to(g, { off: 0, duration: dur, delay: 0.35, ease: 'none', onStart: () => ch.current.walk(dist / (dur * 212 * kh)), onComplete: arrive })
-      timers = [walk, gsap.delayedCall(0.35 + dur - 0.1, () => ch.current.stop())]
+      const walk = gsap.to(g, { off: 0, duration: dur, delay: WAIT, ease: 'none', onStart: () => ch.current.walk(dist / (dur * 212 * kh)), onComplete: arrive })
+      timers = [walk, gsap.delayedCall(WAIT + dur - 0.1, () => ch.current.stop())]
     }
     const arrive = () => {
       g.intro = false; g.off = 0
@@ -230,7 +231,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       <div className="guide-ball" ref={ball} aria-hidden="true" />
       <div className="guide" ref={wrap}>
         <div className="guide-flip" ref={flip}>
-          <button className="guide-hit" type="button" ref={hit} aria-label="Gnana, the little guide. Tap him to say hi">
+          <button className="guide-hit" type="button" ref={hit} data-cursor="hi" aria-label="Gnana, the little guide. Tap him to say hi">
             <Character ref={ch} />
           </button>
         </div>

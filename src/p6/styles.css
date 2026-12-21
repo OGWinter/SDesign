@@ -61,15 +61,32 @@ html:has(.p6) .proto-switch { left: auto; right: 16px; }
 .h-main { flex: 1; display: flex; align-items: flex-end; padding: 24px 0 clamp(28px, 6vh, 64px); }
 .h-title {
   --guy: 1.6em; /* his drawing box is this tall (he is about 94% of it) */
-  margin: 0; font-size: clamp(60px, 12vw, 228px); line-height: .88; font-weight: 800; letter-spacing: -.06em; white-space: nowrap;
+  width: 100%; margin: 0; font-size: clamp(60px, 12vw, 228px); line-height: .88; font-weight: 800; letter-spacing: -.06em; white-space: nowrap;
 }
-.h-line { display: block; overflow-x: visible; overflow-y: clip; padding: .1em 0 .16em; margin: -.1em 0 -.16em; }
+.h-line { position: relative; display: block; }
 .h-line-2 { padding-left: 1.15em; }
+.h-mask { display: inline-block; overflow: clip; padding: .1em .02em .16em; margin: -.1em -.02em -.16em; vertical-align: bottom; }
 .h-in { display: inline-block; }
+/* type guides, like the cap-height and baseline guides in a type tool */
+.h-rule { position: absolute; left: calc(-1 * var(--pad)); right: calc(-1 * var(--pad)); height: 1px; background: rgba(37,31,179,.28); transform-origin: 0 50%; pointer-events: none; }
+.h-rule-cap { top: .13em; }
+.h-rule-base { top: .8em; }
+.h-line-2 .h-rule { transform-origin: 100% 50%; }
+.h-word { position: relative; display: inline-block; }
+.h-bold { display: inline-block; transform-origin: 50% 70%; }
+.h-sketch { position: absolute; left: -.02em; top: .02em; font: 700 1.02em/1 var(--hand); letter-spacing: -.01em; color: var(--orange); transform: rotate(-4deg); transform-origin: 0 80%; opacity: 0; visibility: hidden; white-space: nowrap; }
+.h-scrib { position: absolute; left: 0; top: 100%; width: 100%; height: auto; overflow: visible; }
+.h-scrib path { fill: none; stroke: var(--orange); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; }
+.h-sel { position: absolute; inset: .14em -.06em .02em -.04em; border: 1.5px solid #3D7CFF; opacity: 0; visibility: hidden; pointer-events: none; }
+.h-hd { position: absolute; width: 11px; height: 11px; margin: -6px 0 0 -6px; border: 1.5px solid #3D7CFF; background: #fff; }
+.h-hd-nw { left: 0; top: 0; } .h-hd-n { left: 50%; top: 0; } .h-hd-ne { left: 100%; top: 0; } .h-hd-e { left: 100%; top: 50%; }
+.h-hd-se { left: 100%; top: 100%; } .h-hd-s { left: 50%; top: 100%; } .h-hd-sw { left: 0; top: 100%; } .h-hd-w { left: 0; top: 50%; }
+.h-tag { position: absolute; left: -1.5px; bottom: calc(100% + 12px); padding: 6px 10px; border-radius: 6px; background: #3D7CFF; color: #fff; font: 600 13px/1 var(--display); letter-spacing: 0; white-space: nowrap; }
+.h-tag::after { content: ''; position: absolute; left: 12px; top: 100%; border: 6px solid transparent; border-top-color: #3D7CFF; }
 .h-dot { display: inline-block; width: .2em; height: .2em; margin-left: .025em; border-radius: 50%; background: var(--orange); opacity: 0; }
 .h-spot { display: inline-block; width: calc(var(--guy) * 248 / 362); height: 0; margin-left: -.16em; }
 
-.h-foot { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; align-items: end; gap: 24px 40px; padding: 22px 0 76px; border-top: 1px solid var(--line); } /* 76px keeps it clear of the prototype switch */
+.h-foot { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto; align-items: end; gap: 24px 40px; padding: 22px 0 28px; border-top: 1px solid var(--line); }
 .h-lede { max-width: 38ch; margin: 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.42; letter-spacing: -.01em; color: var(--ink-2); }
 .h-status { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .h-status .pulse { transform: translateY(-1px); }
@@ -78,6 +95,12 @@ html:has(.p6) .proto-switch { left: auto; right: 16px; }
 .h-cta svg { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--orange); fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
 .h-cta:hover { background: var(--orange); color: var(--ink) !important; }
 .h-cta:hover svg { background: var(--paper); transform: translateY(3px); }
+/* the services strip at the bottom of the first screen (68px keeps it clear of the prototype switch) */
+.h-marq { margin: 0 calc(-1 * var(--pad)) 68px; padding: 14px 0; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.h-marq-in { display: flex; width: max-content; }
+.h-marq-set { display: flex; }
+.h-marq-item { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.h-marq-item svg { width: .7em; height: .7em; fill: var(--orange); }
 
 /* ---------- the guide ---------- */
 .guide, .bub, .guide-ball { position: absolute; left: 0; top: 0; }
@@ -259,3 +282,23 @@ html.p6-lock, html.p6-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .pulse { animation: none; }
 }
+
+/* ---------- mouse follower (Cursor.jsx) ---------- */
+html.p6-cursor, html.p6-cursor * { cursor: none !important; }
+html.p6-cursor .p6 input, html.p6-cursor .p6 textarea { cursor: text !important; }
+.cur { position: fixed; inset: 0; z-index: 2147483001; pointer-events: none; }
+.cur-ink { position: fixed; inset: 0; width: 100%; height: 100%; }
+/* GSAP moves .cur-ring and .cur-nib (and owns their transforms); the drawn parts are their children */
+.cur-nib, .cur-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; opacity: 0; will-change: transform; }
+.cur-nib i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transition: scale .25s; }
+.cur-face { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% -50%; border-radius: 50%; border: 1.5px solid rgba(23,22,26,.55);
+  transition: width .35s cubic-bezier(.2,.9,.25,1), height .35s cubic-bezier(.2,.9,.25,1), background-color .3s, border-color .3s, scale .2s; }
+[data-mode="link"] > .cur-face { width: 62px; height: 62px; border-color: var(--orange); background: rgba(255,100,33,.12); }
+.is-label > .cur-face { width: 92px; height: 92px; border-color: var(--ink); background: var(--ink); }
+[data-mode="hi"] > .cur-face { border-color: var(--orange); background: var(--orange); }
+[data-mode="hi"] .cur-label { color: var(--ink); }
+[data-mode="text"] > .cur-face { width: 4px; height: 4px; border-color: transparent; }
+.is-down > .cur-face { scale: .82; }
+.cur-label { font: 600 14px/1 var(--display); letter-spacing: -.01em; color: var(--paper); white-space: nowrap; opacity: 0; transition: opacity .2s; }
+.is-label .cur-label { opacity: 1; transition-delay: .08s; }
+.cur-ring.is-label ~ .cur-nib i, .cur-ring[data-mode="text"] ~ .cur-nib i { scale: 0; }
