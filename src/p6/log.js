@@ -1,5 +1,5 @@
 // The live build log behind the "Building live" pill on the Prototype 6 preview. Times are IST.
-export const UPDATED = '3:19 PM'
+export const UPDATED = '3:22 PM'
 export const DAY = 'Mon 21 Dec'
 // state: done | now | next
 export const STEPS = [
@@ -9,7 +9,7 @@ export const STEPS = [
   { state: 'done', time: '3:09 PM', text: 'A new first screen' },
   { state: 'done', time: '3:15 PM', text: 'What I really do: he acts out strategy, identity, logo and packaging' },
   { state: 'done', time: '3:19 PM', text: 'Toolbox: 3D tiles for the software he uses' },
-  { state: 'now', text: 'A better projects section' },
-  { state: 'next', text: 'Contact and footer, checked on phones' },
-  { state: 'next', text: 'Your review (nothing goes to GitHub until you say so)' },
+  { state: 'done', time: '3:22 PM', text: 'A better projects section' },
+  { state: 'done', time: '3:22 PM', text: 'Contact and footer, checked on phones' },
+  { state: 'now', text: 'Your review (nothing goes to GitHub until you say so)' },
 ]

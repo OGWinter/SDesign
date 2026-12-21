@@ -71,7 +71,7 @@ export function Contact({ spotRef, guide }) {
     <section className="ct" id="contact" ref={ref} aria-labelledby="ct-h">
       <p className="sec-meta">Let’s talk</p>
       <SpotTitle id="ct-h" text="Got an idea?" spotRef={spotRef} />
-      <p className="ct-sub">Put together a quick brief and I’ll reply within a day. Or just write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p className="ct-sub">Tap a few answers and the brief writes itself. I reply within a day, usually with a question or two. Or just write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       <div className="ct-grid">
         <form className="ct-form" onSubmit={send} noValidate onFocus={e => e.target.matches('input, textarea') && guide.current?.peek(true)} onBlur={() => guide.current?.peek(false)}>
           <fieldset>
@@ -115,6 +115,8 @@ export function Footer({ guide }) {
     ScrollTrigger.create({ trigger: ref.current, start: 'top 70%', once: true, onEnter: () => { guide.current?.say(LINES.bye, 3.2); guide.current?.wave() } })
     if (!reducedMotion()) gsap.from('.ft-word', { yPercent: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ref.current, start: 'top 85%' } })
   }, { scope: ref })
+  // the letters of the wordmark hop when the cursor runs over them
+  const jump = e => { if (!reducedMotion()) gsap.fromTo(e.currentTarget, { y: 0 }, { keyframes: [{ y: '-14%', rotation: gsap.utils.random(-8, 8), duration: 0.18, ease: 'power2.out' }, { y: 0, rotation: 0, duration: 0.6, ease: 'bounce.out' }], overwrite: true }) }
   return (
     <footer className="ft" ref={ref}>
       <div className="ft-links">
@@ -122,7 +124,7 @@ export function Footer({ guide }) {
         <a href={SITE.instagram} target="_blank" rel="noreferrer">Instagram</a>
         <a href="#top">Back to top</a>
       </div>
-      <p className="ft-word" aria-hidden="true">shakti<i>.</i></p>
+      <p className="ft-word" aria-hidden="true">{[...'shakti'].map((c, i) => <span key={i} onPointerEnter={jump}>{c}</span>)}<i onPointerEnter={jump}>.</i></p>
       <p className="ft-small">© 2026 {SITE.studio}, {SITE.place}, India</p>
     </footer>
   )

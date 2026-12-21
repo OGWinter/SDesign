@@ -13,7 +13,7 @@ export const img = id => `./p5/work/${id}.webp`
 // tap = what he says when you tap him there (their own campaign lines).
 export const PROJECTS = [
   {
-    id: 'nutri-pop', num: '01', name: 'Nutri Pop', cat: 'Campaign & packaging', year: '2025', shape: 'tall',
+    id: 'nutri-pop', num: '01', tint: '#F8E6CC', palette: ['#E8402F', '#FFC83D', '#5E9B3A', '#C9A227'], name: 'Nutri Pop', cat: 'Campaign & packaging', year: '2025', shape: 'tall',
     prop: 'popcorn', land: 'Healthy isn’t boring. Want some?', tap: 'Glow from the crunch!',
     intro: 'A popcorn brand for women aged 18 to 35, made to feel like a small self-care ritual instead of just a snack.',
     story: [
@@ -31,7 +31,7 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'lumina', num: '02', name: 'Lumina', cat: 'Brand identity', year: '2025', shape: 'wide',
+    id: 'lumina', num: '02', tint: '#ECE4F2', palette: ['#0D1164', '#640D5F', '#F71470', '#F78D60'], name: 'Lumina', cat: 'Brand identity', year: '2025', shape: 'wide',
     prop: 'shades', land: 'Shine in your style.', tap: 'Where fashion meets passion.',
     intro: 'A fashion label’s identity, built around one line: “Shine in your style”.',
     story: [
@@ -49,7 +49,7 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'happy-hand', num: '03', name: 'Happy Hand', cat: 'Brand identity & packaging', year: '2026', shape: 'wide',
+    id: 'happy-hand', num: '03', tint: '#F6E0E4', palette: ['#A30445', '#5D2F77', '#9DD8F9', '#F5EBDD'], name: 'Happy Hand', cat: 'Brand identity & packaging', year: '2026', shape: 'wide',
     prop: 'box', land: 'Made by hand, for you.', tap: 'Delight delivered!',
     intro: 'Identity and packaging for a handmade chocolate brand, built on connection, love and craft.',
     story: [

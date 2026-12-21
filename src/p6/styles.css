@@ -122,7 +122,10 @@ html:has(.p6) .proto-switch { left: auto; right: 16px; }
 
 /* ---------- work ---------- */
 html.p6-lock, html.p6-lock body { overflow: hidden; }
-.work { padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); }
+.work { --tint: rgba(244,239,230,0); padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); background: var(--tint); transition: none; }
+.pj-pal { display: flex; gap: 8px; margin: 18px 0 0; }
+.pj-pal i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.pj-key img { height: 112% !important; margin-top: -6%; }
 .work-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .work-h { margin: 0; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .work-note { margin: 0; font: 400 21px/1.2 var(--hand); color: var(--blue); }
@@ -233,6 +236,7 @@ html.p6-lock, html.p6-lock body { overflow: hidden; }
 .ft-links a:last-child { margin-left: auto; }
 .ft-word { margin: 10px 0 0; font-size: 27vw; line-height: .8; font-weight: 800; letter-spacing: -.07em; text-align: center; }
 .ft-word i { color: var(--orange); font-style: normal; }
+.ft-word span, .ft-word i { display: inline-block; }
 .ft-small { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
 
 @media (max-width: 860px) {

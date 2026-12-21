@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { PROJECTS, img } from './data'
 
@@ -19,14 +20,23 @@ export function Work({ spotRefs, onOpen }) {
         .from(q('.pj-key img'), { scale: 1.3, duration: 1.8, ease: 'expo.out' }, 0)
         .from(q('.pj-side > *'), { y: 34, autoAlpha: 0, stagger: 0.08, duration: 0.9, ease: 'power3.out' }, 0.2)
         .from(q('.pj-thumbs button'), { y: 24, autoAlpha: 0, stagger: 0.06, duration: 0.7, ease: 'power3.out' }, 0.45)
+        .from(q('.pj-pal i'), { scale: 0, duration: 0.5, stagger: 0.06, ease: 'back.out(2.5)' }, 0.5)
+      // the key image drifts inside its frame as you scroll past
+      gsap.fromTo(q('.pj-key img'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: q('.pj-key')[0], start: 'top bottom', end: 'bottom top', scrub: true } })
     })
+    // the page takes on a pale tint of each brand while you are on it
+    const W = ref.current
+    gsap.utils.toArray('.pj').forEach((pj, i) => ScrollTrigger.create({
+      trigger: pj, start: 'top 55%', end: 'bottom 45%',
+      onToggle: self => gsap.to(W, { '--tint': self.isActive ? PROJECTS[i].tint : 'rgba(244,239,230,0)', duration: 0.8, ease: 'power2.out', overwrite: 'auto' }),
+    }))
   }, { scope: ref })
 
   return (
     <section className="work" id="work" ref={ref} aria-labelledby="work-h">
       <div className="work-head">
         <h2 className="work-h" id="work-h">Selected work</h2>
-        <p className="work-note">three brands, start to finish</p>
+        <p className="work-note">three brands, start to finish ↓</p>
       </div>
       {PROJECTS.map((p, i) => <Project key={p.id} p={p} flip={i === 2} spotRef={spotRefs[i]} onOpen={onOpen} />)}
     </section>
@@ -48,6 +58,7 @@ function Project({ p, flip, spotRef, onOpen }) {
         </button>
         <div className="pj-side">
           <p className="pj-intro">{p.intro}</p>
+          <p className="pj-pal" aria-label={`Brand colours: ${p.palette.join(', ')}`}>{p.palette.map(c => <i key={c} style={{ background: c }} title={c} />)}</p>
           <dl className="pj-story">
             {p.story.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
