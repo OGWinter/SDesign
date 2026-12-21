@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { istStatus, SERVICES } from './data'
+import { SERVICES } from './data'
 import { useMagnet } from './Cursor'
 
 export function Nav() {
@@ -29,11 +29,6 @@ const HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w']
 // up with the type at every screen size.
 export function Hero({ anchorRef, dotRef, intro }) {
   const root = useRef(null), cta = useRef(null), marq = useRef(null)
-  const [status, setStatus] = useState(istStatus)
-  useEffect(() => {
-    const id = setInterval(() => setStatus(istStatus()), 15000)
-    return () => clearInterval(id)
-  }, [])
   useMagnet(cta)
 
   useGSAP(() => {
@@ -96,7 +91,6 @@ export function Hero({ anchorRef, dotRef, intro }) {
       </div>
       <div className="h-foot">
         <p className="h-lede">I’m Gnana Kumar, brand designer at Shakti Studio. I take ideas from the first sketch to the shelf: the strategy, the identity, the logo and the box it comes in.</p>
-        <p className="h-status"><span className="pulse" aria-hidden="true" /><span><b>{status.time}</b> in Andhra Pradesh.<br />{status.text}</span></p>
         <a className="h-cta" href="#work" ref={cta}><span>See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
       </div>
       <div className="h-marq" aria-hidden="true">

@@ -109,17 +109,3 @@ export const LINES = {
     ['hop', 'Got an idea? I’m in!', 'happy'],
   ],
 }
-
-// The time in Andhra Pradesh (IST, UTC+5:30) and what he is probably doing then
-export function istStatus(now = Date.now()) {
-  const d = new Date(now + 5.5 * 36e5), h = d.getUTCHours(), m = d.getUTCMinutes()
-  const time = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
-  const text = h < 6 ? 'Probably asleep, I’ll reply in the morning.'
-    : h < 9 ? 'Probably on my first coffee.'
-      : h < 13 ? 'Probably sketching logos.'
-        : h < 14 ? 'Probably at lunch.'
-          : h < 18 ? 'Probably deep in a brand project.'
-            : h < 21 ? 'Probably answering emails.'
-              : 'Probably winding down for the day.'
-  return { time, text }
-}
