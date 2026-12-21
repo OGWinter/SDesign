@@ -23,7 +23,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     const W = wrap.current, B = bub.current, BI = bubIn.current, BALL = ball.current, FL = flip.current
     // at: the spot he is on or heading to (-1 = the corner); t: 0..1 through a jump from src (a frozen point)
     const g = { at: 0, t: 1, src: null, cur: null, arc: 90, off: 0, face: 1, fixed: null, ready: false, intro: false,
-      lastY: scrollY, vel: 0, still: 0, bw: 0, bh: 0, side: '', hx: 0, hy: 0, docked: false, peek: 0 }
+      lastY: scrollY, vel: 0, still: 0, cand: 0, candN: 0, landedAt: 0, said: {}, bw: 0, bh: 0, side: '', hx: 0, hy: 0, docked: false, peek: 0 }
     let timers = [], hideCall, landCall, propCall, cancelled = false, taps = 0
 
     const vwNow = () => document.documentElement.clientWidth
@@ -46,10 +46,31 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
         const r = el.getBoundingClientRect(), k = r.width / BW, head = r.top - 345 * k
         const ok = i === g.at ? head > -70 * k && r.top < vh + 30 : head > 8 && r.top < vh - 12
         if (!ok) return
-        const d = Math.abs(r.top - 170 * k - vh / 2)
+        // the spot he is on gets a head start, so two spots near the middle can't trade him back and forth
+        const d = Math.abs(r.top - 170 * k - vh / 2) - (i === g.at ? vh * 0.12 : 0)
         if (d < bestD) { bestD = d; best = i }
       })
       return best
+    }
+    // he only sets off once the same new place has been wanted for a few frames in a row (a fast fling passes
+    // spots by in a blink: he waits for the page to settle instead of chasing every one), and not again until he
+    // has landed and stood for a moment, unless the place he is on or heading to has gone off screen
+    const decide = () => {
+      const want = pick()
+      if (want === g.at) { g.cand = g.at; g.candN = 0; return }
+      if (want !== g.cand) { g.cand = want; g.candN = 0 }
+      g.candN++
+      const busy = g.t < 1 || performance.now() - g.landedAt < 700
+      const gone = !stillOk(g.at)
+      if (g.candN >= (gone ? 4 : busy ? 40 : 8)) go(want)
+    }
+    // is the place he is on (or heading to) still a fair place to be?
+    const stillOk = i => {
+      if (i < 0) return true
+      const el = spots[i].ref.current
+      if (!el) return false
+      const r = el.getBoundingClientRect(), k = r.width / BW
+      return r.top - 345 * k > -70 * k && r.top < innerHeight + 30
     }
 
     const setFixed = on => {
@@ -122,12 +143,15 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     }
     const land = p => {
       if (p !== g.at) return
+      g.landedAt = performance.now()
+      if (landCall?.isActive() || landCall?.progress() < 1) { landCall.kill(); if (!reduced) ch.current.air(false) }
       if (p < 0) { if (!g.docked) { g.docked = true; say(LINES.dock, 2.6, 'wink') } return }
       const s = spots[p]
       turn(1)
       if (s.prop) propCall = gsap.delayedCall(reduced ? 0 : 0.16, () => { if (g.at === p && g.t >= 1) ch.current.prop(s.prop) })
       else if (s.pose) propCall = gsap.delayedCall(reduced ? 0 : 0.2, () => { if (g.at === p && g.t >= 1) ch.current.pose(s.pose()) })
-      if (!s.quiet?.()) say(typeof s.land === 'function' ? s.land() : s.land, 4)
+      const now = performance.now(), fresh = now - (g.said[p] || -1e9) > 9000
+      if (fresh && !s.quiet?.()) { g.said[p] = now; say(typeof s.land === 'function' ? s.land() : s.land, 4) }
     }
 
     const tick = () => {
@@ -135,8 +159,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       if (!g.ready || !root || !spots[0].ref.current) return
       const rr = root.getBoundingClientRect(), vw = vwNow()
 
-      const want = pick()
-      if (want !== g.at) go(want)
+      decide()
 
       // in the corner he walks while the page scrolls, facing the way it goes
       const y = scrollY, v = y - g.lastY
@@ -213,6 +236,8 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     document.fonts.ready.then(() => {
       if (cancelled) return
       g.ready = true
+      const first = pick() // opened scrolled down: go straight to the right place
+      if (first !== 0) { g.cand = first; go(first) }
       tick()
       ch.current.idle(true)
       W.style.visibility = 'visible'
