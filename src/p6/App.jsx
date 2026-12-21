@@ -10,7 +10,8 @@ import { Cursor } from './Cursor'
 import { Work, Viewer } from './Work'
 import { Contact, Footer } from './Sections'
 import { Process } from './Process'
-import { PROJECTS, PROCESS, CONTACT_SPOT } from './data'
+import { Tools } from './Tools'
+import { PROJECTS, PROCESS, TOOLS_SPOT, CONTACT_SPOT } from './data'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -28,12 +29,13 @@ function Site() {
   const root = useRef(null), dot = useRef(null), lenis = useRef(null), guide = useRef(null)
   const [intro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [view, setView] = useState(null) // { p, i } while the image viewer is open
-  // the guide's spots: the end of the headline, the process board, each project title and the contact title
+  // the guide's spots: the end of the headline, the process board, each project title, the toolbox and contact titles
   const proc = useRef(0) // the step of "what I do" that is showing
   const spots = useMemo(() => [
     { ref: createRef() },
     { ref: createRef(), pose: () => PROCESS[proc.current].pose, land: () => PROCESS[proc.current].line, quiet: () => innerWidth < 860 },
     ...PROJECTS.map(p => ({ ref: createRef(), prop: p.prop, land: p.land, tap: p.tap })),
+    { ref: createRef(), ...TOOLS_SPOT },
     { ref: createRef(), ...CONTACT_SPOT },
   ], [])
   const projectSpots = useMemo(() => spots.slice(2, 2 + PROJECTS.length).map(s => s.ref), [spots])
@@ -77,6 +79,7 @@ function Site() {
       <main>
         <Process spotRef={spots[1].ref} onStep={onStep} />
         <Work spotRefs={projectSpots} onOpen={open} />
+        <Tools spotRef={spots[n - 2].ref} />
         <Contact spotRef={spots[n - 1].ref} guide={guide} />
       </main>
       <Footer guide={guide} />

@@ -81,6 +81,15 @@ export const PROCESS = [
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Now everything matches.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
+// The toolbox (Tools.jsx, ToolsScene.jsx). Illustrator and Photoshop are what their own files were made in.
+export const TOOLS = [
+  { id: 'ai', name: 'Illustrator', short: 'Ai', bg: '#330000', fg: '#FF9A00', use: 'Logos, marks and packaging dielines. Where the vectors live.' },
+  { id: 'ps', name: 'Photoshop', short: 'Ps', bg: '#001E36', fg: '#31A8FF', use: 'Mockups, retouching and campaign visuals.' },
+  { id: 'id', name: 'InDesign', short: 'Id', bg: '#49021F', fg: '#FF3366', use: 'Brand guidelines and anything that gets printed with many pages.' },
+  { id: 'figma', name: 'Figma', use: 'Social posts, decks and quick layouts to share.' },
+  { id: 'pencil', name: 'Pencil and paper', use: 'Where every single idea starts.' },
+]
+export const TOOLS_SPOT = { land: 'My favourite toys.', tap: 'Pencil first. Always.' }
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
 export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
 export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']
