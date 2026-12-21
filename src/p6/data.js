@@ -1,0 +1,110 @@
+// Prototype 6 content. Project images are in public/p5/work/.
+export const SITE = {
+  name: 'Gnana Kumar',
+  studio: 'Shakti Studio',
+  place: 'Andhra Pradesh',
+  email: 'gnanakumar710@gmail.com',
+  instagram: 'https://www.instagram.com/shaktidesigner',
+}
+
+export const img = id => `./p5/work/${id}.webp`
+
+// The three real projects. prop = what he holds on the project's title, land = what he says when he gets there,
+// tap = what he says when you tap him there (their own campaign lines).
+export const PROJECTS = [
+  {
+    id: 'nutri-pop', num: '01', name: 'Nutri Pop', cat: 'Campaign & packaging', year: '2025', shape: 'tall',
+    prop: 'popcorn', land: 'Healthy isn’t boring. Want some?', tap: 'Glow from the crunch!',
+    intro: 'A popcorn brand for women aged 18 to 35, made to feel like a small self-care ritual instead of just a snack.',
+    story: [
+      ['Challenge', 'Reach young women as a ritual, not a snack.'],
+      ['Strategy', 'Make it more than food: a story of health, glow and confidence.'],
+      ['Direction', 'Soft neutrals with pops of green and gold.'],
+      ['Result', 'A brand that doesn’t just feed your body. It fuels your confidence.'],
+    ],
+    images: [
+      { id: 'np-1', w: 1200, h: 1500, alt: 'Nutri Pop campaign poster: the popcorn bag in a wooden crate of corn, in a corn field at sunset' },
+      { id: 'np-2', w: 1080, h: 1350, alt: 'Nutri Pop identity: rows of red and yellow popcorn bags on red' },
+      { id: 'np-4', w: 1080, h: 1350, alt: 'Nutri Pop emotion poster: a smiling woman holding a popcorn tub, with stickers saying healthy isn’t boring' },
+      { id: 'np-3', w: 1080, h: 1350, alt: 'Nutri Pop design direction: round stickers of the NP monogram in green, yellow and pink' },
+      { id: 'np-5', w: 1080, h: 1350, alt: 'Nutri Pop result poster: the bag in a crate among corn cobs' },
+    ],
+  },
+  {
+    id: 'lumina', num: '02', name: 'Lumina', cat: 'Brand identity', year: '2025', shape: 'wide',
+    prop: 'shades', land: 'Shine in your style.', tap: 'Where fashion meets passion.',
+    intro: 'A fashion label’s identity, built around one line: “Shine in your style”.',
+    story: [
+      ['Values', 'Minimalism, authenticity, comfort and confidence.'],
+      ['Mark', 'A four-point sparkle that also works alone, on a tag, an app icon or a bag.'],
+      ['Colour', 'Deep navy and plum, lifted by hot pink and a soft peach.'],
+      ['Rollout', 'Social posts, store front, bags, apparel, a billboard and cards.'],
+    ],
+    images: [
+      { id: 'lu-1', w: 1920, h: 1080, alt: 'Lumina hero: a model in a plum leather jacket next to the white Lumina logo' },
+      { id: 'lu-2', w: 1920, h: 1080, alt: 'The pink Lumina logo with its sparkle mark on deep navy' },
+      { id: 'lu-4', w: 1920, h: 1080, alt: 'A pink Lumina shopping bag carried over a shoulder' },
+      { id: 'lu-5', w: 1920, h: 1080, alt: 'A Lumina billboard at dusk: shine in your style' },
+      { id: 'lu-3', w: 1920, h: 1080, alt: 'Lumina colour palette cards beside a poster that says where fashion meets passion' },
+    ],
+  },
+  {
+    id: 'happy-hand', num: '03', name: 'Happy Hand', cat: 'Brand identity & packaging', year: '2026', shape: 'wide',
+    prop: 'box', land: 'Made by hand, for you.', tap: 'Delight delivered!',
+    intro: 'Identity and packaging for a handmade chocolate brand, built on connection, love and craft.',
+    story: [
+      ['Logo', 'The H is two people coming together; the space between them is a heart. The H and the Y make a smile.'],
+      ['Script', '“hand” is written by hand, because every chocolate is made by hand.'],
+      ['Colour', 'Cherry red for love, royal purple for craft, sky blue for trust, cream for simplicity.'],
+      ['Packaging', '“Delight Delivered”: gift boxes with a heart-shaped window.'],
+    ],
+    images: [
+      { id: 'hh-4', w: 1920, h: 1080, alt: 'A Happy Hand chocolate box with a heart window on a marble counter' },
+      { id: 'hh-1', w: 1920, h: 1080, alt: 'The Happy Hand logo in cream on cherry red' },
+      { id: 'hh-2', w: 1920, h: 1080, alt: 'Happy Hand logo concept with handwritten notes about the H, the heart and the smile' },
+      { id: 'hh-5', w: 1920, h: 1080, alt: 'Two pairs of hands passing a Happy Hand gift box' },
+      { id: 'hh-3', w: 1920, h: 1080, alt: 'Happy Hand colour palette: cherry red, royal purple, sky blue and cream' },
+    ],
+  },
+]
+
+export const SERVICES = [
+  { id: 'strategy', name: 'Brand strategy', text: 'Who it’s for, what it stands for, and the story behind every design choice.', line: 'First I ask: who is it for, and why should they care?' },
+  { id: 'identity', name: 'Brand identity', text: 'The whole look: logo, colour, type, imagery and the rules that hold it together.', line: 'Then the look: colour, type, the whole kit.' },
+  { id: 'logo', name: 'Logo design', text: 'Simple, lasting marks that read on a tiny sticker and on a shop front.', line: 'A mark that works on a sticker and on a shop sign.' },
+  { id: 'packaging', name: 'Packaging design', text: 'Packs that earn a second look on the shelf, delivered print-ready.', line: 'And a pack people want to pick up and keep.' },
+]
+export const SERVICES_SPOT = { prop: 'bulb', land: 'Here’s how I can help.', tap: 'Ideas are my favourite thing.' }
+export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
+export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
+export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']
+
+// What he says in his speech bubble. taps: [move, line, mood]
+export const LINES = {
+  hello: 'Hey! I’m Gnana. I build brands.',
+  scroll: 'Scroll down, I’ll show you around.',
+  dock: 'I’ll tag along.',
+  bye: 'Thanks for stopping by!',
+  taps: [
+    ['wave', 'Oh, hi again!', 'happy'],
+    ['sip', 'Coffee first. Then logos.'],
+    ['scratch', 'Hmm… what if the logo smiled?'],
+    ['watch', 'Wait, is it that late already?', 'wow'],
+    ['stretch', 'Long day of kerning.'],
+    ['hop', 'Got an idea? I’m in!', 'happy'],
+  ],
+}
+
+// The time in Andhra Pradesh (IST, UTC+5:30) and what he is probably doing then
+export function istStatus(now = Date.now()) {
+  const d = new Date(now + 5.5 * 36e5), h = d.getUTCHours(), m = d.getUTCMinutes()
+  const time = `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`
+  const text = h < 6 ? 'Probably asleep, I’ll reply in the morning.'
+    : h < 9 ? 'Probably on my first coffee.'
+      : h < 13 ? 'Probably sketching logos.'
+        : h < 14 ? 'Probably at lunch.'
+          : h < 18 ? 'Probably deep in a brand project.'
+            : h < 21 ? 'Probably answering emails.'
+              : 'Probably winding down for the day.'
+  return { time, text }
+}
