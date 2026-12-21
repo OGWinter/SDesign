@@ -75,9 +75,13 @@ html:has(.p6) .proto-switch { left: auto; right: 16px; }
 .h-status b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .h-cta { display: inline-flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--ink); color: var(--paper) !important; font-size: 16px; font-weight: 600; text-decoration: none; transition: background .25s, color .25s; }
 .h-cta > span, .h-cta > svg { display: inline-block; }
-.h-cta svg { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--orange); fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.h-cta svg { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--orange); fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .h-cta:hover { background: var(--orange); color: var(--ink) !important; }
-.h-cta:hover svg { background: var(--paper); transform: translateY(3px); }
+.h-cta:hover svg { background: var(--paper); }
+/* GSAP owns the arrow's transform (magnet), so the hover nudge moves the drawn path instead */
+.h-cta svg path { transition: transform .3s; }
+.h-cta:hover svg path { transform: translateY(2px); }
+.ct-actions .h-cta:hover svg path { transform: translateX(2px); }
 /* the services strip at the bottom of the first screen (68px keeps it clear of the prototype switch) */
 .h-marq { margin: 0 calc(-1 * var(--pad)) 68px; padding: 14px 0; overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .h-marq-in { display: flex; width: max-content; }
@@ -197,7 +201,7 @@ html.p6-lock, html.p6-lock body { overflow: hidden; }
 .ct-form input, .ct-form textarea { display: block; width: 100%; padding: 14px 16px; border: 1.5px solid rgba(23,22,26,.3); border-radius: 14px; background: rgba(255,255,255,.65); color: var(--ink); font: 400 17px/1.4 var(--display); transition: border-color .2s, background .2s; }
 .ct-form textarea { resize: vertical; min-height: 120px; }
 .ct-form input:focus, .ct-form textarea:focus { outline: none; border-color: var(--ink); background: #fff; }
-.ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; }
 .ct-actions .h-cta { border: 0; cursor: pointer; font-family: var(--display); }
 .ct-copy { padding: 12px 4px; border: 0; background: none; color: var(--ink); font: 600 15px/1 var(--display); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; cursor: pointer; }
 .ct-note { min-height: 1.4em; margin: -8px 0 0; font-size: 14px; color: var(--ink-2); }
