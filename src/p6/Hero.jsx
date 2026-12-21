@@ -7,7 +7,7 @@ import { useMagnet } from './Cursor'
 
 export function Nav() {
   const cta = useRef(null)
-  useMagnet(cta, 0.22)
+  useMagnet(cta, 0.3, 50)
   return (
     <nav className="nav" aria-label="Main">
       <a className="logo" href="#top" aria-label="Shakti Studio, back to the top">shakti<i>.</i></a>

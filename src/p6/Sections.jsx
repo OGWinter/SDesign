@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { SITE, NEEDS, WHEN, LINES } from './data'
+import { useMagnet } from './Cursor'
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -20,7 +21,8 @@ const NEED_LINES = { 'Brand strategy': 'Love a good “why”.', 'Brand identity
 const WHEN_LINES = ['On it. Let’s move fast.', 'Plenty of time to do it well.', 'Happy to just chat.']
 
 export function Contact({ spotRef, guide }) {
-  const ref = useRef(null)
+  const ref = useRef(null), sendBtn = useRef(null)
+  useMagnet(sendBtn)
   const [needs, setNeeds] = useState([])
   const [when, setWhen] = useState('')
   const [f, setF] = useState({ name: '', email: '', idea: '' })
@@ -88,7 +90,7 @@ export function Contact({ spotRef, guide }) {
           </div>
           <label className="ct-idea"><span><b>4</b> Your idea</span><textarea rows="4" value={f.idea} onChange={set('idea')} placeholder="A sentence or two is plenty." required /></label>
           <div className="ct-actions">
-            <button className="h-cta" type="submit"><span>Send the brief</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+            <button className="h-cta" type="submit" ref={sendBtn}><span>Send the brief</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
             <button className="ct-copy" type="button" onClick={copy}>{copied ? 'Copied!' : 'Copy my email'}</button>
           </div>
           <p className="ct-note" role="status">{note}</p>

@@ -47,6 +47,21 @@ export function Cursor() {
     }
     if (!reduced) gsap.ticker.add(draw)
 
+    // the ring hugs a magnetic button while the cursor is on it (it takes the button's size and sits on its centre)
+    const F = R.firstElementChild
+    let hug = null
+    const stuck = (x, y) => {
+      const el = document.elementFromPoint(x, y)?.closest('[data-magnet]')
+      if (el !== hug) {
+        hug = el
+        R.classList.toggle('is-stuck', !!el)
+        if (!el) { F.style.width = F.style.height = F.style.borderRadius = '' }
+      }
+      if (!el) return null
+      const r = el.getBoundingClientRect()
+      F.style.width = `${r.width + 14}px`; F.style.height = `${r.height + 14}px`; F.style.borderRadius = '999px'
+      return { x: r.left + r.width / 2 + (x - (r.left + r.width / 2)) * 0.12, y: r.top + r.height / 2 + (y - (r.top + r.height / 2)) * 0.12 }
+    }
     const setMode = (m, text = '') => {
       if (m === mode && L.textContent === text) return
       mode = m
@@ -57,7 +72,9 @@ export function Cursor() {
     const onMove = e => {
       if (e.pointerType && e.pointerType !== 'mouse') return
       const x = e.clientX, y = e.clientY
-      nx(x); ny(y); rx(x); ry(y)
+      nx(x); ny(y)
+      const mag = stuck(x, y)
+      if (mag) { rx(mag.x); ry(mag.y) } else { rx(x); ry(y) }
       if (!shown) { shown = true; gsap.set(R, { x, y }); gsap.to([R, N], { autoAlpha: 1, duration: 0.2 }) }
       if (!reduced && (!last || Math.hypot(x - last.x, y - last.y) > 2)) { pts.push({ x, y, t: performance.now() }); last = { x, y } }
       const el = e.target instanceof Element ? e.target : null
@@ -95,18 +112,42 @@ export function Cursor() {
 
 const WORDS = { view: 'View', drag: 'Drag', hi: 'Say hi', open: 'Open', send: 'Send', copy: 'Copy' }
 
-// Buttons that lean towards the cursor a little when it comes close
-export function useMagnet(ref, strength = 0.28) {
+// Magnetic buttons: once the cursor comes within `reach` px of the button's edge it is pulled towards the cursor,
+// its label and icon follow a little further (so it feels soft), and the icon turns to point at the cursor.
+// The cursor ring snaps onto it (see stuck() above). Leaving the zone springs it back.
+export function useMagnet(ref, strength = 0.4, reach = 90) {
   useEffect(() => {
     const el = ref.current
-    if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' })
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches || (import.meta.env.DEV && location.search.includes('fine'))
+    if (!el || !fine || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.dataset.magnet = reach
+    const inner = el.querySelectorAll(':scope > span, :scope > svg')
+    const icon = el.querySelector(':scope > svg')
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3' }), yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3' })
+    const ix = [...inner].map(n => gsap.quickTo(n, 'x', { duration: 0.6, ease: 'power3' })), iy = [...inner].map(n => gsap.quickTo(n, 'y', { duration: 0.6, ease: 'power3' }))
+    let on = false
     const move = e => {
-      const r = el.getBoundingClientRect()
-      xTo((e.clientX - (r.left + r.width / 2)) * strength); yTo((e.clientY - (r.top + r.height / 2)) * strength)
+      if (e.pointerType && e.pointerType !== 'mouse' && !import.meta.env.DEV) return
+      const r = el.getBoundingClientRect(), x0 = gsap.getProperty(el, 'x'), y0 = gsap.getProperty(el, 'y')
+      const cx = r.left - x0 + r.width / 2, cy = r.top - y0 + r.height / 2
+      const dx = e.clientX - cx, dy = e.clientY - cy
+      // distance from the button's edge (0 inside it)
+      const ex = Math.max(0, Math.abs(dx) - r.width / 2), ey = Math.max(0, Math.abs(dy) - r.height / 2)
+      const near = Math.hypot(ex, ey) < reach
+      if (near) {
+        on = true
+        const k = strength * (1 - Math.hypot(ex, ey) / reach * 0.5)
+        xTo(dx * k); yTo(dy * k)
+        ix.forEach(f => f(dx * k * 0.35)); iy.forEach(f => f(dy * k * 0.35))
+        if (icon) gsap.to(icon, { scale: 1.12, duration: 0.3, overwrite: 'auto' })
+      } else if (on) {
+        on = false
+        gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)', overwrite: true })
+        gsap.to(inner, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.35)', overwrite: true })
+        if (icon) gsap.to(icon, { scale: 1, duration: 0.3 })
+      }
     }
-    const leave = () => { xTo(0); yTo(0) }
-    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave)
-    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave) }
-  }, [ref, strength])
+    addEventListener('pointermove', move, { passive: true })
+    return () => { removeEventListener('pointermove', move); delete el.dataset.magnet }
+  }, [ref, strength, reach])
 }
