@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { istStatus, SERVICES } from './data'
-import { BuildChip } from './Build'
 import { useMagnet } from './Cursor'
 
 export function Nav() {
@@ -12,7 +11,6 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Main">
       <a className="logo" href="#top" aria-label="Shakti Studio, back to the top">shakti<i>.</i></a>
-      <BuildChip />
       <div className="nav-links">
         <a href="#work">Work</a>
         <a href="#process">What I do</a>
