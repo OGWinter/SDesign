@@ -74,7 +74,13 @@ export const SERVICES = [
   { id: 'logo', name: 'Logo design', text: 'Simple, lasting marks that read on a tiny sticker and on a shop front.', line: 'A mark that works on a sticker and on a shop sign.' },
   { id: 'packaging', name: 'Packaging design', text: 'Packs that earn a second look on the shelf, delivered print-ready.', line: 'And a pack people want to pick up and keep.' },
 ]
-export const SERVICES_SPOT = { prop: 'bulb', land: 'Here’s how I can help.', tap: 'Ideas are my favourite thing.' }
+// What I do, acted out (Process.jsx): the four services in the order a brand gets made. pose and line are his.
+export const PROCESS = [
+  { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for, why would they care, and how should it feel? The answers become the brief every design choice comes back to.', pose: 'think', line: 'First: who is this really for?' },
+  { id: 'logo', name: 'Logo design', title: 'Then, lots of sketches.', text: 'Pencil first, always. The one that survives gets redrawn in Illustrator, point by point, until it works on a tiny sticker and on a shop sign.', pose: 'draw', line: 'Sketch, sketch… this one!' },
+  { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Now everything matches.' },
+  { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
+]
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
 export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
 export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']

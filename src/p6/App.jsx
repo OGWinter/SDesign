@@ -8,8 +8,9 @@ import { Hero } from './Hero'
 import { Guide } from './Guide'
 import { Cursor } from './Cursor'
 import { Work, Viewer } from './Work'
-import { Services, Contact, Footer } from './Sections'
-import { PROJECTS, SERVICES_SPOT, CONTACT_SPOT } from './data'
+import { Contact, Footer } from './Sections'
+import { Process } from './Process'
+import { PROJECTS, PROCESS, CONTACT_SPOT } from './data'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
@@ -27,15 +28,20 @@ function Site() {
   const root = useRef(null), dot = useRef(null), lenis = useRef(null), guide = useRef(null)
   const [intro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [view, setView] = useState(null) // { p, i } while the image viewer is open
-  // the guide's spots: the end of the headline, each project title, the services title and the contact title
+  // the guide's spots: the end of the headline, the process board, each project title and the contact title
+  const proc = useRef(0) // the step of "what I do" that is showing
   const spots = useMemo(() => [
     { ref: createRef() },
+    { ref: createRef(), pose: () => PROCESS[proc.current].pose, land: () => PROCESS[proc.current].line, quiet: () => innerWidth < 860 },
     ...PROJECTS.map(p => ({ ref: createRef(), prop: p.prop, land: p.land, tap: p.tap })),
-    { ref: createRef(), ...SERVICES_SPOT },
     { ref: createRef(), ...CONTACT_SPOT },
   ], [])
-  const projectSpots = useMemo(() => spots.slice(1, 1 + PROJECTS.length).map(s => s.ref), [spots])
+  const projectSpots = useMemo(() => spots.slice(2, 2 + PROJECTS.length).map(s => s.ref), [spots])
   const n = spots.length
+  const onStep = useCallback(i => {
+    proc.current = i
+    guide.current?.poseAt(1, PROCESS[i].pose, PROCESS[i].line)
+  }, [])
 
   useEffect(() => {
     const l = new Lenis({ lerp: 0.1 })
@@ -69,8 +75,8 @@ function Site() {
     <div className="p6" ref={root}>
       <Hero anchorRef={spots[0].ref} dotRef={dot} intro={intro} />
       <main>
+        <Process spotRef={spots[1].ref} onStep={onStep} />
         <Work spotRefs={projectSpots} onOpen={open} />
-        <Services spotRef={spots[n - 2].ref} guide={guide} />
         <Contact spotRef={spots[n - 1].ref} guide={guide} />
       </main>
       <Footer guide={guide} />

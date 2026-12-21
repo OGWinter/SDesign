@@ -126,7 +126,8 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       const s = spots[p]
       turn(1)
       if (s.prop) propCall = gsap.delayedCall(reduced ? 0 : 0.16, () => { if (g.at === p && g.t >= 1) ch.current.prop(s.prop) })
-      say(s.land, 4)
+      else if (s.pose) propCall = gsap.delayedCall(reduced ? 0 : 0.2, () => { if (g.at === p && g.t >= 1) ch.current.pose(s.pose()) })
+      if (!s.quiet?.()) say(typeof s.land === 'function' ? s.land() : s.land, 4)
     }
 
     const tick = () => {
@@ -198,6 +199,8 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       say,
       nod: () => ch.current.nod(),
       scribble: () => ch.current.scribble(),
+      // on spot i (standing there, not mid-jump): strike a pose and say a line
+      poseAt: (i, pose, line) => { if (g.at === i && g.t >= 1) { ch.current.pose(pose); if (!spots[i].quiet?.()) say(line, 3.2) } },
       cheer: () => { if (g.t < 1) return; if (!ch.current.burst()) ch.current.hop() },
       wave: () => { if (g.t >= 1 && !(g.at >= 0 && spots[g.at].prop)) ch.current.wave() },
       peek: on => gsap.to(g, { peek: on && vwNow() < 700 ? 1 : 0, duration: reduced ? 0 : 0.4, ease: 'power2.inOut', overwrite: 'auto' }),

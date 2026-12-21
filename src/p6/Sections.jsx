@@ -1,8 +1,8 @@
-import { useCallback, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { SITE, SERVICES, NEEDS, WHEN, LINES } from './data'
+import { SITE, NEEDS, WHEN, LINES } from './data'
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -12,54 +12,6 @@ function SpotTitle({ id, text, spotRef }) {
     <h2 className="sec-title" id={id}>
       <span className="pj-line"><span className="sec-name">{text}</span><span className="pj-spot" ref={spotRef} /></span>
     </h2>
-  )
-}
-
-/* ---------- services: hover a row (or scroll to it on a phone) and he explains it ---------- */
-const ICONS = {
-  strategy: <><circle pathLength="1" cx="32" cy="32" r="22" /><circle pathLength="1" cx="32" cy="32" r="12" /><path pathLength="1" d="M32 32 L52 12 M45 12 H52 V19" /></>,
-  identity: <><path pathLength="1" d="M32 10 C18 10 9 20 9 32 C9 44 19 54 30 54 C35 54 36 50 34 46 C32 42 35 38 40 38 H46 C51 38 55 34 55 28 C55 17 45 10 32 10 Z" /><circle pathLength="1" cx="21" cy="30" r="3.5" /><circle pathLength="1" cx="27" cy="19" r="3.5" /><circle pathLength="1" cx="39" cy="18" r="3.5" /><circle pathLength="1" cx="47" cy="27" r="3.5" /></>,
-  logo: <><path pathLength="1" d="M32 54 L17 31 L25 11 H39 L47 31 Z" /><path pathLength="1" d="M32 54 V37" /><circle pathLength="1" cx="32" cy="32" r="4.5" /></>,
-  packaging: <><path pathLength="1" d="M10 22 L32 12 L54 22 L32 32 Z" /><path pathLength="1" d="M10 22 V44 L32 54 V32" /><path pathLength="1" d="M54 22 V44 L32 54" /><path pathLength="1" d="M21 17 L43 27 V35" /></>,
-}
-
-export function Services({ spotRef, guide }) {
-  const ref = useRef(null)
-  const [on, setOn] = useState(-1)
-  const last = useRef(-1)
-  const pick = useCallback(i => {
-    setOn(i)
-    if (last.current === i) return
-    last.current = i
-    guide.current?.say(SERVICES[i].line, 3.4); guide.current?.nod()
-  }, [guide])
-
-  useGSAP(() => {
-    if (!reducedMotion()) {
-      gsap.from('.sec-name', { yPercent: 110, duration: 1.05, ease: 'power4.out', scrollTrigger: { trigger: '.sec-title', start: 'top 82%' } })
-      gsap.from('.sv-row', { y: 40, autoAlpha: 0, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.sv-list', start: 'top 82%' } })
-    }
-    // without a mouse, the row in the middle of the screen is the one he talks about
-    if (!matchMedia('(hover: hover)').matches) {
-      gsap.utils.toArray('.sv-row').forEach((row, i) => ScrollTrigger.create({ trigger: row, start: 'top 58%', end: 'bottom 42%', onToggle: self => self.isActive && pick(i) }))
-    }
-  }, { scope: ref })
-
-  return (
-    <section className="sv" id="services" ref={ref} aria-labelledby="sv-h">
-      <p className="sec-meta">Services</p>
-      <SpotTitle id="sv-h" text="What I do" spotRef={spotRef} />
-      <ol className="sv-list">
-        {SERVICES.map((s, i) => (
-          <li key={s.id} className={`sv-row${on === i ? ' on' : ''}`} onPointerEnter={e => e.pointerType === 'mouse' && pick(i)}>
-            <span className="sv-n">0{i + 1}</span>
-            <h3>{s.name}</h3>
-            <p>{s.text}</p>
-            <svg className="sv-ic" viewBox="0 0 64 64" aria-hidden="true">{ICONS[s.id]}</svg>
-          </li>
-        ))}
-      </ol>
-    </section>
   )
 }
 

@@ -302,3 +302,47 @@ html.p6-cursor .p6 input, html.p6-cursor .p6 textarea { cursor: text !important;
 .cur-label { font: 600 14px/1 var(--display); letter-spacing: -.01em; color: var(--paper); white-space: nowrap; opacity: 0; transition: opacity .2s; }
 .is-label .cur-label { opacity: 1; transition-delay: .08s; }
 .cur-ring.is-label ~ .cur-nib i, .cur-ring[data-mode="text"] ~ .cur-nib i { scale: 0; }
+
+/* ---------- what I do (Process.jsx): pinned, the sketchbook page fills in step by step ---------- */
+.pr { position: relative; }
+.pr-stage { --sp: clamp(118px, 11vw, 176px); display: flex; flex-direction: column; height: 100vh; height: 100svh; padding: clamp(64px, 9vh, 100px) var(--pad) clamp(70px, 9vh, 96px); }
+.pr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: clamp(16px, 3vh, 34px); }
+.pr-head .sec-meta { order: 2; margin: 0 0 6px; }
+.pr-title { margin: 0; font-size: clamp(40px, 5.2vw, 88px); line-height: .92; font-weight: 800; letter-spacing: -.05em; }
+.pr-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: calc(var(--sp) + 40px); align-items: center; }
+.pr-steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.pr-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); color: rgba(23,22,26,.32); transition: color .4s; }
+.pr-steps li.past { color: rgba(23,22,26,.5); }
+.pr-steps li.on { color: var(--ink); }
+.pr-n { padding-top: 7px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pr-steps h3 { margin: 0; font-size: clamp(22px, 2vw, 32px); line-height: 1.05; font-weight: 700; letter-spacing: -.035em; }
+.pr-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2,.8,.2,1); }
+.pr-more > div { overflow: hidden; }
+.on .pr-more { grid-template-rows: 1fr; }
+.pr-lead { margin: 8px 0 4px; font: 700 23px/1.15 var(--hand); color: var(--orange); }
+.pr-text { margin: 0 0 4px; max-width: 42ch; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.pr-art { height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.pr-frame { position: relative; width: min(100%, calc((100svh - 300px) * 800 / 560)); }
+.pr-board { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 22px 30px rgba(23,22,26,.13)) drop-shadow(0 2px 3px rgba(23,22,26,.1)); }
+.pr-hand { font-family: var(--hand); }
+.pr-sans { font-family: var(--display); }
+.pr-mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; }
+.pr-spot { position: absolute; left: calc(-1 * var(--sp) - 14px); top: 100%; width: var(--sp); height: 0; }
+.pr-bar { position: absolute; left: 0; right: 0; top: calc(100% + 18px); height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.pr-bar i { position: absolute; inset: 0; background: var(--orange); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+@media (max-width: 860px) {
+  .pr-stage { --sp: 96px; padding-top: 84px; padding-bottom: 76px; }
+  .pr-head .sec-meta { display: none; }
+  .pr-title { font-size: clamp(34px, 9vw, 56px); }
+  .pr-grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 26px; align-items: start; }
+  .pr-art { order: -1; height: auto; }
+  .pr-frame { width: min(100%, calc((100svh - 380px) * 800 / 560)); }
+  .pr-steps { border-top: 0; padding-right: calc(var(--sp) + 6px); }
+  .pr-steps li { display: none; border: 0; padding: 0; }
+  .pr-steps li.on { display: grid; }
+  /* he stands at the bottom right, beside the step text (no speech bubble here on phones: the step says it) */
+  .pr-stage { position: relative; }
+  .pr-frame { position: static; margin-right: auto; }
+  .pr-spot { left: auto; right: var(--pad); top: calc(100% - 72px); }
+  .pr-bar { display: none; }
+}
