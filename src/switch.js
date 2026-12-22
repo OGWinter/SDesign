@@ -1,6 +1,6 @@
-// Small floating switch to flip between prototypes (?p=1, ?p=2, ?p=3, ?p=5, ?p=6).
+// Small floating switch to flip between prototypes (?p=1, ?p=2, ?p=3, ?p=5, ?p=6, ?p=7).
 // Plain DOM so it works the same on top of either app. Each choice is a normal link (full page load).
-export function mountSwitch(current, all = [1, 2, 3, 5, 6]) {
+export function mountSwitch(current, all = [1, 2, 3, 5, 6, 7]) {
   const style = document.createElement('style')
   style.textContent = `
 .proto-switch { position: fixed; left: 16px; bottom: 16px; z-index: 2147483000; display: flex; align-items: center; gap: 2px;
