@@ -73,6 +73,11 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       return r.top - 345 * k > -70 * k && r.top < innerHeight + 30
     }
 
+    const pinnedNow = i => {
+      if (i < 0) return false
+      const pin = spots[i].ref.current?.closest('.pin-spacer')?.firstElementChild
+      return !!pin && pin.style.position === 'fixed'
+    }
     const setFixed = on => {
       if (g.fixed === on) return
       g.fixed = on
@@ -177,7 +182,10 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       }
       g.cur = p
       const { fx, fy, k } = p
-      setFixed(!(g.t >= 1 && g.at >= 0))
+      // on a spot his layer scrolls with the page, except while that spot's section is pinned (the "What I do"
+      // board): then the spot stays put on screen, so he must too, or phones (which scroll before scripts run)
+      // show him sliding off and snapping back on every scroll
+      setFixed(!(g.t >= 1 && g.at >= 0) || pinnedNow(g.at))
       const ox = g.fixed ? 0 : -rr.left, oy = g.fixed ? 0 : -rr.top // viewport -> layer coordinates
       W.style.transform = `translate(${fx - MID * k + ox}px,${fy - GROUND * k + oy}px) scale(${k})`
       g.hx = fx; g.hy = fy - 262 * k
