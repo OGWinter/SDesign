@@ -111,7 +111,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     const showDot = () => { BALL.style.visibility = 'hidden'; dotRef.current.style.opacity = 1 }
     const startIntro = () => {
       const a = spots[0].ref.current.getBoundingClientRect(), kh = a.width / BW
-      const dist = vwNow() - (a.left + MID * kh) + 92 * kh
+      const dist = vwNow() - (a.left + MID * kh) + 150 * kh // far enough that no part of him (mug, hair) peeks in
       g.off = g.dist = dist; g.intro = true
       turn(-1, 0)
       BALL.style.visibility = 'visible'
