@@ -7,12 +7,11 @@ import { AE_LOGO } from './aeLogo'
 
 // What he really does, built out of his own sketchbook. The section pins and, step by step, a real page of his
 // (cut out of the photo, dot grid removed) sits on the left of the board, and a sheet of tracing paper slides over
-// the right where the finished design draws itself on top: the Dart notes become the brief, the Mizora pencil page
-// becomes the circle-built wordmark, the Age Essential wordmark sketch is traced and filled in its mineral green with
-// the kit around it, and the Happy Hand drawing becomes the Manmatha Madhuram bar: the pack is inked on the tracing
+// the right where the finished design draws itself on top. Age Essential for the first three: the notes become the
+// brief, the star page becomes the calm star (a square less four circles), the wordmark sketch is traced and filled
+// in its mineral green with the kit around it, and the Happy Hand drawing becomes the Manmatha Madhuram bar: the pack is inked on the tracing
 // paper, then folds onto the box and the chocolate slides up out of it. onStep(i) tells the guide which step is showing.
 const P = { ink: '#17161A', mute: '#8A857C', orange: '#FF6421', sel: '#3D7CFF', hl: '#FFD54A' }
-const K = '#121212', MI = '#1F2A22'
 const sparkle = (cx, cy, r, k = 0.22) => `M${cx} ${cy - r}C${cx + r * k} ${cy - r * k} ${cx + r * k} ${cy - r * k} ${cx + r} ${cy}C${cx + r * k} ${cy + r * k} ${cx + r * k} ${cy + r * k} ${cx} ${cy + r}C${cx - r * k} ${cy + r * k} ${cx - r * k} ${cy + r * k} ${cx - r} ${cy}C${cx - r * k} ${cy - r * k} ${cx - r * k} ${cy - r * k} ${cx} ${cy - r}Z`
 const draw = { pathLength: 1, className: 'pr-draw' }
 const pen = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }
@@ -31,10 +30,11 @@ function Trace({ children, tag }) {
 }
 
 // The Age Essential wordmark (aeLogo.js). outline: just its lines, for tracing.
-function AeLogo({ outline, fill = AE.green }) {
+// star: another colour for the dot of the e (path 3)
+function AeLogo({ outline, fill = AE.green, star = fill }) {
   return <g>{AE_LOGO.ds.map((d, i) => (outline
     ? <path key={i} d={d} {...draw} fill="none" stroke={fill} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-    : <path key={i} d={d} fill={fill} />))}</g>
+    : <path key={i} d={d} fill={i === 3 ? star : fill} />))}</g>
 }
 // its calm star: a square with a quarter circle (r = 0.477 of the side) taken out of each corner, in a 100 box
 const CALM_STAR = 'M47.7 0H52.3A47.7 47.7 0 0 0 100 47.7V52.3A47.7 47.7 0 0 0 52.3 100H47.7A47.7 47.7 0 0 0 0 52.3V47.7A47.7 47.7 0 0 0 47.7 0Z'
@@ -56,76 +56,67 @@ function Board() {
         ))}
       </g>
 
-      {/* 1 strategy: his Dart notes, the bits that matter highlighted, become the brief */}
+      {/* 1 strategy: his Age Essential notes, the bits that matter highlighted, become the brief (from the deck) */}
       <g className="pr-step pr-s1">
-        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Dart</text>
+        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Age Essential</text>
         <g className="pr-hls" style={{ mixBlendMode: 'multiply' }} fill={P.hl} opacity=".75">
-          <rect className="pr-hl" x="280" y="100" width="102" height="19" rx="4" />
-          <rect className="pr-hl" x="55" y="134" width="50" height="19" rx="4" />
-          <rect className="pr-hl" x="322" y="428" width="40" height="22" rx="4" />
-          <rect className="pr-hl" x="86" y="477" width="30" height="20" rx="4" />
+          <rect className="pr-hl" x="64" y="125" width="50" height="16" rx="4" />
+          <rect className="pr-hl" x="207" y="123" width="148" height="17" rx="4" />
+          <rect className="pr-hl" x="234" y="144" width="80" height="16" rx="4" />
+          <rect className="pr-hl" x="314" y="144" width="50" height="16" rx="4" />
+          <rect className="pr-hl" x="163" y="361" width="166" height="19" rx="4" />
         </g>
-        <image className="pr-sk" href="./p8/sk/s-dart-notes.webp" x="40" y="72" width="360" height="323" />
-        <image className="pr-sk" href="./p8/sk/s-pingvin.webp" x="40" y="404" width="360" height="125" />
-        <path {...draw} {...pen} d="M246 508 C 238 490, 300 480, 326 494 C 340 506, 300 526, 262 520 C 240 516, 236 500, 252 492" stroke={P.orange} strokeWidth="3" />
-        <Trace tag="THE BRIEF · DART">
+        <image className="pr-sk" href="./p8/sk/s-ae-notes.webp" x="40" y="72" width="360" height="228.8" />
+        <image className="pr-sk" href="./p8/sk/s-ae-guide.webp" x="40" y="318" width="300" height="66" />
+        <path {...draw} {...pen} d="M228 160 C 224 138, 362 132, 372 150 C 380 170, 246 176, 232 166 C 222 158, 232 146, 252 140" stroke={P.orange} strokeWidth="3" />
+        <Trace tag="THE BRIEF · AGE ESSENTIAL">
           <g className="pr-lines">
-            <text x="438" y="160" fontSize="24" fill={P.ink} className="pr-hand">A dart: small, sharp, fast.</text>
-            <text x="438" y="192" fontSize="18" fill={P.mute} className="pr-hand">→ the brand should feel quick + fun</text>
-            <text x="438" y="256" fontSize="24" fill={P.ink} className="pr-hand">A penguin can’t fly…</text>
-            <text x="438" y="288" fontSize="24" fill={P.ink} className="pr-hand">but it still “flies”.</text>
-            <text x="438" y="360" fontSize="18" fill={P.mute} className="pr-hand">→ so the mascot is a penguin called</text>
+            <text x="438" y="160" fontSize="24" fill={P.ink} className="pr-hand">Skincare for every day:</text>
+            <text x="438" y="192" fontSize="18" fill={P.mute} className="pr-hand">→ science-led, honest, simple</text>
+            <text x="438" y="256" fontSize="24" fill={P.ink} className="pr-hand">Not trend-driven.</text>
+            <text x="438" y="288" fontSize="24" fill={P.ink} className="pr-hand">Not fear-led.</text>
+            <text x="438" y="360" fontSize="18" fill={P.mute} className="pr-hand">→ so the whole brand should feel</text>
           </g>
-          <text className="pr-hand pr-pop" x="592" y="448" fontSize="62" fontWeight="700" fill={P.orange} textAnchor="middle">Pendaro.</text>
-          <path {...draw} {...pen} d="M474 418 C 500 386, 690 384, 712 420 C 730 456, 520 476, 476 446 C 458 432, 470 414, 490 404" stroke={P.orange} strokeWidth="3" />
+          <text className="pr-hand pr-pop" x="592" y="448" fontSize="62" fontWeight="700" fill={P.orange} textAnchor="middle">Calm.</text>
+          <path {...draw} {...pen} d="M512 418 C 530 388, 662 386, 678 420 C 692 454, 538 472, 514 446 C 500 432, 510 414, 528 404" stroke={P.orange} strokeWidth="3" />
         </Trace>
         <g {...pen} stroke={P.orange} strokeWidth="2.2" strokeDasharray="0" opacity=".9">
-          <path {...draw} d="M384 110 C 404 114, 414 138, 432 152" />
-          <path {...draw} d="M364 432 C 394 400, 402 300, 432 266" />
-          <path {...draw} d="M330 500 C 366 506, 410 484, 446 452" />
+          <path {...draw} d="M358 128 C 386 128, 412 140, 432 154" />
+          <path {...draw} d="M368 158 C 400 192, 404 262, 432 282" />
+          <path {...draw} d="M334 374 C 372 382, 418 410, 476 430" />
         </g>
       </g>
 
-      {/* 2 logo: his Mizora page, two tries crossed out, one circled, then traced as the circle-built wordmark */}
+      {/* 2 logo: his star page, two sharp tries crossed out, the calm one circled, then built on tracing paper: a square
+          less four circles, inked, and it becomes the dot of the e */}
       <g className="pr-step pr-s2">
-        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Mizora</text>
-        <image className="pr-sk" href="./p8/sk/s-mizora.webp" x="40" y="80" width="350" height="311" />
+        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: the star</text>
+        <image className="pr-sk" href="./p8/sk/s-ae-star.webp" x="40" y="78" width="360" height="252" />
         <g {...pen} stroke="#D9352B" strokeWidth="3.4">
-          <path {...draw} d="M186 172 L230 224 M230 172 L186 224" />
-          <path {...draw} d="M60 282 L184 314 M184 282 L60 314" />
+          <path {...draw} d="M276 103 L302 129 M302 103 L276 129" />
+          <path {...draw} d="M240 174 L266 200 M266 174 L240 200" />
         </g>
-        <path {...draw} {...pen} d="M300 102 C 220 98, 210 160, 296 162 C 380 164, 376 102, 286 108" stroke={P.orange} strokeWidth="3.4" />
-        <text className="pr-hand pr-fade" x="270" y="426" fontSize="22" fill={P.ink} textAnchor="middle">this one: clean, round</text>
-        <path {...draw} {...pen} d="M372 126 C 396 116, 416 136, 428 162" stroke={P.ink} strokeWidth="2.6" />
-        <Trace tag="TRACED · MIZORA">
-          <g transform="translate(432 200) scale(.64)">
-            <g className="pr-guide" stroke={P.sel} strokeWidth="2" opacity=".55"><path d="M-20 39 H 500 M-20 100 H 500" /></g>
-            <g {...pen} stroke={P.sel} strokeWidth="2.4" opacity=".8">
-              <circle {...draw} cx="39" cy="50" r="28" /><circle {...draw} cx="95" cy="50" r="28" /><circle {...draw} cx="154" cy="8" r="13" />
-              <circle {...draw} cx="293" cy="69.5" r="39" /><circle {...draw} cx="393" cy="72" r="33" /><circle {...draw} cx="450" cy="69.5" r="30.5" />
-            </g>
-            <g className="pr-ink" {...pen} stroke={MI} strokeWidth="22">
-              <path {...draw} d="M11 100 V39 M11 50 A28 28 0 0 1 67 50 V100 M67 50 A28 28 0 0 1 123 50 V100" />
-              <path {...draw} d="M154 100 V39" />
-              <path {...draw} d="M184 39 H236 L184 100 H236" />
-              <path {...draw} d="M360 100 V39 M360 72 A33 33 0 0 1 393 39 H400" />
-              <circle {...draw} cx="450" cy="69.5" r="30.5" /><path {...draw} d="M481 39 V100" />
-            </g>
-            <g className="pr-fruit">
-              <g><circle cx="293" cy="69.5" r="39" fill="#F7A928" /><circle cx="293" cy="69.5" r="25" fill="none" stroke="#FBF6EC" strokeWidth="3" opacity=".8" /><ellipse cx="293" cy="69.5" rx="11" ry="16" fill="#E07B12" transform="rotate(-25 293 69.5)" /></g>
-              <circle cx="154" cy="8" r="13" fill="#D8283E" />
-              <path d="M160 -2 C158 -18 170 -26 186 -26 C186 -10 176 -2 160 -2 Z" fill="#2F8F4E" />
-            </g>
+        <path {...draw} {...pen} d="M298 230 C 246 232, 250 320, 306 322 C 364 324, 364 230, 300 234" stroke={P.orange} strokeWidth="3.4" />
+        <text className="pr-hand pr-fade" x="214" y="364" fontSize="22" fill={P.ink} textAnchor="middle">this one: soft, flat tips</text>
+        <path {...draw} {...pen} d="M352 262 C 380 254, 404 244, 428 232" stroke={P.ink} strokeWidth="2.6" />
+        <Trace tag="TRACED · THE STAR">
+          <g className="pr-guide" stroke={P.sel} strokeWidth="1.6" opacity=".55" strokeDasharray="4 5"><path d="M591 140 V352 M470 246 H712" /></g>
+          <g {...pen} stroke={P.sel} strokeWidth="2.2" opacity=".8">
+            <rect {...draw} x="526" y="181" width="130" height="130" />
+            <circle {...draw} cx="526" cy="181" r="62" /><circle {...draw} cx="656" cy="181" r="62" />
+            <circle {...draw} cx="656" cy="311" r="62" /><circle {...draw} cx="526" cy="311" r="62" />
           </g>
+          <path className="pr-starfill" d={CALM_STAR} fill={AE.green} transform="translate(526 181) scale(1.3)" />
+          <g className="pr-ink"><path {...draw} d={CALM_STAR} transform="translate(526 181) scale(1.3)" fill="none" stroke={AE.green} strokeWidth="2.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /></g>
           <g className="pr-anchors" fill="#fff" stroke={P.sel} strokeWidth="1.6">
-            {[[439, 264], [475, 264], [511, 264], [457, 214], [493, 214]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 4.5} y={y - 4.5} width="9" height="9" />)}
+            {[[591, 181], [656, 246], [591, 311], [526, 246]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 4.5} y={y - 4.5} width="9" height="9" />)}
           </g>
-          <image className="pr-badge" href="./p8/sk/mizora-mark.webp" x="452" y="318" width="96" height="105" />
+          <g className="pr-badge"><g transform="translate(452 376) scale(.24) translate(-250 -96)"><AeLogo star={AE.clay} /></g></g>
           <g className="pr-fade2">
-            <text x="566" y="360" fontSize="22" fill={P.ink} className="pr-hand">and the badge,</text>
-            <text x="566" y="388" fontSize="22" fill={P.ink} className="pr-hand">for the cap.</text>
-            <rect x="452" y="452" width="96" height="28" rx="6" fill={P.sel} />
-            <text x="500" y="471" fontSize="14" fontWeight="600" fill="#fff" textAnchor="middle" className="pr-sans">Pen tool</text>
+            <text x="586" y="404" fontSize="22" fill={P.ink} className="pr-hand">and it dots</text>
+            <text x="586" y="430" fontSize="22" fill={P.ink} className="pr-hand">the e.</text>
+            <rect x="586" y="448" width="96" height="28" rx="6" fill={P.sel} />
+            <text x="634" y="467" fontSize="14" fontWeight="600" fill="#fff" textAnchor="middle" className="pr-sans">Pen tool</text>
           </g>
         </Trace>
       </g>
@@ -211,7 +202,7 @@ export function Process({ spotRef, onStep }) {
     gsap.set(q('.pr-draw'), { strokeDasharray: 1, strokeDashoffset: 1 })
     gsap.set(q('.pr-step'), { autoAlpha: 0 })
     gsap.set(q('.pr-hl'), { scaleX: 0, transformOrigin: '0% 50%', transformBox: 'fill-box' })
-    gsap.set(q('.pr-sw, .pr-card, .pr-badge, .pr-fruit > *, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%', transformBox: 'fill-box' })
+    gsap.set(q('.pr-sw, .pr-card, .pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%', transformBox: 'fill-box' })
     // a draw path with round caps shows a dot before it starts: keep each one hidden until its draw begins
     const ink = (n, sel, at, dur, stagger = 0) => {
       const els = sq(n, sel)
@@ -241,12 +232,12 @@ export function Process({ spotRef, onStep }) {
     tl.from(trace(2), { autoAlpha: 0, x: 60, duration: 0.1 }, 1.3)
       .from(sq(2, '.pr-guide'), { autoAlpha: 0, duration: 0.04 }, 1.38)
     ink(2, '.pr-trace g[stroke="#3D7CFF"] .pr-draw', 1.4, 0.06, 0.02)
-    ink(2, '.pr-ink .pr-draw', 1.5, 0.05, 0.03)
+    ink(2, '.pr-ink .pr-draw', 1.48, 0.1)
     tl.to(sq(2, '.pr-trace g[stroke="#3D7CFF"]'), { opacity: 0.22, duration: 0.06 }, 1.66)
       .to(sq(2, '.pr-guide'), { opacity: 0.2, duration: 0.06 }, 1.66)
-    tl.from(sq(2, '.pr-fruit > *'), { scale: 0, duration: 0.06, stagger: 0.03, ease: 'back.out(2.4)' }, 1.68)
+    tl.from(sq(2, '.pr-starfill'), { autoAlpha: 0, duration: 0.06 }, 1.6)
       .from(sq(2, '.pr-anchors > *'), { autoAlpha: 0, scale: 0, duration: 0.04, stagger: 0.01 }, 1.7)
-      .from(sq(2, '.pr-badge'), { autoAlpha: 0, scale: 0.4, rotation: -30, duration: 0.1, ease: 'back.out(1.8)' }, 1.76)
+      .from(sq(2, '.pr-badge'), { autoAlpha: 0, scale: 0.5, rotation: -8, duration: 0.1, ease: 'back.out(1.8)' }, 1.76)
       .from(sq(2, '.pr-fade2'), { autoAlpha: 0, duration: 0.06 }, 1.82)
       .to(s(2), { autoAlpha: 0, duration: 0.06 }, 1.94)
     // 3
@@ -303,7 +294,7 @@ export function Process({ spotRef, onStep }) {
     <section className="pr" id="process" ref={ref} aria-labelledby="pr-h">
       <div className="pr-stage" ref={stage}>
         <div className="pr-head">
-          <p className="sec-meta">What I do</p>
+          <p className="sec-meta">How I do</p>
           <h2 className="pr-title" id="pr-h">From a sketch<br />to the shelf.</h2>
         </div>
         <div className="pr-grid">

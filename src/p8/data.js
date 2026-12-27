@@ -41,7 +41,7 @@ export const PROJECTS = [
       ['Rollout', 'Night cream, face serum, billboards, a website and its browser tab.'],
     ],
     images: [
-      { id: 'ae-1', w: 1920, h: 1080, alt: 'An Age Essential billboard by a road: a woman touching her cheek beside the icon and the line simple essential skincare' },
+      { id: 'ae-6', w: 1920, h: 1080, alt: 'An Age Essential poster in a subway station: Everyday Moisture Done Right, beside a woman smoothing cream on her cheek' },
       { id: 'ae-2', w: 1920, h: 1080, alt: 'The Age Essential logo in mineral green on cream: a serif Age with a star for the dot of the e, and essential below' },
       { id: 'ae-3', w: 1920, h: 1080, alt: 'The eight-arm Age Essential icon on mineral green, cut out to show a woman’s face' },
       { id: 'ae-4', w: 1920, h: 1080, alt: 'A white Age Essential night cream tube with a green flip cap, the icon cropped at its bottom edge' },
@@ -76,7 +76,7 @@ export const SERVICES = [
 ]
 // What I do, acted out (Process.jsx) on his own sketch pages: the four services in the order a brand gets made. pose and line are his.
 export const PROCESS = [
-  { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for, why would they care, and how should it feel? The answers become the brief every design choice comes back to.', pose: 'think', line: 'Why a penguin? It still “flies”!' },
+  { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for, why would they care, and how should it feel? The answers become the brief every design choice comes back to.', pose: 'think', line: 'Calm, not loud. That’s the brief.' },
   { id: 'logo', name: 'Logo design', title: 'Then, lots of sketches.', text: 'Pencil first, always. The one that survives gets redrawn in Illustrator, point by point, until it works on a tiny sticker and on a shop sign.', pose: 'draw', line: 'Sketch, sketch… this one!' },
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
