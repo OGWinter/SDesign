@@ -3,12 +3,14 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { PROCESS } from './data'
+import { AE_LOGO } from './aeLogo'
 
 // What he really does, built out of his own sketchbook. The section pins and, step by step, a real page of his
 // (cut out of the photo, dot grid removed) sits on the left of the board, and a sheet of tracing paper slides over
 // the right where the finished design draws itself on top: the Dart notes become the brief, the Mizora pencil page
-// becomes the circle-built wordmark, his last Pendaro page becomes the mascot and kit, and the Happy Hand drawing is
-// inked and folds into the box. onStep(i) tells the guide which step is showing.
+// becomes the circle-built wordmark, the Age Essential wordmark sketch is traced and filled in its mineral green with
+// the kit around it, and the Happy Hand drawing becomes the Manmatha Madhuram bar: the pack is inked on the tracing
+// paper, then folds onto the box and the chocolate slides up out of it. onStep(i) tells the guide which step is showing.
 const P = { ink: '#17161A', mute: '#8A857C', orange: '#FF6421', sel: '#3D7CFF', hl: '#FFD54A' }
 const K = '#121212', MI = '#1F2A22'
 const sparkle = (cx, cy, r, k = 0.22) => `M${cx} ${cy - r}C${cx + r * k} ${cy - r * k} ${cx + r * k} ${cy - r * k} ${cx + r} ${cy}C${cx + r * k} ${cy + r * k} ${cx + r * k} ${cy + r * k} ${cx} ${cy + r}C${cx - r * k} ${cy + r * k} ${cx - r * k} ${cy + r * k} ${cx - r} ${cy}C${cx - r * k} ${cy - r * k} ${cx - r * k} ${cy - r * k} ${cx} ${cy - r}Z`
@@ -28,37 +30,22 @@ function Trace({ children, tag }) {
   )
 }
 
-// Pendaro, as drawn in the v2 sheet (wave pose). outline: just his lines, for tracing.
-function Pendaro({ outline }) {
-  const o = outline ? { ...draw, fill: 'none', stroke: K, strokeWidth: 2.2, vectorEffect: 'non-scaling-stroke' } : null
-  const f = c => (outline ? o : { fill: c })
-  return (
-    <g>
-      {!outline && <><rect x="138" y="352" width="34" height="34" fill={K} /><rect x="228" y="352" width="34" height="34" fill={K} /></>}
-      <rect x="100" y="376" width="96" height="30" rx="15" {...f(K)} /><rect x="204" y="376" width="96" height="30" rx="15" {...f(K)} />
-      <path d="M92 196 C70 214 50 246 40 286 C62 280 82 262 96 246 Z" {...f(K)} />
-      <path d="M306 214 C334 196 356 150 364 98 C380 120 380 172 360 206 C346 228 326 240 306 250 Z" {...f(K)} />
-      <path d="M200 70 C290 70 312 96 314 160 L318 300 C320 348 292 366 200 366 C108 366 80 348 82 300 L86 160 C88 96 110 70 200 70 Z" {...f(K)} />
-      <path d="M198 72 C196 52 200 38 208 26" {...(outline ? o : { fill: 'none', stroke: K, strokeWidth: 10, strokeLinecap: 'round' })} />
-      <path d="M206 34 C214 18 232 12 248 16 C242 32 226 40 206 34 Z" {...f(K)} />
-      <path d="M200 118 C262 118 274 134 274 178 L276 296 C276 330 258 342 200 342 C142 342 124 330 124 296 L126 178 C126 134 138 118 200 118 Z" {...f('#fff')} />
-      <ellipse cx="164" cy="160" rx="27" ry="23" {...(outline ? o : { fill: '#fff', stroke: K, strokeWidth: 7 })} />
-      <ellipse cx="236" cy="160" rx="27" ry="23" {...(outline ? o : { fill: '#fff', stroke: K, strokeWidth: 7 })} />
-      {!outline && <><circle cx="170" cy="153" r="11" fill={K} /><circle cx="242" cy="153" r="11" fill={K} /><circle cx="174" cy="149" r="3.5" fill="#fff" /><circle cx="246" cy="149" r="3.5" fill="#fff" /></>}
-      <circle cx="200" cy="200" r="9" {...(outline ? o : { fill: '#fff', stroke: K, strokeWidth: 6 })} />
-      <rect x="146" y="222" width="108" height="98" rx="34" {...(outline ? o : { fill: '#fff', stroke: K, strokeWidth: 9 })} />
-      <rect x="166" y="240" width="68" height="62" rx="20" {...(outline ? o : { fill: '#fff', stroke: K, strokeWidth: 8 })} />
-      <rect x="186" y="258" width="28" height="26" rx="8" {...(outline ? o : { fill: '#FF3B1F' })} />
-    </g>
-  )
+// The Age Essential wordmark (aeLogo.js). outline: just its lines, for tracing.
+function AeLogo({ outline, fill = AE.green }) {
+  return <g>{AE_LOGO.ds.map((d, i) => (outline
+    ? <path key={i} d={d} {...draw} fill="none" stroke={fill} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    : <path key={i} d={d} fill={fill} />))}</g>
 }
+// its calm star: a square with a quarter circle (r = 0.477 of the side) taken out of each corner, in a 100 box
+const CALM_STAR = 'M47.7 0H52.3A47.7 47.7 0 0 0 100 47.7V52.3A47.7 47.7 0 0 0 52.3 100H47.7A47.7 47.7 0 0 0 0 52.3V47.7A47.7 47.7 0 0 0 47.7 0Z'
+const AE = { green: '#204B42', clay: '#C98150', cream: '#F5F1EA', peach: '#FFEADE' }
 
 function Board() {
   return (
     <svg className="pr-board" viewBox="0 0 800 560" role="img" aria-label="A page from his sketchbook, with tracing paper on top where the finished design draws itself">
       <defs>
         <pattern id="pr-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.3" fill="#DED5C4" /></pattern>
-        <clipPath id="pr-lidclip"><rect className="pr-lidwipe" x="-10" y="-10" width="620" height="0" /></clipPath>
+        <clipPath id="pr-lidclip"><rect className="pr-lidwipe" x="-10" y="-10" width="520" height="0" /></clipPath>
       </defs>
       <rect x="0" y="0" width="800" height="560" rx="14" fill="#FFFDF8" />
       <rect x="0" y="0" width="800" height="560" rx="14" fill="url(#pr-dots)" />
@@ -143,60 +130,69 @@ function Board() {
         </Trace>
       </g>
 
-      {/* 3 identity: his last Pendaro page, traced and filled, and the kit that grows out of it */}
+      {/* 3 identity: the Age Essential wordmark sketch, traced and filled in mineral green, and the kit that grows out of it */}
       <g className="pr-step pr-s3">
-        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Pendaro</text>
-        <image className="pr-sk" href="./p8/sk/s-pendaro.webp" x="40" y="86" width="360" height="187" />
+        <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Age Essential</text>
+        <image className="pr-sk" href="./p8/sk/s-age.webp" x="40" y="70" width="340" height="229.5" />
         <g className="pr-fade2">
-          <text x="44" y="306" fontSize="19" fill={P.ink} className="pr-hand">keep: black body, white face,</text>
-          <text x="44" y="332" fontSize="19" fill={P.ink} className="pr-hand">the target mouth, the sprout.</text>
+          <text x="44" y="324" fontSize="19" fill={P.ink} className="pr-hand">keep: no bar on the A, the loop,</text>
+          <text x="44" y="350" fontSize="19" fill={P.ink} className="pr-hand">and a calm star for the dot.</text>
         </g>
-        <path {...draw} {...pen} d="M118 140 C 80 150, 82 230, 130 232 C 180 234, 186 150, 140 140" stroke={P.orange} strokeWidth="3" />
+        <path {...draw} {...pen} d="M262 84 C 270 66, 300 76, 296 98 C 292 118, 258 116, 256 98 C 254 86, 262 78, 276 78" stroke={P.orange} strokeWidth="3" />
         <g className="pr-kit">
-          {[['#121212', 'Ink'], ['#FF3B1F', 'Bull red'], ['#FFFFFF', 'White'], ['#F3EEE4', 'Paper']].map(([c], i) => (
-            <g key={c} className="pr-sw" transform={`translate(${44 + i * 62} 356)`}>
+          {[AE.green, AE.clay, AE.cream, AE.peach].map((c, i) => (
+            <g key={c} className="pr-sw" transform={`translate(${44 + i * 62} 368)`}>
               <rect width="52" height="52" rx="10" fill={c} stroke={i > 1 ? '#D6CBB5' : 'none'} />
               <text x="0" y="68" fontSize="9.5" fill={P.mute} className="pr-mono">{c}</text>
             </g>
           ))}
-          <image className="pr-sw" href="./p8/sk/cups.webp" x="40" y="440" width="170" height="86" />
-          <g className="pr-sw"><image href="./p8/sk/dart-aa.webp" x="256" y="452" width="96" height="52" /><text x="258" y="522" fontSize="11" fill={P.mute} className="pr-sans">Titan One</text></g>
+          <g className="pr-sw" transform="translate(44 454)"><rect width="72" height="72" rx="14" fill={AE.green} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo fill={AE.cream} /></g></g>
+          <g className="pr-sw" transform="translate(128 454)"><rect width="72" height="72" rx="14" fill={AE.peach} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo /></g></g>
+          <g className="pr-sw" transform="translate(212 454)"><rect width="72" height="72" rx="14" fill={AE.cream} stroke="#D6CBB5" /><path d={CALM_STAR} fill={AE.clay} transform="translate(14 14) scale(.44)" /></g>
         </g>
-        <Trace tag="TRACED · PENDARO">
-          <g transform="translate(480 116) scale(.5)">
-            <g className="pr-fill"><Pendaro /></g>
-            <g className="pr-outline"><Pendaro outline /></g>
+        <Trace tag="TRACED · AGE ESSENTIAL">
+          <g transform="translate(322.3 76) scale(.554)">
+            <g className="pr-fill"><AeLogo /></g>
+            <g className="pr-outline"><AeLogo outline /></g>
           </g>
-          <g className="pr-card" transform="rotate(-5 590 400)"><image href="./p8/sk/dart-card.webp" x="490" y="339" width="200" height="123" /></g>
+          <g className="pr-card" transform="rotate(-5 590 412)"><image href="./p8/sk/ae-card.webp" x="490" y="354" width="200" height="117" /></g>
         </Trace>
       </g>
 
-      {/* 4 packaging: his Happy Hand drawing, inked on tracing paper, then folded into the box */}
+      {/* 4 packaging: his Happy Hand drawing became the Manmatha Madhuram bar: the pack is inked on tracing paper, then
+          folded onto the box, and the chocolate slides up out of it */}
       <g className="pr-step pr-s4">
         <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Happy Hand</text>
         <image className="pr-sk" href="./p8/sk/s-happy.webp" x="50" y="80" width="300" height="320" />
         <text className="pr-hand pr-fade" x="200" y="436" fontSize="21" fill={P.ink} textAnchor="middle">1. pencil, then pen</text>
         <Trace tag="TRACED · HAPPY HAND">
-          <text className="pr-hand pr-fade" x="591" y="440" fontSize="21" fill={P.ink} textAnchor="middle">2. cleaned up for print</text>
+          <text className="pr-hand pr-fade" x="591" y="446" fontSize="21" fill={P.ink} textAnchor="middle">2. cleaned up for print</text>
         </Trace>
-        <ellipse className="pr-shadow" cx="598" cy="436" rx="160" ry="22" fill={P.ink} opacity=".13" />
+        <ellipse className="pr-shadow" cx="600" cy="452" rx="112" ry="17" fill={P.ink} opacity=".13" />
         <g className="pr-box">
-          <path className="pr-side" d="M600 273 L720 230 L720 403 L600 446 Z" fill="#3B1C4D" />
-          <path className="pr-top" d="M470 236 L590 193 L720 230 L600 273 Z" fill="#6B3D88" />
-          <g className="pr-ribbon" fill="#A30445">
-            <path d="M522.5 217.2 L537.5 211.8 L667.5 248.8 L652.5 254.2 Z" />
-            <path d="M652.5 254.2 L667.5 248.8 L667.5 421.8 L652.5 427.2 Z" opacity=".9" />
-            <path d="M594 232 C 572 212, 560 230, 590 236 Z M598 232 C 616 208, 632 226, 602 236 Z" />
+          <path className="pr-side" d="M648 215.6 L672 207 L672 447 L648 455.6 Z" fill="#6E0B2C" />
+          <path className="pr-top" d="M524 180 L548 171.4 L672 207 L648 215.6 Z" fill="#3A0716" />
+          <path className="pr-edges" d="M524 180 L548 171.4 L672 207 L672 447 L648 455.6 L524 420 Z M672 207 L648 215.6 L648 455.6" fill="none" stroke={P.ink} strokeWidth="2.6" strokeLinejoin="round" />
+          <g className="pr-choc">
+            <path d="M636 157.8 L648 153.5 L648 239.7 L636 244 Z" fill="#2E140B" />
+            <path d="M532 128 L544 123.7 L648 153.5 L636 157.8 Z" fill="#6B3A26" />
+            <path d="M532 128 L636 157.8 L636 244 L532 214 Z" fill="#4A2416" />
+            <g fill="none" strokeLinecap="round">
+              <path d="M584 142.9 V230 M532 160 L636 189.8" stroke="#2B120A" strokeWidth="3" />
+              <path d="M537 136 L579 148 M589 150.9 L631 163 M537 168 L579 180 M589 182.9 L631 195" stroke="#7A4630" strokeWidth="1.6" />
+            </g>
+            <path d="M532 128 L544 123.7 L648 153.5 L648 239.7 L636 244 L532 214 Z M532 128 L636 157.8 L648 153.5 M636 157.8 V244" fill="none" stroke={P.ink} strokeWidth="2" strokeLinejoin="round" />
           </g>
-          <path className="pr-edges" d="M470 236 L590 193 L720 230 L720 403 L600 446 L470 409 Z M470 236 L600 273 L720 230 M600 273 L600 446" fill="none" stroke={P.ink} strokeWidth="2.6" strokeLinejoin="round" />
+          <path className="pr-foil" d="M524 180 L530 172 L538 177 L547 170 L556 178 L566 173 L578 181 L590 176 L602 186 L614 181 L626 191 L638 186 L648 196 L648 215.6 Z" fill="#D8B36A" stroke={P.ink} strokeWidth="1.4" strokeLinejoin="round" />
         </g>
-        <g className="pr-lid" transform="translate(486 128) scale(.35)">
-          <image href="./p8/sk/hh-lid.webp" width="600" height="800" clipPath="url(#pr-lidclip)" />
-          <g className="pr-nib"><path d="M612 0 L630 -22 L712 -130 L734 -112 L652 -6 Z" fill={P.orange} /><path d="M612 0 L630 -22 L652 -6 Z" fill={P.ink} /></g>
+        <g className="pr-lid" transform="translate(515 128) scale(.302)">
+          <image href="./p8/sk/hh-pack.webp" width="500" height="968" preserveAspectRatio="none" clipPath="url(#pr-lidclip)" />
+          <g className="pr-nib"><path d="M512 0 L530 -22 L612 -130 L634 -112 L552 -6 Z" fill={P.orange} /><path d="M512 0 L530 -22 L552 -6 Z" fill={P.ink} /></g>
         </g>
-        <text className="pr-hand pr-end" x="598" y="500" fontSize="21" fill={P.ink} textAnchor="middle">3. folded into the box</text>
+        <path className="pr-rim" d="M524 180 L648 215.6 L648 455.6 L524 420 Z" fill="none" stroke={P.ink} strokeWidth="2.6" strokeLinejoin="round" />
+        <text className="pr-hand pr-end" x="598" y="502" fontSize="21" fill={P.ink} textAnchor="middle">3. folded into the box</text>
         <g className="pr-shine" fill={P.orange}>
-          <path d={sparkle(452, 210, 15)} /><path d={sparkle(752, 196, 12)} fill="#A30445" /><path d={sparkle(756, 330, 9)} />
+          <path d={sparkle(470, 200, 15)} /><path d={sparkle(712, 168, 12)} fill="#A30445" /><path d={sparkle(718, 320, 9)} />
         </g>
       </g>
     </svg>
@@ -266,24 +262,26 @@ export function Process({ spotRef, onStep }) {
       .from(sq(3, '.pr-sw'), { autoAlpha: 0, y: 30, scale: 0.8, duration: 0.08, stagger: 0.035, ease: 'back.out(1.6)' }, 2.62)
       .from(sq(3, '.pr-card'), { autoAlpha: 0, y: 50, rotation: 14, duration: 0.12, ease: 'back.out(1.4)' }, 2.76)
       .to(s(3), { autoAlpha: 0, duration: 0.06 }, 2.94)
-    // 4: the lid is inked down the tracing paper, then the paper lifts and the lid folds onto the front of the box
+    // 4: the pack is inked down the tracing paper, then the paper lifts, the pack folds onto the front of the box and
+    // the bar slides up out of it
     const lid = sq(4, '.pr-lid')[0], m = { p: 0 }
-    const lidAt = p => lid.setAttribute('transform', `translate(${486 - 16 * p} ${128 + 108 * p}) skewY(${16 * p}) scale(${0.35 - 0.1333 * p})`)
+    const lidAt = p => lid.setAttribute('transform', `translate(${515 + 9 * p} ${128 + 52 * p}) skewY(${16 * p}) scale(${0.302 - 0.054 * p})`)
     tl.set(s(4), { autoAlpha: 1 }, 3)
       .from(sq(4, '.pr-fade'), { autoAlpha: 0, duration: 0.06 }, 3)
       .from(sq(4, '.pr-sk'), { autoAlpha: 0, y: 18, duration: 0.12 }, 3.01)
       .from(trace(4), { autoAlpha: 0, x: 60, duration: 0.1 }, 3.1)
       .from(sq(4, '.pr-nib'), { autoAlpha: 0, duration: 0.02 }, 3.18)
-      .to(q('.pr-lidwipe'), { attr: { height: 820 }, duration: 0.24, ease: 'none' }, 3.18)
-      .to(sq(4, '.pr-nib'), { y: 800, duration: 0.24, ease: 'none' }, 3.18)
+      .to(q('.pr-lidwipe'), { attr: { height: 990 }, duration: 0.24, ease: 'none' }, 3.18)
+      .to(sq(4, '.pr-nib'), { y: 968, duration: 0.24, ease: 'none' }, 3.18)
       .to(sq(4, '.pr-nib'), { autoAlpha: 0, duration: 0.02 }, 3.42)
       .to(trace(4), { autoAlpha: 0, y: -20, duration: 0.06 }, 3.46)
       .to(m, { p: 1, duration: 0.16, ease: 'power2.inOut', onUpdate: () => lidAt(m.p) }, 3.5)
       .from(sq(4, '.pr-shadow'), { autoAlpha: 0, duration: 0.08 }, 3.56)
       .from(sq(4, '.pr-side'), { autoAlpha: 0, x: -30, duration: 0.08 }, 3.6)
       .from(sq(4, '.pr-top'), { autoAlpha: 0, y: 30, duration: 0.08 }, 3.62)
-      .from(sq(4, '.pr-edges'), { autoAlpha: 0, duration: 0.06 }, 3.66)
-      .from(sq(4, '.pr-ribbon'), { autoAlpha: 0, duration: 0.06 }, 3.7)
+      .from(sq(4, '.pr-edges, .pr-rim'), { autoAlpha: 0, duration: 0.06 }, 3.66)
+      .from(sq(4, '.pr-foil'), { autoAlpha: 0, duration: 0.04 }, 3.68)
+      .from(sq(4, '.pr-choc'), { autoAlpha: 0, y: 70, duration: 0.1, ease: 'power3.out' }, 3.7)
       .from(sq(4, '.pr-end'), { autoAlpha: 0, y: 10, duration: 0.06 }, 3.74)
       .from(sq(4, '.pr-shine path'), { scale: 0, rotation: -90, duration: 0.08, stagger: 0.04, ease: 'back.out(3)' }, 3.76)
       .to({}, { duration: 0.12 }, 3.88)

@@ -9,7 +9,6 @@ export function Work({ spotRefs, onOpen }) {
   const ref = useRef(null)
   useGSAP(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    gsap.from('.work-head > *', { y: 24, autoAlpha: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: '.work-head', start: 'top 85%' } })
     gsap.utils.toArray('.pj').forEach(pj => {
       const q = gsap.utils.selector(pj)
       gsap.timeline({ scrollTrigger: { trigger: pj, start: 'top 80%' } })
@@ -33,11 +32,7 @@ export function Work({ spotRefs, onOpen }) {
   }, { scope: ref })
 
   return (
-    <section className="work" id="work" ref={ref} aria-labelledby="work-h">
-      <div className="work-head">
-        <h2 className="work-h" id="work-h">Selected work</h2>
-        <p className="work-note">three brands, start to finish ↓</p>
-      </div>
+    <section className="work" id="work" ref={ref} aria-label="Selected work">
       {PROJECTS.map((p, i) => <Project key={p.id} p={p} flip={i === 2} spotRef={spotRefs[i]} onOpen={onOpen} />)}
     </section>
   )

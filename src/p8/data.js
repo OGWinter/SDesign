@@ -78,7 +78,7 @@ export const SERVICES = [
 export const PROCESS = [
   { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for, why would they care, and how should it feel? The answers become the brief every design choice comes back to.', pose: 'think', line: 'Why a penguin? It still “flies”!' },
   { id: 'logo', name: 'Logo design', title: 'Then, lots of sketches.', text: 'Pencil first, always. The one that survives gets redrawn in Illustrator, point by point, until it works on a tiny sticker and on a shop sign.', pose: 'draw', line: 'Sketch, sketch… this one!' },
-  { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Meet Pendaro. Now it all matches.' },
+  { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
 // The toolbox (Tools.jsx): one window per tool, each with one of his projects open. In the order he reaches for them.
