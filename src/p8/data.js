@@ -81,16 +81,16 @@ export const PROCESS = [
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
-// The toolbox (Tools.jsx): one window per tool, each with one of his projects open. In the order he reaches for them.
-// open: the caption under the windows. Illustrator and Photoshop are what his own files were made in.
+// The toolbox (Tools.jsx): one pencil per tool, in the order he reaches for them. stamp: printed on the pencil.
+// open: what the pencil draws on the pad. Illustrator and Photoshop are what his own files were made in.
 export const TOOLS = [
-  { id: 'pencil', name: 'Pencil and paper', use: 'Where every single idea starts. Fast, messy, and lots of it.', open: 'Logo tries for Age Essential. Circle the one worth keeping.' },
-  { id: 'ai', name: 'Illustrator', short: 'Ai', bg: '#330000', fg: '#FF9A00', use: 'Logos, marks and packaging dielines. Where the vectors live.', open: 'The Happy Hand logo, in outline view and then preview.' },
-  { id: 'ps', name: 'Photoshop', short: 'Ps', bg: '#001E36', fg: '#31A8FF', use: 'Mockups, retouching and campaign visuals.', open: 'The Nutri Pop key visual, painting the sunset back in.' },
-  { id: 'id', name: 'InDesign', short: 'Id', bg: '#49021F', fg: '#FF3366', use: 'Brand books and anything printed with many pages.', open: 'The Lumina brand book, on its grid, page by page.' },
-  { id: 'figma', name: 'Figma', use: 'Social posts, decks and quick layouts to share.', open: 'Nutri Pop posts, laid out side by side to share.' },
+  { id: 'pencil', name: 'Pencil and paper', stamp: '', use: 'Where every single idea starts. Fast, messy, and lots of it.', open: 'Logo tries for Age Essential. Circle the one worth keeping.' },
+  { id: 'ai', name: 'Illustrator', short: 'Ai', stamp: 'LOGOS · MARKS · DIELINES', use: 'Logos, marks and packaging dielines. Where the vectors live.', open: 'The Happy Hand logo, traced in clean outlines, then previewed.' },
+  { id: 'ps', name: 'Photoshop', short: 'Ps', stamp: 'MOCKUPS · RETOUCHING', use: 'Mockups, retouching and campaign visuals.', open: 'The Nutri Pop key visual, painting the colour back in.' },
+  { id: 'id', name: 'InDesign', short: 'Id', stamp: 'BRAND BOOKS · PRINT', use: 'Brand books and anything printed with many pages.', open: 'An Age Essential page: guides first, then the colours.' },
+  { id: 'figma', name: 'Figma', stamp: 'POSTS · DECKS · LAYOUTS', use: 'Social posts, decks and quick layouts to share.', open: 'Nutri Pop posts, framed side by side to share.' },
 ]
-export const TOOLS_SPOT = { land: 'Open all day.', tap: 'Pencil first. Always.' }
+export const TOOLS_SPOT = { land: 'All sharpened.', tap: 'Pencil first. Always.' }
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
 export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
 export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']
