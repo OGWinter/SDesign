@@ -269,7 +269,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 /* ---------- mouse follower (Cursor.jsx) ---------- */
 html.p8-cursor, html.p8-cursor * { cursor: none !important; }
 html.p8-cursor .p8 input, html.p8-cursor .p8 textarea { cursor: text !important; }
-.cur { position: fixed; inset: 0; z-index: 2147483001; pointer-events: none; }
+.cur { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; } /* above everything, the image viewer (.vw) included */
 .cur-ink { position: fixed; inset: 0; width: 100%; height: 100%; }
 /* GSAP moves .cur-ring and .cur-nib (and owns their transforms); the drawn parts are their children */
 .cur-nib, .cur-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; opacity: 0; will-change: transform; }
@@ -286,6 +286,12 @@ html.p8-cursor .p8 input, html.p8-cursor .p8 textarea { cursor: text !important;
 .cur-label { font: 600 14px/1 var(--display); letter-spacing: -.01em; color: var(--paper); white-space: nowrap; opacity: 0; transition: opacity .2s; }
 .is-label .cur-label { opacity: 1; transition-delay: .08s; }
 .cur-ring.is-label ~ .cur-nib i, .cur-ring[data-mode="text"] ~ .cur-nib i { scale: 0; }
+/* in the image viewer (html.p8-lock) the backdrop is dark and the pictures light: a white ring and nib with a thin dark
+   edge read on both, and the ink trail stays off */
+html.p8-lock .cur-ink { visibility: hidden; }
+html.p8-lock .cur-face { border-color: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(23,22,26,.35), inset 0 0 0 1px rgba(23,22,26,.25); }
+html.p8-lock .cur-nib i { background: #fff; box-shadow: 0 0 0 1.5px rgba(23,22,26,.55); }
+html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); background: rgba(255,100,33,.18); box-shadow: none; }
 
 /* ---------- what I do (Process.jsx): pinned, the sketchbook page fills in step by step ---------- */
 .pr { position: relative; }

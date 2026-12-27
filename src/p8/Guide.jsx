@@ -23,7 +23,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     const W = wrap.current, B = bub.current, BI = bubIn.current, BALL = ball.current, FL = flip.current
     // at: the spot he is on or heading to (-1 = the corner); t: 0..1 through a jump from src (a frozen point)
     const g = { at: 0, t: 1, src: null, cur: null, arc: 90, off: 0, face: 1, fixed: null, ready: false, intro: false,
-      lastY: scrollY, vel: 0, still: 0, cand: 0, candN: 0, landedAt: 0, said: {}, bw: 0, bh: 0, side: '', hx: 0, hy: 0, docked: false, peek: 0 }
+      lastY: scrollY, vel: 0, still: 0, cand: 0, candN: 0, landedAt: 0, said: {}, bw: 0, bh: 0, side: '', hx: 0, hy: 0, docked: false, peek: 0, dist: 1 }
     let timers = [], hideCall, landCall, propCall, cancelled = false, taps = 0
 
     const vwNow = () => document.documentElement.clientWidth
@@ -112,7 +112,7 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
     const startIntro = () => {
       const a = spots[0].ref.current.getBoundingClientRect(), kh = a.width / BW
       const dist = vwNow() - (a.left + MID * kh) + 92 * kh
-      g.off = dist; g.intro = true
+      g.off = g.dist = dist; g.intro = true
       turn(-1, 0)
       BALL.style.visibility = 'visible'
       const dur = clamp(0.9, 2.4, dist / (212 * 1.9 * kh)) // 212 units/s is his ground speed at walk(1)
@@ -193,9 +193,10 @@ export function Guide({ rootRef, spots, dotRef, intro, apiRef }) {
       g.hx = fx; g.hy = fy - 262 * k
 
       if (g.intro) {
-        const d = dotRef.current.getBoundingClientRect()
+        // the ball waits off the right edge with him and rolls in a little ahead of his feet, landing as the full stop
+        const d = dotRef.current.getBoundingClientRect(), lead = Math.max(1, (vw + 12 - d.left) / g.dist)
         BALL.style.width = BALL.style.height = `${d.width}px`
-        BALL.style.transform = `translate(${d.left + g.off + ox}px,${d.top + oy}px)`
+        BALL.style.transform = `translate(${d.left + g.off * lead + ox}px,${d.top + oy}px)`
       }
 
       // the bubble sits beside his head: on the side he faces if it fits, else the other side, else above him
