@@ -1,16 +1,15 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Center, Environment, Float, Lightformer, MeshReflectorMaterial, RoundedBox, Sparkles, SpotLight, Text3D } from '@react-three/drei'
+import { Center, Environment, Float, Lightformer, RoundedBox, Text3D } from '@react-three/drei'
 import * as THREE from 'three'
 import font from './tools-font.json'
 import { TOOLS } from './data'
 
-// The toolbox stage: the pencil and the four app icons as glossy objects standing in a row on a dark mirror floor,
-// lit like a product shot (soft panels above and strips of light at the sides, all reflected in the gloss), a beam
-// of light on the one in the spotlight and a little dust drifting through it. They
-// rise out of the floor one after another when the stage first comes into view, then float. The tool that is "on"
-// lifts, turns to face you with one full spin and lights up; pointing at one reports it (onHover), clicking opens
-// its work (onPick).
+// The toolbox's 3D: the pencil and the four app icons, one at a time, in the middle of the screen. Tools.jsx scrolls
+// through them like chapters and tells this scene where it is (clock: c = which chapter, fractions in between;
+// fin = how far into the closing line-up). The tool whose chapter it is hangs in the middle, turning gently and
+// leaning towards the pointer; between chapters it spins up and away while the next one spins up from below; at
+// the end all five come back and stand in a row. Clicking the one in the middle opens its work (onPick).
 
 const BODY = { ai: '#2B0700', ps: '#001A30', id: '#3E0119', figma: '#161618' }
 const MARK = { ai: ['Ai', '#FF9A00'], ps: ['Ps', '#31A8FF'], id: ['Id', '#FF3366'] }
@@ -86,152 +85,81 @@ function Pencil({ glow }) {
   )
 }
 
-const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)
+const N = TOOLS.length
+const SIZE = { pencil: 1.05, ai: 1.5, ps: 1.5, id: 1.5, figma: 1.5 } // how big each stands in its own chapter
+const mix = (a, b, t) => a + (b - a) * t
 
-function Item({ i, tool, on, risen, onHover, onPick, items, calm }) {
-  const ref = useRef(null), glow = useRef(null), spin = useRef(0), turn = useRef(0), was = useRef(false)
-  const x = (i - (TOOLS.length - 1) / 2) * GAP
-  useFrame(({ clock }, dt) => {
+// a soft shadow under a floating tool
+const shadowMat = () => new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, uniforms: { o: { value: 0 } },
+  vertexShader: 'varying vec2 vU; void main() { vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform float o; varying vec2 vU; void main() { float d = length((vU - 0.5) * 2.0); gl_FragColor = vec4(0.0, 0.0, 0.0, o * smoothstep(1.0, 0.0, d) * 0.55); }',
+})
+
+function Thing({ i, tool, clock, onPick, onHover, calm }) {
+  const ref = useRef(null), inner = useRef(null), shade = useRef(null), glow = useRef(null)
+  const shadow = useMemo(shadowMat, [])
+  const fit = useThree(st => Math.min(1, st.viewport.width / (N * 1.35 + 0.5)))
+  const tall = useThree(st => st.viewport.aspect < 0.8) // phones: a little lower and smaller, clear of the words and the piece
+  const low = tall ? -0.35 : 0.15
+  useFrame(({ clock: t, pointer }, dt) => {
     const g = ref.current
     if (!g) return
-    if (on && !was.current && !calm) turn.current += Math.PI * 2 // one full spin each time it comes on
-    was.current = on
-    const k = Math.min(1, dt * 5)
-    // rising out of the floor, one after another, with a half turn
-    const r = risen.current < 0 ? 0 : ease((clock.elapsedTime - risen.current - i * 0.16) / 1.1)
-    spin.current += (turn.current - spin.current) * Math.min(1, dt * 2.6)
-    const lift = on ? 0.32 : 0
-    g.position.y += ((r - 1) * 3.2 + lift - g.position.y) * (r < 1 ? 1 : k)
-    g.position.z += ((on ? 0.7 : 0) - g.position.z) * k
-    g.rotation.y = (1 - r) * Math.PI * 1.2 + spin.current + (on ? 0 : -x * 0.07)
-    const s = (on ? 1.12 : 0.96) * (0.6 + 0.4 * r)
-    g.scale.setScalar(g.scale.x + (s - g.scale.x) * (r < 1 ? 1 : k))
-    // the one that's on lights up
-    const mats = [].concat(glow.current || [])
-    for (const m of mats) m.emissiveIntensity += ((on ? 0.6 : tool.id === 'pencil' ? 0.06 : 0.2) - m.emissiveIntensity) * k
+    const { c, fin } = clock.current
+    const d = i - c, a = Math.min(1, Math.abs(d)) // d > 0: still to come (below), d < 0: done (gone above)
+    const big = SIZE[tool.id] * (tall ? 0.82 : 1)
+    // its chapter: a vertical carousel that spins each tool in and out
+    let x = 0, y = low - d * 3.3, z = -a * 1.6, s = big * (1 - a * 0.4), ry = d * Math.PI * 1.15
+    // the closing line-up
+    const row = (i - (N - 1) / 2) * 1.35 * fit
+    x = mix(x, row, fin); y = mix(y, 0.05, fin); z = mix(z, 0, fin); s = mix(s, big * 0.4 * fit, fin); ry = mix(ry, 0, fin)
+    g.visible = a < 0.999 || fin > 0.001
+    g.position.set(x, y, z)
+    g.scale.setScalar(Math.max(0.001, s))
+    // alive: a slow sway, and a lean towards the pointer for the one in the middle
+    const k = Math.min(1, dt * 3), here = (1 - a) * (1 - fin)
+    const sway = calm ? 0 : Math.sin(t.elapsedTime * 0.55 + i) * 0.22
+    const n = inner.current
+    n.rotation.y += (ry + (sway + pointer.x * 0.45) * here - n.rotation.y) * (Math.abs(d) < 1 ? 1 : k)
+    n.rotation.x += (-pointer.y * 0.25 * here - n.rotation.x) * k
+    // lights up when it's in the middle
+    for (const m of [].concat(glow.current || [])) m.emissiveIntensity = mix(tool.id === 'pencil' ? 0.05 : 0.2, tool.id === 'pencil' ? 0.12 : 0.55, here)
+    shadow.uniforms.o.value = Math.max(here, fin * 0.6)
+    const pen = tool.id === 'pencil'
+    shade.current.position.set(x, y - (pen ? 1.5 : 1.0) * s, z - 0.6)
+    shade.current.scale.set((pen ? 1.3 : 2.1) * s, (pen ? 0.3 : 0.42) * s, 1)
   })
   const Obj = tool.id === 'pencil' ? Pencil : tool.id === 'figma' ? Figma : Icon
   return (
-    <group position={[x, 0, 0]}>
-      {/* what the pointer finds: a still, see-through box per tool, so a spinning or lifting tool can't slip away
-          from under it */}
-      <mesh position={[0, 0.15, 0.35]} onPointerOver={e => { e.stopPropagation(); onHover(i) }} onPointerOut={() => onHover(-1)}
-        onClick={e => { e.stopPropagation(); onPick(i) }}>
-        <boxGeometry args={[GAP, 2.1, 1.4]} />
-        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
-      </mesh>
-      <group ref={el => { ref.current = el; items.current[i] = el }} position={[0, -3.2, 0]}>
-        <Float enabled={!calm} speed={1.3 + i * 0.2} rotationIntensity={0.25} floatIntensity={0.45} floatingRange={[-0.06, 0.06]}>
-          <Obj id={tool.id} glow={glow} />
-        </Float>
-      </group>
-    </group>
-  )
-}
-
-// keeps the whole row in frame on narrow screens, and leans the set a touch towards the pointer
-function Rig({ children }) {
-  const ref = useRef(null)
-  const fit = useThree(st => Math.min(1, st.viewport.width / (GAP * TOOLS.length + 0.4)))
-  useFrame(({ pointer }, dt) => {
-    const g = ref.current, k = Math.min(1, dt * 2.5)
-    g.rotation.y += (pointer.x * 0.12 - g.rotation.y) * k
-    g.rotation.x += (-pointer.y * 0.05 - g.rotation.x) * k
-  })
-  return <group ref={ref} scale={fit} position={[0, 0.15, 0]}>{children}</group>
-}
-
-// the wall behind the stage: night, with a big soft glow in the colour of the tool in the spotlight sitting on the
-// horizon (the mirror floor catches it). Its colours are written out as they are, so its edges match the page's night.
-const TINT = { pencil: '#FF6421', ai: '#FF9A00', ps: '#2A8CFF', id: '#FF2D6B', figma: '#8B55FF' }
-const rgb = hex => new THREE.Vector3(...[1, 3, 5].map(n => parseInt(hex.slice(n, n + 2), 16) / 255))
-const want = new THREE.Vector3()
-// floor: the same glow laid flat from the foot of the wall towards you and added on top of the mirror, so floor and
-// wall meet without a line (like a photo studio's curved backdrop)
-const glowMat = floor => new THREE.ShaderMaterial({
-  uniforms: { tint: { value: new THREE.Vector3() }, night: { value: rgb('#0E0D12') } },
-  vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader: `uniform vec3 tint; uniform vec3 night; varying vec2 vP;
-    void main() {
-      vec2 d = (vP - vec2(0.0, ${floor ? '0.0' : '-1.0'})) / vec2(10.5, ${floor ? '5.5' : '3.6'});
-      float g = exp(-dot(d, d) * 1.7);
-      vec2 e = d * vec2(1.7, 2.8);
-      float core = exp(-dot(e, e) * 1.7);
-      vec3 c = mix(night, tint * 0.62, g * 0.85) + tint * core * 0.2;
-      gl_FragColor = vec4(${floor ? '(c - night) * 0.9' : 'c'}, 1.0);
-    }`,
-  ...(floor ? { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2 } : {}),
-})
-function Backdrop({ active }) {
-  const wall = useMemo(() => glowMat(false), []), floor = useMemo(() => glowMat(true), [])
-  const first = useRef(true)
-  useFrame((_, dt) => {
-    want.copy(rgb(TINT[TOOLS[active].id]))
-    const k = first.current ? 1 : Math.min(1, dt * 2.2)
-    first.current = false
-    wall.uniforms.tint.value.lerp(want, k); floor.uniforms.tint.value.copy(wall.uniforms.tint.value)
-  })
-  return (
     <>
-      <mesh position={[0, 0, -4.6]} material={wall}><planeGeometry args={[80, 30]} /></mesh>
-      <mesh position={[0, -1.04, -4.6]} rotation-x={-Math.PI / 2} material={floor}><planeGeometry args={[80, 30]} /></mesh>
+      <mesh ref={shade} material={shadow}><planeGeometry args={[1, 1]} /></mesh>
+      <group ref={ref}>
+        <group ref={inner} onPointerOver={e => { e.stopPropagation(); onHover(i) }} onPointerOut={() => onHover(-1)}
+          onClick={e => { e.stopPropagation(); onPick(i) }}>
+          <Float enabled={!calm} speed={1.4} rotationIntensity={0.15} floatIntensity={0.5} floatingRange={[-0.07, 0.07]}>
+            <Obj id={tool.id} glow={glow} />
+          </Float>
+        </group>
+      </group>
     </>
   )
 }
 
-// a beam of light from above on the tool in the spotlight, gliding over to the next one when it changes
-const at = new THREE.Vector3(), from = new THREE.Vector3()
-function Beam({ items, active }) {
-  const light = useRef(null)
-  useFrame((_, dt) => {
-    const L = light.current, it = items.current[active]
-    if (!L || !it) return
-    const k = Math.min(1, dt * 3.5)
-    it.getWorldPosition(at)
-    at.y = Math.max(at.y, -0.6) // still rising: aim at where it will stand
-    L.target.position.lerp(at, k); L.target.updateMatrixWorld()
-    L.position.lerp(from.set(at.x * 0.9, 4.6, at.z + 1.4), k)
-  })
-  return <SpotLight ref={light} volumetric position={[0, 4.6, 1.4]} distance={8} angle={0.34} penumbra={0.7} attenuation={6.5} anglePower={4}
-    intensity={26} color="#FFE6D2" opacity={0.38} radiusTop={0.05} radiusBottom={1.5} />
-}
-
-// starts the rise the first time the stage is shown
-function Riser({ risen, go }) {
-  useFrame(({ clock }) => { if (go && risen.current < 0) risen.current = clock.elapsedTime + 0.15 })
-  return null
-}
-
-export default function ToolsScene({ active, onHover, onPick, visible, small, calm }) {
-  const risen = useRef(calm ? -100 : -1) // reduced motion: already standing
-  const items = useRef([])
+export default function ToolsScene({ clock, onPick, onHover, visible, small, calm }) {
   return (
-    <Canvas frameloop={visible ? 'always' : 'never'} dpr={small ? [1, 1.5] : [1, 2]} camera={{ position: [0, 1.1, 9.6], fov: small ? 40 : 30 }}
-      gl={{ antialias: true, alpha: true }} onCreated={({ camera }) => camera.lookAt(0, 0.1, 0)}>
-      <fog attach="fog" args={['#0E0D12', 12, 30]} />
-      <ambientLight intensity={0.25} />
-      <spotLight position={[0, 7, 4]} angle={0.5} penumbra={1} intensity={60} color="#FFF3E6" />
-      <pointLight position={[-6, 1, 2]} intensity={14} color="#FF6421" distance={12} />
-      <pointLight position={[6, 1.5, 2]} intensity={10} color="#4D6BFF" distance={12} />
-      {/* the studio the gloss reflects: a big soft panel above, long strips at the sides, a warm one behind */}
+    <Canvas frameloop={visible ? 'always' : 'never'} dpr={small ? [1, 1.5] : [1, 1.75]} camera={{ position: [0, 0, 8], fov: small ? 36 : 30 }}
+      gl={{ antialias: true, alpha: true }}>
+      <ambientLight intensity={0.5} />
+      <directionalLight position={[3, 5, 6]} intensity={2.2} />
+      <directionalLight position={[-4, -2, 3]} intensity={0.6} color="#FFE2CC" />
+      {/* what the gloss reflects: a big soft panel above, long strips at the sides */}
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 5, 2]} rotation-x={Math.PI / 2} scale={[10, 3, 1]} />
-        <Lightformer form="rect" intensity={2.2} position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 0.6, 1]} />
-        <Lightformer form="rect" intensity={2.2} position={[5, 1, 1]} rotation-y={-Math.PI / 2} scale={[8, 0.6, 1]} />
-        <Lightformer form="ring" color="#FF8A55" intensity={1.6} position={[0, 1, -6]} scale={4} />
+        <Lightformer form="rect" intensity={2.4} position={[-5, 1, 1]} rotation-y={Math.PI / 2} scale={[8, 0.6, 1]} />
+        <Lightformer form="rect" intensity={2.4} position={[5, 1, 1]} rotation-y={-Math.PI / 2} scale={[8, 0.6, 1]} />
+        <Lightformer form="ring" intensity={1.2} position={[0, 2, -6]} scale={4} />
       </Environment>
-      <Backdrop active={active} />
-      <Riser risen={risen} go={visible} />
-      <Rig>
-        {TOOLS.map((t, i) => <Item key={t.id} i={i} tool={t} on={active === i} risen={risen} onHover={onHover} onPick={onPick} items={items} calm={calm} />)}
-      </Rig>
-      <Beam items={items} active={active} />
-      <Sparkles count={small ? 24 : 50} speed={calm ? 0 : 0.25} scale={[9, 3.2, 3]} position={[0, 0.8, 0]} size={2.2} opacity={0.45} color="#FFD9C2" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.05, 0]}>
-        <planeGeometry args={[200, 200]} />
-        <MeshReflectorMaterial blur={[220, 70]} resolution={small ? 512 : 1024} mixBlur={0.8} mixStrength={55} roughness={1} depthScale={1.1}
-          minDepthThreshold={0.4} maxDepthThreshold={1.4} color="#121117" metalness={0.75} mirror={0.75} />
-      </mesh>
+      {TOOLS.map((t, i) => <Thing key={t.id} i={i} tool={t} clock={clock} onPick={onPick} onHover={onHover} calm={calm} />)}
     </Canvas>
   )
 }

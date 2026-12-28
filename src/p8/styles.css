@@ -10,7 +10,7 @@
   --hand: 'Kalam', 'Comic Sans MS', cursive;
   position: relative;
   min-height: 100vh; min-height: 100svh;
-  /* nothing may widen the page: the toolbox pencils wait off the right edge before they slide in, and the guide
+  /* nothing may widen the page: things wait off the right edge before they slide in, and the guide
      waits off it before his walk-in; without this the page could be scrolled sideways (and phones zoomed out to fit) */
   overflow-x: hidden; overflow-x: clip;
   color: var(--ink);
@@ -267,7 +267,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
   .ft-links a:last-child { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tl-time { display: none; } /* nothing takes turns */
+  .tc-card-in { animation: none; }
 }
 
 /* ---------- mouse follower (Cursor.jsx) ---------- */
@@ -341,43 +341,63 @@ html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); backg
   .pr-bar { display: none; }
 }
 
-/* ---------- toolbox (Tools.jsx + ToolsScene.jsx): the page goes dark for a product shot of the tools ---------- */
-.tl { --night: #0E0D12; --cream: #F4EFE6; position: relative; isolation: isolate; overflow: hidden; margin: 0 clamp(8px, 1.3vw, 22px); padding: clamp(96px, 15vh, 160px) var(--pad) clamp(44px, 7vh, 80px); border-radius: clamp(22px, 3vw, 46px); background: var(--night); color: var(--cream); }
-.tl-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-.tl-title { font-size: clamp(48px, 7.2vw, 124px); color: var(--cream); }
-.tl-intro { max-width: 30ch; margin: 0 0 .5em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: rgba(244,239,230,.62); }
-
-/* behind everything: a glow in the colours of the piece made with the tool in the spotlight */
-
-.tl-stage { position: relative; height: clamp(320px, 50vh, 560px); margin: clamp(0px, 2vh, 24px) calc(-1 * var(--pad)) 0;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 72%, transparent); mask-image: linear-gradient(180deg, transparent, #000 16%, #000 72%, transparent); }
-.tl-stage canvas { touch-action: pan-y; }
-
-.tl-now { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 48px; margin-top: clamp(8px, 2vh, 22px); }
-.tl-names { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 2.2vw, 34px); margin: 0; padding: 0; list-style: none; }
-.tl-names button { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 6px 0 12px; border: 0; background: none; color: rgba(244,239,230,.38); font: 700 clamp(19px, 1.85vw, 30px)/1 var(--display); letter-spacing: -.03em; cursor: pointer; transition: color .35s; }
-.tl-names button i { font-size: .42em; font-style: normal; font-weight: 700; letter-spacing: 0; color: var(--orange); opacity: .7; }
-.tl-names button:hover, .tl-names button.is-on { color: var(--cream); }
-.tl-names button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 6px; }
-.tl-names button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: rgba(244,239,230,.12); opacity: 0; transition: opacity .3s; }
-.tl-names button.is-on::after { opacity: 1; }
-.tl-time { position: absolute; z-index: 1; left: 0; bottom: 2px; height: 2px; width: 100%; border-radius: 2px; background: var(--orange); transform-origin: 0 50%; animation: tl-time linear both; }
-@keyframes tl-time { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.tl-info { display: flex; align-items: center; gap: 22px; }
-.tl-use { max-width: 26ch; margin: 0; font-size: 15px; line-height: 1.45; color: rgba(244,239,230,.7); }
-.tl-see { display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border: 1px solid rgba(244,239,230,.18); border-radius: 999px; background: rgba(244,239,230,.06); color: var(--cream); font: 600 14px/1.2 var(--display); text-align: left; cursor: pointer; backdrop-filter: blur(10px); transition: background .25s, border-color .25s; }
-.tl-see:hover { background: rgba(244,239,230,.14); border-color: rgba(244,239,230,.4); }
-.tl-see img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #F4EFE6; } /* paper under the see-through sketch page */
-.tl-see small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+/* ---------- toolbox (Tools.jsx + ToolsScene.jsx): a scroll story, one full-screen chapter per tool ---------- */
+.tc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: clamp(96px, 15vh, 170px) var(--pad) clamp(40px, 7vh, 80px); }
+.tc-intro { max-width: 30ch; margin: 0 0 .5em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: var(--ink-2); }
+/* the screen that holds still while the tools take turns; GSAP changes its background and --fg (the ink) */
+.tc-pin { --fg: #17161A; position: relative; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; color: var(--fg); }
+.tc-layers { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.tc-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+.tc-word { overflow: clip; padding: .04em 0 .1em; }
+.tc-word span { display: block; font-weight: 800; line-height: .86; letter-spacing: -.06em; white-space: nowrap; }
+.tc-stage { position: absolute; inset: 0; z-index: 1; }
+.tc-stage canvas { touch-action: pan-y; }
+.tc-top { position: absolute; z-index: 2; top: clamp(22px, 4.5vh, 44px); left: var(--pad); right: var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; pointer-events: none; }
+.tc-bar { display: flex; gap: 6px; }
+.tc-bar i { position: relative; width: clamp(26px, 3.4vw, 54px); height: 3px; border-radius: 3px; overflow: hidden; background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.tc-bar b { position: absolute; inset: 0; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); }
+.tc-count { font-variant-numeric: tabular-nums; }
+/* what he uses it for, top left (the guide tags along at the bottom left) */
+.tc-say { position: absolute; z-index: 2; left: var(--pad); top: clamp(84px, 14vh, 150px); display: grid; width: min(460px, 40vw); pointer-events: none; }
+.tc-say > div { grid-area: 1 / 1; align-self: start; }
+.tc-num { display: block; margin-bottom: 10px; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.tc-say h3 { margin: 0 0 12px; font-size: clamp(36px, 4.6vw, 78px); line-height: .92; font-weight: 800; letter-spacing: -.05em; }
+.tc-say p { max-width: 28ch; margin: 0; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.45; opacity: .78; }
+/* a piece made with it, floating at the right (GSAP flies .tc-card, CSS floats .tc-card-in) */
+.tc-cards { position: absolute; z-index: 2; right: clamp(22px, 6vw, 110px); top: 50%; display: grid; width: clamp(170px, 19vw, 310px); transform: translateY(-46%); }
+.tc-card { grid-area: 1 / 1; align-self: center; }
+.tc-card-in { rotate: var(--r); animation: tc-float 5.5s ease-in-out infinite alternate; }
+@keyframes tc-float { from { translate: 0 -10px; } to { translate: 0 12px; } }
+.tc-card button { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; background: #F4EFE6; cursor: pointer;
+  box-shadow: 0 40px 70px -24px rgba(0,0,0,.5), 0 10px 22px -8px rgba(0,0,0,.28); transition: scale .35s cubic-bezier(.2,.9,.25,1); }
+.tc-card button:hover { scale: 1.04; }
+.tc-card button:focus-visible { outline: 3px solid var(--fg); outline-offset: 5px; }
+.tc-card img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.tc-card.is-fan button { background: none; box-shadow: none; }
+.tc-card.is-fan img { box-shadow: 0 30px 60px -22px rgba(0,0,0,.5), 0 8px 18px -8px rgba(0,0,0,.25); }
+.tc-card.is-fan { width: 78%; justify-self: center; }
+.tc-card.is-fan img + img { position: absolute; inset: 0; z-index: -1; translate: 22% -4%; rotate: 9deg; }
+.tc-card.is-fan img + img + img { translate: -22% 6%; rotate: -10deg; }
+.tc-made { margin: 16px 0 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.tc-made small { display: block; margin-bottom: 3px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+/* the end: all five in a row */
+.tc-end { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(40px, 12vh, 130px); display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.tc-end p { margin: 0; font-size: clamp(34px, 4.4vw, 72px); line-height: 1; font-weight: 800; letter-spacing: -.05em; }
+.tc-end button { padding: 14px 24px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 15px/1 var(--display); cursor: pointer; transition: background .25s, color .25s; }
+.tc-end button:hover { background: var(--orange); color: var(--ink); }
+.tc-end button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
 @media (max-width: 900px) {
-  .tl-head { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .tl-now { grid-template-columns: minmax(0, 1fr); }
+  .tc-head { flex-direction: column; align-items: flex-start; gap: 18px; }
 }
 @media (max-width: 700px) {
-  .tl { padding-top: 84px; }
-  .tl-stage { height: 270px; margin-top: 4px; }
-  .tl-names { gap: 2px 16px; }
-  .tl-names button { font-size: 19px; padding-bottom: 10px; }
-  .tl-info { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .tc-head { padding-top: 84px; }
+  .tc-say { width: calc(100vw - 2 * var(--pad)); top: 70px; }
+  .tc-say h3 { font-size: 34px; }
+  .tc-say p { font-size: 14px; }
+  .tc-cards { top: auto; bottom: 96px; right: 18px; width: 30vw; transform: none; }
+  .tc-made { margin-top: 10px; font-size: 12px; }
+  .tc-made small { font-size: 9px; }
+  .tc-end { bottom: 70px; }
 }

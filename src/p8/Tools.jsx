@@ -1,12 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { TOOLS, PROJECTS, img } from './data'
 
-// The toolbox: "Pencil first. Then these." The page goes dark for a product-shot moment: the pencil and the four app
-// icons stand in a row on a mirror floor (ToolsScene, 3D, loaded only when the section is near), and behind them the
-// piece made with the tool in the spotlight fills the stage. The tools take turns in the spotlight on their own;
-// pointing at one (or its name) puts it there, clicking opens its work large in the viewer.
+// The toolbox: "Pencil first. Then these." told as a scroll story. The heading sits on the page; then the screen
+// holds still and each tool gets a chapter of its own, in that app's own colours: its name runs huge behind it, the
+// tool itself hangs in the middle in 3D (ToolsScene, loaded only when the section is near), what he uses it for sits
+// at the bottom and a piece he made with it floats at the side (click = the viewer). Scrolling spins the tool up and
+// away, the colours change and the next one spins up from below. It ends with all five standing in a row.
 const ToolsScene = lazy(() => import('./ToolsScene'))
 
 const SKETCH = { src: './p8/tools/sketch-age.webp', w: 2000, h: 1430, alt: 'A sketchbook page of Age Essential logo tries in pen, with the keeper circled' }
@@ -15,104 +16,177 @@ PIC.sketch = SKETCH
 // every picture of every tool, in order, for the viewer, and where each tool's pictures start
 const VIEW = { name: 'Pencil first, then these', images: TOOLS.flatMap(t => t.pics.map(id => PIC[id])) }
 const FIRST = TOOLS.map((_, i) => TOOLS.slice(0, i).reduce((n, t) => n + t.pics.length, 0))
-const TURN = 3.6 // seconds each tool stays in the spotlight when nobody is pointing
 
-// headless test browsers report no mouse: ?fine turns pointing on in development, as for the cursor
-const finePointer = () => matchMedia('(hover: hover) and (pointer: fine)').matches || (import.meta.env.DEV && location.search.includes('fine'))
+// each chapter's colours (the app's own: background, ink) and the word that runs behind it
+const LOOK = {
+  pencil: { bg: '#F4EFE6', fg: '#17161A', word: 'Pencil' },
+  ai: { bg: '#FF9A00', fg: '#2B0700', word: 'Illustrator' },
+  ps: { bg: '#31A8FF', fg: '#001E36', word: 'Photoshop' },
+  id: { bg: '#FF3366', fg: '#49021F', word: 'InDesign' },
+  figma: { bg: '#A259FF', fg: '#1E1E1E', word: 'Figma' },
+}
+const PAPER = '#F4EFE6', INK = '#17161A'
+const N = TOOLS.length
+// the story in timeline units: each chapter holds still for HOLD, then MOVEs to the next; the last one moves into the
+// line-up, which holds for END
+const HOLD = 1.3, MOVE = 1, END = 1, SEG = HOLD + MOVE, TOTAL = N * SEG + END
+const smooth = t => t * t * (3 - 2 * t)
+function where(time) {
+  const i = Math.min(N - 1, Math.floor(time / SEG)), r = time - i * SEG
+  const m = smooth(Math.min(1, Math.max(0, (r - HOLD) / MOVE)))
+  return i === N - 1 ? { c: N - 1, fin: m } : { c: i + m, fin: 0 }
+}
+// a tone between two colours, for the giant word
+const tone = (a, b, t) => '#' + [1, 3, 5].map(n => Math.round(parseInt(a.slice(n, n + 2), 16) * (1 - t) + parseInt(b.slice(n, n + 2), 16) * t).toString(16).padStart(2, '0')).join('')
 
 export function Tools({ spotRef, onOpen }) {
-  const ref = useRef(null)
-  const [active, setActive] = useState(0) // whose turn it is
-  const [hover, setHover] = useState(-1) // what the pointer is on
-  const [near, setNear] = useState(false) // close enough to load the 3D
+  const ref = useRef(null), pin = useRef(null)
+  const clock = useRef({ c: 0, fin: 0 })
+  const [now, setNow] = useState(0)
+  const [hover, setHover] = useState(false)
+  const [near, setNear] = useState(false)
   const [visible, setVisible] = useState(false)
   const [small, setSmall] = useState(false)
-  const calm = useRef(false)
-  const shown = hover >= 0 ? hover : active
-  const tool = TOOLS[shown], im = PIC[tool.pics[0]]
+  const [calm] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
 
   useEffect(() => {
     const el = ref.current
-    calm.current = matchMedia('(prefers-reduced-motion: reduce)').matches
     const fit = () => setSmall(innerWidth < 700)
     fit(); addEventListener('resize', fit)
     const a = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '900px 0px' })
-    const b = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 })
-    a.observe(el); b.observe(el)
+    const b = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0 })
+    a.observe(el); b.observe(pin.current)
     return () => { a.disconnect(); b.disconnect(); removeEventListener('resize', fit) }
   }, [])
 
-  // turns in the spotlight, while the stage is on screen and nobody is pointing at anything
-  useEffect(() => {
-    if (!visible || hover >= 0 || calm.current) return
-    const t = setTimeout(() => setActive(a => (a + 1) % TOOLS.length), TURN * 1000 + (active === 0 ? 1800 : 0))
-    return () => clearTimeout(t)
-  }, [visible, hover, active])
+  // each giant word is sized to fill the width of the screen
+  useLayoutEffect(() => {
+    const words = [...pin.current.querySelectorAll('.tc-word span')]
+    const size = () => {
+      const room = pin.current.clientWidth * (innerWidth < 700 ? 0.94 : 0.9)
+      for (const w of words) { w.style.fontSize = '100px'; w.style.fontSize = `${Math.min(100 * room / w.scrollWidth, innerHeight * 0.42)}px` }
+    }
+    size(); document.fonts?.ready.then(size)
+    addEventListener('resize', size)
+    return () => removeEventListener('resize', size)
+  }, [])
 
   useGSAP(() => {
     const q = gsap.utils.selector(ref)
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const words = q('.tc-word span'), layers = q('.tc-layer'), says = q('.tc-say > div'), cards = q('.tc-card'), fills = q('.tc-bar i b')
+    const at = calm ? MOVE / 2 : 0, d = calm ? 0.01 : MOVE // reduced motion: a clean cut halfway, nothing flies
+    const SHUT = 'inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)', OPEN = 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)'
+    gsap.set(layers.slice(1), { clipPath: SHUT })
+    gsap.set(words.slice(1), { yPercent: 115 })
+    gsap.set(says.slice(1), { autoAlpha: 0, y: 40 })
+    gsap.set(cards.slice(1), { autoAlpha: 0, y: () => innerHeight * 0.7, rotation: -14 })
+    gsap.set(q('.tc-end'), { autoAlpha: 0, y: 40 })
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: pin.current, start: 'top top', end: () => `+=${innerHeight * 5.6}`, pin: true, scrub: calm ? true : 0.6, invalidateOnRefresh: true },
+      onUpdate() {
+        const w = where(tl.time())
+        clock.current = calm ? { c: Math.round(w.c), fin: Math.round(w.fin) } : w
+        setNow(w.fin > 0.5 ? N : Math.round(w.c))
+      },
+    })
+    tl.set({}, {}, TOTAL) // the timeline runs the whole length, holds included
+    TOOLS.forEach((t, i) => {
+      const go = i * SEG + HOLD + at, last = i === N - 1
+      const next = last ? { fg: INK } : LOOK[TOOLS[i + 1].id]
+      tl.fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: SEG }, i * SEG)
+      // the next colour wipes up over this one (a dome-shaped edge that flattens as it fills the screen)
+      tl.fromTo(layers[i + 1], { clipPath: SHUT }, { clipPath: OPEN, duration: d, ease: 'power3.inOut', immediateRender: false }, go)
+      tl.to(pin.current, { '--fg': next.fg, duration: d * 0.4 }, go + d * 0.4)
+      // out: the words and the piece fly up
+      tl.to(says[i], { autoAlpha: 0, y: -40, duration: d * 0.5, ease: 'power2.in' }, go)
+      tl.to(cards[i], { autoAlpha: 0, y: () => -innerHeight * 0.75, rotation: 16, duration: d, ease: 'power2.in' }, go)
+      if (last) {
+        tl.to(q('.tc-end'), { autoAlpha: 1, y: 0, duration: d * 0.6, ease: 'power3.out' }, go + d * 0.4)
+        return
+      }
+      // in: the next one's
+      tl.to(words[i + 1], { yPercent: 0, duration: d * 0.7, ease: 'power3.out' }, go + d * 0.3)
+      tl.to(says[i + 1], { autoAlpha: 1, y: 0, duration: d * 0.5, ease: 'power3.out' }, go + d * 0.5)
+      tl.to(cards[i + 1], { autoAlpha: 1, y: 0, rotation: 0, duration: d * 0.85, ease: 'power3.out' }, go + d * 0.15)
+    })
+    // the heading above the story
     gsap.from(q('.sec-name'), { yPercent: 110, duration: 1.05, ease: 'power4.out', stagger: 0.08, scrollTrigger: { trigger: q('.sec-title')[0], start: 'top 82%' } })
-    gsap.from(q('.tl-intro'), { y: 24, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: q('.tl-intro')[0], start: 'top 88%' } })
-    gsap.from(q('.tl-names li, .tl-info'), { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: q('.tl-names')[0], start: 'top 92%' } })
+    gsap.from(q('.tc-intro'), { y: 24, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: q('.tc-intro')[0], start: 'top 88%' } })
   }, { scope: ref })
 
   const open = i => onOpen?.(VIEW, FIRST[i])
-  // pointing at the 3D tools (mice only): letting go waits a moment, so crossing from one tool to the next doesn't
-  // flash back to whoever's turn it is
-  const letGo = useRef(0)
-  const pointAt = i => {
-    clearTimeout(letGo.current)
-    if (!finePointer()) return
-    if (i >= 0) setHover(i)
-    else letGo.current = setTimeout(() => setHover(-1), 260)
-  }
-  useEffect(() => () => clearTimeout(letGo.current), [])
-  // a name: with a mouse, pointing puts it in the spotlight and a click opens it; on a phone a tap puts it there
-  const pickName = i => (finePointer() || shown === i ? open(i) : setActive(i))
 
   return (
-    <section className="tl" id="tools" ref={ref} aria-labelledby="tl-h">
-      <div className="tl-head">
+    <section className="tc" id="tools" ref={ref} aria-labelledby="tc-h">
+      <div className="tc-head">
         <div>
           <p className="sec-meta">Tools</p>
-          <h2 className="sec-title tl-title" id="tl-h">
+          <h2 className="sec-title" id="tc-h">
             <span className="pj-line"><span className="sec-name">Pencil first.</span></span>
             <span className="pj-line"><span className="sec-name">Then these.</span><span className="pj-spot" ref={spotRef} /></span>
           </h2>
         </div>
-        <p className="tl-intro">Every idea starts on paper. Then it moves through four apps until it is ready to print, post or put on a shelf.</p>
+        <p className="tc-intro">Every idea starts on paper. Then it moves through four apps until it is ready to print, post or put on a shelf.</p>
       </div>
 
-      <div className="tl-stage" data-cursor={hover >= 0 ? 'view' : undefined} aria-hidden="true">
-        {near && (
-          <Suspense fallback={null}>
-            <ToolsScene active={shown} visible={visible} small={small} calm={calm.current}
-              onHover={pointAt} onPick={i => (finePointer() || shown === i ? open(i) : setActive(i))} />
-          </Suspense>
-        )}
-      </div>
+      <div className="tc-pin" ref={pin} style={{ '--fg': LOOK.pencil.fg }}>
+        {/* one layer of colour per chapter (and paper for the end), each wiping up over the last, with its word */}
+        <div className="tc-layers" aria-hidden="true">
+          {TOOLS.map(t => {
+            const L = LOOK[t.id]
+            return (
+              <div key={t.id} className="tc-layer" style={{ backgroundColor: L.bg }}>
+                <div className="tc-word"><span style={{ color: tone(L.bg, L.fg, t.id === 'pencil' ? 0.08 : 0.2) }}>{L.word}</span></div>
+              </div>
+            )
+          })}
+          <div className="tc-layer" style={{ backgroundColor: PAPER }} />
+        </div>
 
-      <div className="tl-now">
-        <ol className="tl-names">
+        <div className="tc-stage" data-cursor={hover ? 'view' : undefined} aria-hidden="true">
+          {near && (
+            <Suspense fallback={null}>
+              <ToolsScene clock={clock} visible={visible} small={small} calm={calm} onHover={i => setHover(i >= 0)} onPick={i => open(i)} />
+            </Suspense>
+          )}
+        </div>
+
+        <div className="tc-top" aria-hidden="true">
+          <span>Tools</span>
+          <span className="tc-bar">{TOOLS.map(t => <i key={t.id}><b /></i>)}</span>
+          <span className="tc-count">{String(Math.min(now, N - 1) + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</span>
+        </div>
+
+        <div className="tc-cards">
           {TOOLS.map((t, i) => (
-            <li key={t.id}>
-              <button type="button" className={i === shown ? 'is-on' : ''} aria-label={`${t.name}: ${t.use} Made with it: ${t.made}. Open it larger`}
-                onPointerEnter={e => e.pointerType === 'mouse' && setHover(i)} onPointerLeave={e => e.pointerType === 'mouse' && setHover(-1)}
-                onFocus={e => e.target.matches(':focus-visible') && setHover(i)} onBlur={() => setHover(-1)} onClick={() => pickName(i)}>
-                <i>{String(i + 1).padStart(2, '0')}</i>{t.name}
-                {/* how long this one has left in the spotlight */}
-                {i === shown && hover < 0 && <span key={`${shown}-${visible}`} className="tl-time" style={{ animationDuration: `${TURN + (shown === 0 ? 1.8 : 0)}s`, animationPlayState: visible ? 'running' : 'paused' }} />}
-              </button>
-            </li>
+            <div key={t.id} className={`tc-card${t.pics.length > 1 ? ' is-fan' : ''}`}>
+              <div className="tc-card-in" style={{ '--r': `${i % 2 ? 3 : -4}deg` }}>
+                <button type="button" onClick={() => open(i)} data-cursor="view" aria-label={`${t.name}: ${t.made}. Open it larger`}>
+                  {t.pics.slice(0, 3).map(id => {
+                    const im = PIC[id]
+                    return <img key={id} src={im.src ?? img(im.id)} alt="" width={im.w} height={im.h} loading="lazy" decoding="async" />
+                  })}
+                </button>
+                <p className="tc-made"><small>Made with it</small>{t.made}</p>
+              </div>
+            </div>
           ))}
-        </ol>
-        <div className="tl-info" aria-live="polite">
-          <p className="tl-use">{tool.use}</p>
-          <button type="button" className="tl-see" onClick={() => open(shown)} data-cursor="view">
-            <img src={im.src ?? img(im.id)} alt="" width={im.w} height={im.h} loading="lazy" decoding="async" />
-            <span><small>Made with it</small>{tool.made}</span>
-          </button>
+        </div>
+
+        <div className="tc-say">
+          {TOOLS.map((t, i) => (
+            <div key={t.id}>
+              <span className="tc-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t.name}</h3>
+              <p>{t.use}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="tc-end">
+          <p>That’s the whole kit.</p>
+          <button type="button" onClick={() => open(0)} data-cursor="view">See what it made</button>
         </div>
       </div>
     </section>
