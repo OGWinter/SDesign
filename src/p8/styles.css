@@ -3,10 +3,12 @@
 @import '@fontsource/kalam/latin-700.css';
 
 .p8 {
-  --paper: #F4EFE6; --paper-2: #EAE3D6; --ink: #17161A; --ink-2: #4A4750; --mute: #8A857C; --line: color-mix(in srgb, var(--ink) 14%, transparent);
-  --orange: #FF6421; --blue: #251FB3; --denim: #3B5BA9;
-  /* white things (speech bubbles, the brief sheet) stay white with dark pen on every theme */
-  --sheet: #fff; --pen: #17161A; --field: rgba(255,255,255,.65); --field-on: #fff;
+  /* Kalamkari colours (the Andhra Pradesh craft): indigo ink and madder red on unbleached cotton. --orange is the
+     accent, --blue the rules and handwriting; his artwork, the guide and each app's own colours never change */
+  --paper: #EFE2CA; --paper-2: #E3D0AE; --ink: #1C2050; --ink-2: #464A73; --mute: #8C806A; --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --orange: #B8352B; --blue: #2E3A92; --denim: #3E5A9E;
+  /* white things (speech bubbles, the brief sheet) stay white, written on in dark pen */
+  --sheet: #fff; --pen: var(--ink); --field: rgba(255,255,255,.65); --field-on: #fff;
   --pad: clamp(20px, 4.4vw, 72px);
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   --hand: 'Kalam', 'Comic Sans MS', cursive;
@@ -21,18 +23,9 @@
   -webkit-font-smoothing: antialiased;
 }
 body:has(.p8) { margin: 0; background: transparent; }
-/* colour themes: data-theme on .p8 swaps the page's colours (paper = the page, ink = the text, orange = the accent,
-   blue = rules and handwriting); his artwork, the guide and each app's own colours never change */
-.p8[data-theme="midnight"] { --paper: #141318; --paper-2: #1F1E25; --ink: #F2EDE4; --ink-2: #BEB8AE; --mute: #8E8993; --orange: #FF6B2C; --blue: #9C98FF; --denim: #8EA8F0;
-  --tint-dim: 84%; --field: rgba(255,255,255,.06); --field-on: rgba(255,255,255,.1); }
-html:has(.p8[data-theme="midnight"]) { background-color: #121116; }
-.p8[data-theme="kalamkari"] { --paper: #EFE2CA; --paper-2: #E3D0AE; --ink: #1C2050; --ink-2: #464A73; --mute: #8C806A; --orange: #B8352B; --blue: #2E3A92; --denim: #3E5A9E; }
-html:has(.p8[data-theme="kalamkari"]) { background-color: #F3E7D1; }
-.p8[data-theme="cobalt"] { --paper: #F4F4F1; --paper-2: #E7E8EE; --ink: #0C0E33; --ink-2: #474967; --mute: #8B8C9C; --orange: #2D3BFF; --blue: #FF5A1F; --denim: #2D3BFF; }
-html:has(.p8[data-theme="cobalt"]) { background-color: #FAFAF8; }
 .p8 *, .p8 *::before, .p8 *::after { box-sizing: border-box; }
 /* very fine paper grain, tiled under everything (no blending, so it costs nothing on scroll) */
-html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #FAF6EE; }
+html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #F3E7D1; }
 /* the guide stands in the bottom-left corner on this prototype, so the prototype switch moves to the right */
 html:has(.p8) .proto-switch { left: auto; right: 16px; }
 @media (max-width: 600px) { html:has(.p8) .proto-switch { left: auto; right: 12px; } }
@@ -118,8 +111,8 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 
 /* ---------- work ---------- */
 html.p8-lock, html.p8-lock body { overflow: hidden; }
-/* --tint: GSAP fades it to each brand's pale tint; dark themes mostly mix it back into the page (--tint-dim) */
-.work { --tint: rgba(244,239,230,0); padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); background: color-mix(in srgb, var(--tint), var(--paper) var(--tint-dim, 0%)); transition: none; }
+/* --tint: GSAP fades it to each brand's pale tint */
+.work { --tint: rgba(244,239,230,0); padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); background: var(--tint); transition: none; }
 .pj-pal { display: flex; gap: 8px; margin: 18px 0 0; }
 .pj-pal i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .pj-key img { height: 112% !important; margin-top: -6%; }

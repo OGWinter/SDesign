@@ -26,10 +26,6 @@ export default function App() {
   return <Site />
 }
 
-// the colour theme: THEME, or ?theme=midnight|kalamkari|cobalt to try another
-const THEME = 'midnight'
-const theme = new URLSearchParams(location.search).get('theme') ?? THEME
-
 function Site() {
   const root = useRef(null), dot = useRef(null), lenis = useRef(null), guide = useRef(null)
   const [intro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -79,7 +75,7 @@ function Site() {
   const move = useCallback(d => setView(v => v && { p: v.p, i: (v.i + d + v.p.images.length) % v.p.images.length }), [])
 
   return (
-    <div className="p8" ref={root} data-theme={theme || undefined}>
+    <div className="p8" ref={root}>
       <Hero anchorRef={spots[0].ref} dotRef={dot} intro={intro} />
       <main>
         <Process spotRef={spots[1].ref} onStep={onStep} />
