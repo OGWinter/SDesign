@@ -25,6 +25,7 @@ export function Cursor() {
 
     // the ink line: recent points, drawn as one smooth stroke that thins and fades towards its tail
     const pts = []
+    const trail = getComputedStyle(cv).getPropertyValue('--orange').trim() || '#FF6421' // the accent of the colour theme
     let dpr = 1
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr }
     size()
@@ -40,10 +41,11 @@ export function Cursor() {
         cx.beginPath()
         cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2)
         cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2)
-        cx.strokeStyle = `rgba(255,100,33,${0.85 * k})`
+        cx.strokeStyle = trail; cx.globalAlpha = 0.85 * k
         cx.lineWidth = 0.6 + 2.6 * k
         cx.stroke()
       }
+      cx.globalAlpha = 1
     }
     if (!reduced) gsap.ticker.add(draw)
 

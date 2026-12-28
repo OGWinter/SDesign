@@ -19,13 +19,12 @@ const FIRST = TOOLS.map((_, i) => TOOLS.slice(0, i).reduce((n, t) => n + t.pics.
 
 // each chapter's colours (the app's own: background, ink) and the word that runs behind it
 const LOOK = {
-  pencil: { bg: '#F4EFE6', fg: '#17161A', word: 'Pencil' },
+  pencil: { bg: 'var(--paper)', fg: 'var(--ink)', word: 'Pencil' }, // the page's own colours (they follow the theme)
   ai: { bg: '#FF9A00', fg: '#2B0700', word: 'Illustrator' },
   ps: { bg: '#31A8FF', fg: '#001E36', word: 'Photoshop' },
   id: { bg: '#FF3366', fg: '#49021F', word: 'InDesign' },
   figma: { bg: '#A259FF', fg: '#1E1E1E', word: 'Figma' },
 }
-const PAPER = '#F4EFE6', INK = '#17161A'
 const N = TOOLS.length
 // the story in timeline units: each chapter holds still for HOLD, then MOVEs to the next; the last one moves into the
 // line-up, which holds for END
@@ -75,6 +74,7 @@ export function Tools({ spotRef, onOpen }) {
     const q = gsap.utils.selector(ref)
     const words = q('.tc-word span'), layers = q('.tc-layer'), says = q('.tc-say > div'), cards = q('.tc-card'), fills = q('.tc-bar i b')
     const at = calm ? MOVE / 2 : 0, d = calm ? 0.01 : MOVE // reduced motion: a clean cut halfway, nothing flies
+    const ink = () => getComputedStyle(ref.current).getPropertyValue('--ink').trim() // the page's ink (it follows the colour theme)
     const SHUT = 'inset(100% 0% 0% 0% round 50vw 50vw 0vw 0vw)', OPEN = 'inset(0% 0% 0% 0% round 0vw 0vw 0vw 0vw)'
     gsap.set(layers.slice(1), { clipPath: SHUT })
     gsap.set(words.slice(1), { yPercent: 115 })
@@ -93,7 +93,7 @@ export function Tools({ spotRef, onOpen }) {
     tl.set({}, {}, TOTAL) // the timeline runs the whole length, holds included
     TOOLS.forEach((t, i) => {
       const go = i * SEG + HOLD + at, last = i === N - 1
-      const next = last ? { fg: INK } : LOOK[TOOLS[i + 1].id]
+      const next = last ? { fg: ink } : LOOK[TOOLS[i + 1].id]
       tl.fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: SEG }, i * SEG)
       // the next colour wipes up over this one (a dome-shaped edge that flattens as it fills the screen)
       tl.fromTo(layers[i + 1], { clipPath: SHUT }, { clipPath: OPEN, duration: d, ease: 'power3.inOut', immediateRender: false }, go)
@@ -130,18 +130,18 @@ export function Tools({ spotRef, onOpen }) {
         <p className="tc-intro">Every idea starts on paper. Then it moves through four apps until it is ready to print, post or put on a shelf.</p>
       </div>
 
-      <div className="tc-pin" ref={pin} style={{ '--fg': LOOK.pencil.fg }}>
+      <div className="tc-pin" ref={pin}>
         {/* one layer of colour per chapter (and paper for the end), each wiping up over the last, with its word */}
         <div className="tc-layers" aria-hidden="true">
           {TOOLS.map(t => {
             const L = LOOK[t.id]
             return (
               <div key={t.id} className="tc-layer" style={{ backgroundColor: L.bg }}>
-                <div className="tc-word"><span style={{ color: tone(L.bg, L.fg, t.id === 'pencil' ? 0.08 : 0.2) }}>{L.word}</span></div>
+                <div className="tc-word"><span style={{ color: t.id === 'pencil' ? 'color-mix(in srgb, var(--ink) 8%, var(--paper))' : tone(L.bg, L.fg, 0.2) }}>{L.word}</span></div>
               </div>
             )
           })}
-          <div className="tc-layer" style={{ backgroundColor: PAPER }} />
+          <div className="tc-layer" style={{ backgroundColor: 'var(--paper)' }} />
         </div>
 
         <div className="tc-stage" data-cursor={hover ? 'view' : undefined} aria-hidden="true">
