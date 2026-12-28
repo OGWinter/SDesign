@@ -340,74 +340,64 @@ html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); backg
   .pr-bar { display: none; }
 }
 
-/* ---------- toolbox (Tools.jsx): pencil first, then the four apps, each a tile of real work tagged with its app icon as a sticker ---------- */
-.tl { padding: clamp(110px, 18vh, 200px) var(--pad) clamp(80px, 13vh, 150px); }
-.tl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-.tl-title { font-size: clamp(48px, 7.2vw, 124px); }
-.tl-intro { max-width: 30ch; margin: 0 0 .5em; font-size: clamp(16px, 1.25vw, 21px); line-height: 1.5; color: var(--ink-2); }
+/* ---------- toolbox (Tools.jsx): a swatch fan, one card per tool, pencil in front ---------- */
+/* --w is a card's width; everything on a card is measured from it. The cards turn round the rivet (the pin), which
+   sits --px in from the left of the fan and .27w up from its bottom. */
+.tl { --w: clamp(150px, 14vw, 250px); --px: calc(var(--w) * 2.52); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head fan" "head cap"; align-items: start; column-gap: clamp(24px, 3vw, 56px); padding: clamp(100px, 16vh, 190px) var(--pad) clamp(70px, 12vh, 140px); }
+.tl-head { grid-area: head; margin-top: calc(var(--w) * .5); }
+.tl-title { font-size: clamp(46px, 6.2vw, 112px); }
+.tl-intro { max-width: 32ch; margin: 30px 0 0; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: var(--ink-2); }
+.fan-hint { position: relative; display: inline-block; margin: 34px 0 0; padding-right: 96px; font: 700 clamp(19px, 1.5vw, 24px)/1.2 var(--hand); color: var(--orange); transform: rotate(-2deg); }
+.fan-hint svg { position: absolute; right: 0; top: .2em; width: 84px; fill: none; stroke: var(--orange); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.fan-hint-t { display: none; }
+@media (hover: none) { .fan-hint-m { display: none; } .fan-hint-t { display: inline; } }
 
-.tk { --gap: clamp(24px, 2.6vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr);
-  grid-template-areas: "pen pen ai" "pen pen ps" "id fg fg"; gap: calc(var(--gap) * 1.25) var(--gap); margin: clamp(44px, 8vh, 90px) 0 0; padding: 0; list-style: none; }
-.tk-pencil { grid-area: pen; } .tk-ai { grid-area: ai; } .tk-ps { grid-area: ps; } .tk-id { grid-area: id; } .tk-figma { grid-area: fg; }
-.tk-item { position: relative; display: flex; flex-direction: column; min-width: 0; }
-.tk-tilt { position: relative; display: flex; flex: 1; flex-direction: column; transform-style: preserve-3d; }
-.tk-tile { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 18px; overflow: hidden;
-  background: #FFFDF8; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 0 0 1px rgba(23,22,26,.06), 0 26px 50px -26px rgba(23,22,26,.42); }
-/* the big pencil page and the wide Figma canvas take whatever height their rows give them */
-.tk-pencil .tk-tile, .tk-figma .tk-tile { flex: 1; aspect-ratio: auto; min-height: 220px; }
-.tk-zoom { position: absolute; inset: 0; display: block; }
-@media (hover: hover) {
-  .tk-zoom { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
-  .tk-tile:hover .tk-zoom { transform: scale(1.035); }
+.fan { grid-area: fan; position: relative; width: calc(var(--w) * 3.78); height: calc(var(--w) * 3.32); }
+.fan-pin { position: absolute; left: var(--px); bottom: calc(var(--w) * .27); width: 0; height: 0; }
+.sw { --o: 1; --pivot: calc(var(--w) * .185); position: absolute; left: calc(var(--w) * -.5); bottom: calc(var(--pivot) * -1); width: var(--w); height: calc(var(--w) * 2.95); transform-origin: 50% calc(100% - var(--pivot)); --ang: var(--a); transform: rotate(calc(var(--c) + (var(--ang) - var(--c)) * var(--o))); }
+.sw-card { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; border-radius: calc(var(--w) * .06); background: #FFFDF8; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 0 rgba(23,22,26,.07), 0 1px 2px rgba(23,22,26,.12), 0 calc(var(--w) * .09) calc(var(--w) * .17) calc(var(--w) * -.09) rgba(23,22,26,.5); transition: transform .55s cubic-bezier(.2,.9,.25,1.12), box-shadow .55s; -webkit-tap-highlight-color: transparent; }
+.sw.is-on .sw-card { transform: translateY(calc(var(--w) * -.36)); box-shadow: 0 1px 0 rgba(23,22,26,.07), 0 1px 2px rgba(23,22,26,.12), 0 calc(var(--w) * .16) calc(var(--w) * .26) calc(var(--w) * -.1) rgba(23,22,26,.55); }
+.sw-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.sw-chip { position: absolute; left: calc(var(--w) * .048); right: calc(var(--w) * .048); top: calc(var(--w) * .048); height: calc(var(--w) * 1.62); display: grid; place-items: center; overflow: hidden; border-radius: calc(var(--w) * .03); }
+.sw-ab { font-size: calc(var(--w) * .56); font-weight: 800; line-height: 1; letter-spacing: -.06em; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.sw-mark { width: 74%; transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+.sw-img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: scale(1.12); transition: opacity .4s, transform .8s cubic-bezier(.2,.8,.2,1); }
+.sw.is-on .sw-img { opacity: 1; transform: scale(var(--z, 1)); }
+.sw.is-on .sw-ab, .sw.is-on .sw-mark { transform: scale(.6); opacity: 0; }
+.sw-lab { position: absolute; left: calc(var(--w) * .085); right: calc(var(--w) * .07); top: calc(var(--w) * 1.75); display: block; }
+.sw-lab small { display: block; font-size: max(8px, calc(var(--w) * .052)); font-weight: 800; letter-spacing: .26em; }
+.sw-lab strong { display: block; margin-top: calc(var(--w) * .04); font-size: calc(var(--w) * .1); font-weight: 750; line-height: 1.05; letter-spacing: -.02em; }
+.sw-lab strong i { margin-right: .32em; font-style: normal; color: var(--orange); font-variant-numeric: tabular-nums; }
+.sw-use { display: block; margin-top: calc(var(--w) * .035); font-size: max(11px, calc(var(--w) * .064)); line-height: 1.35; color: var(--ink-2); }
+.sw-lab em { display: block; margin-top: calc(var(--w) * .05); font-size: max(9px, calc(var(--w) * .052)); font-style: normal; font-weight: 650; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase; color: var(--mute); }
+.sw-hole { position: absolute; left: 50%; bottom: calc(var(--w) * .12); width: calc(var(--w) * .13); height: calc(var(--w) * .13); margin-left: calc(var(--w) * -.065); border-radius: 50%; background: var(--paper-2); box-shadow: inset 0 2px 3px rgba(0,0,0,.28); }
+/* the brass rivet that holds the fan together */
+.fan-rivet { position: absolute; z-index: 20; left: calc(var(--w) * -.09); top: calc(var(--w) * -.09); width: calc(var(--w) * .18); height: calc(var(--w) * .18); border-radius: 50%; background: radial-gradient(circle at 38% 34%, #F5E6C4, #C9A45C 46%, #8C6A2A 82%); box-shadow: 0 2px 5px rgba(0,0,0,.35); pointer-events: none; }
+.fan-rivet::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; background: radial-gradient(circle at 60% 60%, #F1DDB0, #A9853F); box-shadow: inset 0 1px 2px rgba(0,0,0,.45); }
+
+/* what the pulled-out card made, with a way to see it big (phones only) */
+.fan-cap { grid-area: cap; display: none; }
+.fan-cap p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+.fan-cap i { margin-right: 8px; font-style: normal; font-weight: 700; color: var(--orange); }
+.fan-cap b { color: var(--ink); }
+.fan-cap span { display: block; margin-top: 2px; font-size: 13px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--mute); }
+.fan-cap button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 15px/1 var(--display); cursor: pointer; }
+
+/* below laptop width: words on top, the fan under them, bigger */
+@media (max-width: 1100px) {
+  .tl { --w: clamp(120px, 24vw, 230px); grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fan" "cap"; row-gap: 30px; }
+  .tl-head { margin-top: 0; }
+  .fan { justify-self: center; }
+  .fan-hint { display: none; }
 }
-.tk-img, .tk-sketch { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.tk-img { object-fit: cover; }
-.tk-ps .tk-img { object-position: 50% 58%; }
-.tk-id .tk-img { object-position: 82% 50%; }
-.tk-sketch { background: #FFFDF8; }
-.tk-loop { fill: none; stroke: var(--orange); stroke-width: 5; stroke-linecap: round; }
-.tk-hand { font: 700 40px var(--hand); fill: var(--orange); }
-/* the label on each print: which piece it is */
-.tk-tag { position: absolute; left: 14px; bottom: 14px; z-index: 1; padding: 7px 12px 6px; border-radius: 999px; background: rgba(255,253,248,.93);
-  font-size: 12.5px; font-weight: 600; letter-spacing: .01em; color: var(--ink); box-shadow: 0 4px 14px -6px rgba(23,22,26,.35); white-space: nowrap; }
-
-/* Figma: a bit of canvas with the posts as frames, the middle one selected */
-.tk-canvas { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4.5%; padding: 4% 6% 2%; background: #E9E6E0; }
-.tk-frame { position: relative; display: block; height: 74%; aspect-ratio: 4 / 5; }
-.tk-frame em { position: absolute; left: 0; bottom: 100%; margin-bottom: 6px; font: 500 11px/1 var(--display); font-style: normal; color: #8F897F; white-space: nowrap; }
-.tk-frame img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 10px 22px -12px rgba(23,22,26,.45); }
-.tk-sel { position: absolute; inset: -1px; border: 1.5px solid #0D99FF; pointer-events: none; }
-.tk-sel i { position: absolute; width: 7px; height: 7px; margin: -4px; border: 1.5px solid #0D99FF; background: #fff; }
-.tk-sel i:nth-child(1) { left: 0; top: 0; } .tk-sel i:nth-child(2) { right: 0; top: 0; margin-right: -4px; }
-.tk-sel i:nth-child(3) { left: 0; bottom: 0; margin-bottom: -4px; } .tk-sel i:nth-child(4) { right: 0; bottom: 0; margin: 0 -4px -4px 0; }
-.tk-sel b { position: absolute; left: 50%; top: 100%; margin-top: 7px; transform: translateX(-50%); padding: 3px 6px; border-radius: 4px; background: #0D99FF; color: #fff; font: 600 10.5px/1.2 var(--display); white-space: nowrap; }
-
-/* the app icon, stuck over the tile's top left corner */
-.tk-stick { position: absolute; z-index: 2; top: -20px; left: -16px; width: clamp(58px, 5.2vw, 86px); height: auto; pointer-events: none; overflow: visible;
-  transform: rotate(var(--r)); filter: drop-shadow(0 1px 1px rgba(23,22,26,.28)) drop-shadow(0 10px 14px rgba(23,22,26,.18)); }
-.tk-stick-t { font: 700 39px var(--display); letter-spacing: -.02em; }
-.tk-pencil .tk-stick { width: clamp(70px, 6.4vw, 104px); top: -26px; left: -20px; }
-
-.tk-cap { max-width: 44ch; margin: 18px 2px 0; font-size: clamp(14.5px, 1vw, 16px); line-height: 1.5; color: var(--ink-2); }
-.tk-cap b { display: block; margin-bottom: 2px; font-size: clamp(18px, 1.4vw, 22px); font-weight: 700; letter-spacing: -.015em; color: var(--ink); }
-
-@media (max-width: 900px) {
-  .tl { padding-top: 150px; }
-  .tl-head { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .tl-title { font-size: 12vw; }
-  .tk { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "pen pen" "ai ps" "id id" "fg fg"; gap: 34px 18px; margin-top: 40px; }
-  .tk-pencil .tk-tile { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
-  .tk-ai .tk-tile, .tk-ps .tk-tile { aspect-ratio: 1; }
-  .tk-id .tk-tile { aspect-ratio: 16 / 10; }
-  .tk-figma .tk-tile { flex: none; aspect-ratio: 16 / 11; min-height: 0; }
-  .tk-canvas { gap: 4%; padding: 7% 5% 5%; }
-  .tk-frame { width: 27%; height: auto; }
-  .tk-stick { width: 52px; top: -14px; left: -10px; }
-  .tk-pencil .tk-stick { width: 62px; top: -18px; left: -12px; }
-  .tk-tag { left: 10px; bottom: 10px; padding: 6px 10px 5px; font-size: 11.5px; }
-  .tk-ai .tk-tag, .tk-ps .tk-tag { max-width: calc(100% - 20px); overflow: hidden; text-overflow: ellipsis; }
-  .tk-cap { margin-top: 14px; font-size: 14.5px; }
-  .tk-cap b { font-size: 18px; }
-  .tk-hand { font-size: 46px; }
+/* phones: a narrower spread so the cards can stay big; their small words give way to the caption under the fan */
+@media (max-width: 700px) {
+  .tl { --w: min(31vw, 150px); --px: calc(var(--w) * 2.02); row-gap: 18px; }
+  .tl-intro { margin-top: 18px; }
+  .fan { width: calc(var(--w) * 3.02); height: calc(var(--w) * 3.36); }
+  .sw { --ang: var(--as); }
+  .sw-lab em { display: none; }
+  .sw-lab strong { font-size: calc(var(--w) * .11); }
+  .sw-use { font-size: 11px; }
+  .fan-cap { display: block; min-height: 110px; }
 }

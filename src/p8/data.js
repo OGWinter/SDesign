@@ -81,15 +81,15 @@ export const PROCESS = [
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
-// The toolbox (Tools.jsx): what he works in, in the order he reaches for them, each on a tile of the kind of work it
-// is for. pics: the pictures on its tile ('sketch' is the pencil page, the rest are project pictures by id); made:
-// which piece that is.
+// The toolbox (Tools.jsx): what he works in, in the order he reaches for them, one swatch card each. pics: the piece
+// made with it ('sketch' is the pencil page, the rest are project pictures by id; the first shows on the card, all of
+// them open in the viewer); made: which piece that is.
 export const TOOLS = [
-  { id: 'pencil', name: 'Pencil and paper', use: 'Where every single idea starts. Fast, messy, and lots of it.', made: 'Age Essential · logo tries', pics: ['sketch'] },
-  { id: 'ai', name: 'Illustrator', use: 'Logos, marks and packaging dielines. Where the vectors live.', made: 'Happy Hand · the logo', pics: ['hh-1'] },
+  { id: 'pencil', name: 'Pencil and paper', use: 'Where every idea starts. Fast, messy, lots of it.', made: 'Age Essential · logo tries', pics: ['sketch'] },
+  { id: 'ai', name: 'Illustrator', use: 'Logos, marks and packaging dielines.', made: 'Happy Hand · the logo', pics: ['hh-1'] },
   { id: 'ps', name: 'Photoshop', use: 'Mockups, retouching and campaign visuals.', made: 'Nutri Pop · key visual', pics: ['np-1'] },
-  { id: 'id', name: 'InDesign', use: 'Brand books and anything printed with many pages.', made: 'Happy Hand · colour page', pics: ['hh-3'] },
-  { id: 'figma', name: 'Figma', use: 'Social posts, decks and quick layouts to share.', made: 'Nutri Pop · campaign posts', pics: ['np-2', 'np-4', 'np-3'] },
+  { id: 'id', name: 'InDesign', use: 'Brand books and anything with many pages.', made: 'Happy Hand · colour page', pics: ['hh-3'] },
+  { id: 'figma', name: 'Figma', use: 'Social posts, decks and quick layouts.', made: 'Nutri Pop · campaign posts', pics: ['np-4', 'np-2', 'np-3'] },
 ]
 export const TOOLS_SPOT = { land: 'Pencil first. Always.', tap: 'Then these four.' }
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
