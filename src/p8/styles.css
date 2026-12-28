@@ -3,10 +3,11 @@
 @import '@fontsource/kalam/latin-700.css';
 
 .p8 {
-  /* Kalamkari colours (the Andhra Pradesh craft): indigo ink and madder red on unbleached cotton. --orange is the
-     accent, --blue the rules and handwriting; his artwork, the guide and each app's own colours never change */
-  --paper: #EFE2CA; --paper-2: #E3D0AE; --ink: #1C2050; --ink-2: #464A73; --mute: #8C806A; --line: color-mix(in srgb, var(--ink) 14%, transparent);
-  --orange: #B8352B; --blue: #2E3A92; --denim: #3E5A9E;
+  /* firefox.com's colours (its Flare tokens): deep purple ink, Firefox orange, light purple and soft lilac on white.
+     --orange is the accent, --blue the rules and handwriting; his artwork, the guide and each app's own colours
+     never change */
+  --paper: #F9F9FB; --paper-2: #F1E7F8; --ink: #210340; --ink-2: #42414D; --mute: #7B7A82; --line: color-mix(in srgb, var(--ink) 14%, transparent);
+  --orange: #FF6D00; --blue: #7543E3; --denim: #6132BC;
   /* white things (speech bubbles, the brief sheet) stay white, written on in dark pen */
   --sheet: #fff; --pen: var(--ink); --field: rgba(255,255,255,.65); --field-on: #fff;
   --pad: clamp(20px, 4.4vw, 72px);
@@ -25,7 +26,7 @@
 body:has(.p8) { margin: 0; background: transparent; }
 .p8 *, .p8 *::before, .p8 *::after { box-sizing: border-box; }
 /* very fine paper grain, tiled under everything (no blending, so it costs nothing on scroll) */
-html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #F3E7D1; }
+html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .45 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #FFFFFF; }
 /* the guide stands in the bottom-left corner on this prototype, so the prototype switch moves to the right */
 html:has(.p8) .proto-switch { left: auto; right: 16px; }
 @media (max-width: 600px) { html:has(.p8) .proto-switch { left: auto; right: 12px; } }
@@ -219,15 +220,17 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .ct-sign { margin: 18px 0 0; text-align: right; font-size: 16px; color: var(--orange); }
 
 /* ---------- footer ---------- */
-.ft { padding: 0 var(--pad) 90px; overflow: hidden; }
-.ft-links { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 22px; border-top: 1px solid var(--ink); }
+/* the footer is firefox.com's deep purple gradient, with white type */
+.ft { margin: 0 clamp(8px, 1.3vw, 22px); padding: clamp(36px, 6vh, 64px) var(--pad) 90px; overflow: hidden; border-radius: clamp(22px, 3vw, 46px) clamp(22px, 3vw, 46px) 0 0;
+  background: linear-gradient(180deg, #210340 0%, #3A0F6E 45%, #7543E3 100%); color: #fff; }
+.ft-links { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.3); }
 .ft-links a { font-size: 16px; font-weight: 500; text-decoration: none; }
 .ft-links a:hover { color: var(--orange); }
 .ft-links a:last-child { margin-left: auto; }
 .ft-word { margin: 10px 0 0; font-size: 27vw; line-height: .8; font-weight: 800; letter-spacing: -.07em; text-align: center; }
 .ft-word i { color: var(--orange); font-style: normal; }
 .ft-word span, .ft-word i { display: inline-block; }
-.ft-small { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
+.ft-small { margin: 18px 0 0; font-size: 13px; color: #DFC9FF; }
 
 @media (max-width: 860px) {
   .nav-links a:not(.nav-cta) { display: none; }
