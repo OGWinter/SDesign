@@ -267,6 +267,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
   .ft-links a:last-child { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tl-time { display: none; } /* nothing takes turns */
 }
 
 /* ---------- mouse follower (Cursor.jsx) ---------- */
@@ -340,53 +341,43 @@ html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); backg
   .pr-bar { display: none; }
 }
 
-/* ---------- toolbox (Tools.jsx): one rubber stamp per tool, inked onto the paper ---------- */
-.tl { padding: clamp(110px, 18vh, 200px) var(--pad) clamp(80px, 13vh, 150px); }
-.tl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
-.tl-title { font-size: clamp(48px, 7.2vw, 124px); }
-.tl-side { max-width: 34ch; }
-.tl-intro { margin: 0 0 .5em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: var(--ink-2); }
-.st-hint { margin: 10px 0 0; font: 700 clamp(18px, 1.4vw, 22px)/1.2 var(--hand); color: var(--orange); transform: rotate(-1.5deg); transform-origin: 0 50%; }
-.st-hint-t { display: none; }
-@media (hover: none) { .st-hint-m { display: none; } .st-hint-t { display: inline; } }
-.st-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* ---------- toolbox (Tools.jsx + ToolsScene.jsx): the page goes dark for a product shot of the tools ---------- */
+.tl { --night: #0E0D12; --cream: #F4EFE6; position: relative; isolation: isolate; overflow: hidden; margin: 0 clamp(8px, 1.3vw, 22px); padding: clamp(96px, 15vh, 160px) var(--pad) clamp(44px, 7vh, 80px); border-radius: clamp(22px, 3vw, 46px); background: var(--night); color: var(--cream); }
+.tl-head { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.tl-title { font-size: clamp(48px, 7.2vw, 124px); color: var(--cream); }
+.tl-intro { max-width: 30ch; margin: 0 0 .5em; font-size: clamp(16px, 1.25vw, 20px); line-height: 1.5; color: rgba(244,239,230,.62); }
 
-.st { --gap: clamp(12px, 2.2vw, 40px); display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(26px, 4vw, 56px) var(--gap); margin: clamp(56px, 9vh, 110px) 0 0; padding: 0; list-style: none; }
-.st-item { position: relative; flex: 0 0 calc((100% - 4 * var(--gap)) / 5); transform: translateY(calc(var(--dy) * .55vw)); }
-.st-item.is-on { z-index: 3; }
-.st-hit { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.st-hit:focus-visible { outline: 3px solid var(--blue); outline-offset: 8px; border-radius: 12px; }
-.st-pad { position: relative; display: block; aspect-ratio: 1; }
-.st-lie { position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(var(--r)); pointer-events: none; }
-.st-lie-ink { mix-blend-mode: multiply; }
-.st-box { position: relative; display: block; width: var(--sw); aspect-ratio: var(--ar); }
-.st-ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ink); stroke: var(--ink); }
-.st-ink text { stroke: none; font-family: var(--display); }
-.st-ink .st-fill { fill: var(--ink); }
-.st-specks circle { stroke: none; }
-/* the wooden stamp: as wide as its ink (the block is 172 of its 200 units), meeting the paper a little above the
-   bottom of the ink; hidden until its stamping */
-.st-tool { position: absolute; left: -8.15%; bottom: 14%; width: 116.3%; height: auto; overflow: visible; visibility: hidden; filter: drop-shadow(0 14px 14px rgba(23,22,26,.28)); }
+/* behind everything: a glow in the colours of the piece made with the tool in the spotlight */
 
-/* the print of the piece, pulled up out from under the stamp when it's pointed at or tapped (the ink still over
-   its bottom edge) */
-.st-print { position: absolute; z-index: 0; left: 50%; bottom: 74%; width: 122%; padding: 5px; border-radius: 4px; background: #FFFDF8; box-shadow: 0 1px 0 rgba(23,22,26,.06), 0 22px 40px -18px rgba(23,22,26,.5); opacity: 0; transform: translate(-50%, 55%) rotate(-7deg) scale(.4); transition: transform .55s cubic-bezier(.2,.9,.25,1.12), opacity .3s; pointer-events: none; }
-.st-item.is-tall .st-print { width: 70%; }
-.st-print img { display: block; width: 100%; height: auto; border-radius: 2px; }
-.st-item.is-on .st-print { opacity: 1; transform: translate(-54%, 0) rotate(-4deg); }
+.tl-stage { position: relative; height: clamp(320px, 50vh, 560px); margin: clamp(0px, 2vh, 24px) calc(-1 * var(--pad)) 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 72%, transparent); mask-image: linear-gradient(180deg, transparent, #000 16%, #000 72%, transparent); }
+.tl-stage canvas { touch-action: pan-y; }
 
-.st-cap { display: block; margin-top: 10px; font-size: clamp(13px, 1vw, 15px); line-height: 1.35; color: var(--ink-2); }
-.st-cap b { display: block; font-size: clamp(15px, 1.2vw, 18px); color: var(--ink); }
+.tl-now { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 48px; margin-top: clamp(8px, 2vh, 22px); }
+.tl-names { display: flex; flex-wrap: wrap; gap: 6px clamp(14px, 2.2vw, 34px); margin: 0; padding: 0; list-style: none; }
+.tl-names button { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 6px 0 12px; border: 0; background: none; color: rgba(244,239,230,.38); font: 700 clamp(19px, 1.85vw, 30px)/1 var(--display); letter-spacing: -.03em; cursor: pointer; transition: color .35s; }
+.tl-names button i { font-size: .42em; font-style: normal; font-weight: 700; letter-spacing: 0; color: var(--orange); opacity: .7; }
+.tl-names button:hover, .tl-names button.is-on { color: var(--cream); }
+.tl-names button:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; border-radius: 6px; }
+.tl-names button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; border-radius: 2px; background: rgba(244,239,230,.12); opacity: 0; transition: opacity .3s; }
+.tl-names button.is-on::after { opacity: 1; }
+.tl-time { position: absolute; z-index: 1; left: 0; bottom: 2px; height: 2px; width: 100%; border-radius: 2px; background: var(--orange); transform-origin: 0 50%; animation: tl-time linear both; }
+@keyframes tl-time { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tl-info { display: flex; align-items: center; gap: 22px; }
+.tl-use { max-width: 26ch; margin: 0; font-size: 15px; line-height: 1.45; color: rgba(244,239,230,.7); }
+.tl-see { display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border: 1px solid rgba(244,239,230,.18); border-radius: 999px; background: rgba(244,239,230,.06); color: var(--cream); font: 600 14px/1.2 var(--display); text-align: left; cursor: pointer; backdrop-filter: blur(10px); transition: background .25s, border-color .25s; }
+.tl-see:hover { background: rgba(244,239,230,.14); border-color: rgba(244,239,230,.4); }
+.tl-see img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: #F4EFE6; } /* paper under the see-through sketch page */
+.tl-see small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
 
-@media (max-width: 1100px) {
-  .st-item { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
-}
 @media (max-width: 900px) {
   .tl-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .tl-now { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
-  .st { --gap: 14px; row-gap: 22px; margin-top: 34px; }
-  .st-item { flex-basis: calc((100% - var(--gap)) / 2); transform: none; }
-  .st-print { bottom: 70%; width: 112%; }
-  .st-item.is-tall .st-print { width: 76%; }
+  .tl { padding-top: 84px; }
+  .tl-stage { height: 270px; margin-top: 4px; }
+  .tl-names { gap: 2px 16px; }
+  .tl-names button { font-size: 19px; padding-bottom: 10px; }
+  .tl-info { flex-direction: column; align-items: flex-start; gap: 14px; }
 }

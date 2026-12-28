@@ -81,9 +81,9 @@ export const PROCESS = [
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
-// The toolbox (Tools.jsx): what he works in, in the order he reaches for them, one swatch card each. pics: the piece
-// made with it ('sketch' is the pencil page, the rest are project pictures by id; the first shows on the card, all of
-// them open in the viewer); made: which piece that is.
+// The toolbox (Tools.jsx, ToolsScene.jsx): what he works in, in the order he reaches for them, one 3D object each on
+// the stage. pics: the piece made with it ('sketch' is the pencil page, the rest are project pictures by id; the first
+// shows in the "Made with it" button, all of them open in the viewer); made: which piece that is.
 export const TOOLS = [
   { id: 'pencil', name: 'Pencil and paper', use: 'Where every idea starts. Fast, messy, lots of it.', made: 'Age Essential · logo tries', pics: ['sketch'] },
   { id: 'ai', name: 'Illustrator', use: 'Logos, marks and packaging dielines.', made: 'Happy Hand · the logo', pics: ['hh-1'] },
