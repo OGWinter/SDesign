@@ -112,7 +112,7 @@ export function Viewer({ item, onClose, onMove }) {
   const { p, i } = item, im = p.images[i]
   return (
     <div className="vw" ref={ref} role="dialog" aria-modal="true" aria-label={`${p.name}, image ${i + 1} of ${p.images.length}`} data-lenis-prevent onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <img src={img(im.id)} alt={im.alt} width={im.w} height={im.h} />
+      <img src={im.src ?? img(im.id)} alt={im.alt} width={im.w} height={im.h} />
       <p className="vw-cap"><b>{p.name}</b><span>{i + 1} / {p.images.length}</span></p>
       <button className="vw-btn vw-prev" type="button" onClick={() => onMove(-1)} aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <button className="vw-btn vw-next" type="button" onClick={() => onMove(1)} aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>

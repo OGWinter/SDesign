@@ -81,16 +81,17 @@ export const PROCESS = [
   { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
   { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
-// The toolbox (Tools.jsx): one pencil per tool, in the order he reaches for them. stamp: printed on the pencil.
-// open: what the pencil draws on the pad. Illustrator and Photoshop are what his own files were made in.
+// The toolbox (Tools.jsx): what he works in, in the order he reaches for them, each on a tile of the kind of work it
+// is for. pics: the pictures on its tile ('sketch' is the pencil page, the rest are project pictures by id); made:
+// which piece that is.
 export const TOOLS = [
-  { id: 'pencil', name: 'Pencil and paper', stamp: '', use: 'Where every single idea starts. Fast, messy, and lots of it.', open: 'Logo tries for Age Essential. Circle the one worth keeping.' },
-  { id: 'ai', name: 'Illustrator', short: 'Ai', stamp: 'LOGOS · MARKS · DIELINES', use: 'Logos, marks and packaging dielines. Where the vectors live.', open: 'The Happy Hand logo, traced in clean outlines, then previewed.' },
-  { id: 'ps', name: 'Photoshop', short: 'Ps', stamp: 'MOCKUPS · RETOUCHING', use: 'Mockups, retouching and campaign visuals.', open: 'The Nutri Pop key visual, painting the colour back in.' },
-  { id: 'id', name: 'InDesign', short: 'Id', stamp: 'BRAND BOOKS · PRINT', use: 'Brand books and anything printed with many pages.', open: 'An Age Essential page: guides first, then the colours.' },
-  { id: 'figma', name: 'Figma', stamp: 'POSTS · DECKS · LAYOUTS', use: 'Social posts, decks and quick layouts to share.', open: 'Nutri Pop posts, framed side by side to share.' },
+  { id: 'pencil', name: 'Pencil and paper', use: 'Where every single idea starts. Fast, messy, and lots of it.', made: 'Age Essential · logo tries', pics: ['sketch'] },
+  { id: 'ai', name: 'Illustrator', use: 'Logos, marks and packaging dielines. Where the vectors live.', made: 'Happy Hand · the logo', pics: ['hh-1'] },
+  { id: 'ps', name: 'Photoshop', use: 'Mockups, retouching and campaign visuals.', made: 'Nutri Pop · key visual', pics: ['np-1'] },
+  { id: 'id', name: 'InDesign', use: 'Brand books and anything printed with many pages.', made: 'Happy Hand · colour page', pics: ['hh-3'] },
+  { id: 'figma', name: 'Figma', use: 'Social posts, decks and quick layouts to share.', made: 'Nutri Pop · campaign posts', pics: ['np-2', 'np-4', 'np-3'] },
 ]
-export const TOOLS_SPOT = { land: 'All sharpened.', tap: 'Pencil first. Always.' }
+export const TOOLS_SPOT = { land: 'Pencil first. Always.', tap: 'Then these four.' }
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
 export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
 export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']
