@@ -279,8 +279,10 @@ export function Process({ spotRef, onStep }) {
     lidAt(0)
 
     const last = { i: -1 }
+    // no anticipatePin: Lenis moves the page in the same frame as the pin, so pinning ahead of time only made the
+    // board jump up as it locked (about 40px on a normal scroll, over 100px on a fast one, both ways)
     const st = ScrollTrigger.create({
-      trigger: stage.current, start: 'top top', end: () => `+=${innerHeight * 3.4}`, pin: true, anticipatePin: 1,
+      trigger: stage.current, start: 'top top', end: () => `+=${innerHeight * 3.4}`, pin: true,
       scrub: reduced ? true : 0.6, animation: tl, invalidateOnRefresh: true,
       onUpdate: self => {
         const i = Math.min(3, Math.floor(self.progress * 4.0001))

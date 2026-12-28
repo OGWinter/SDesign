@@ -10,6 +10,9 @@
   --hand: 'Kalam', 'Comic Sans MS', cursive;
   position: relative;
   min-height: 100vh; min-height: 100svh;
+  /* nothing may widen the page: the toolbox pencils wait off the right edge before they slide in, and the guide
+     waits off it before his walk-in; without this the page could be scrolled sideways (and phones zoomed out to fit) */
+  overflow-x: hidden; overflow-x: clip;
   color: var(--ink);
   font: 400 16px/1.5 var(--display);
   font-optical-sizing: auto;
