@@ -114,7 +114,7 @@ function Pencil({ t, on, run }) {
     const loop = q('.twp-loop')[0], pen = q('.twp-pen')
     gsap.set(pen, { x: 726.1, y: 207.9 })
     return gsap.timeline({ delay: 0.5 })
-      .fromTo(loop, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2, ease: 'power1.inOut' }, 0.2)
+      .fromTo(loop, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 2, ease: 'power1.inOut' }, 0.2)
       .to(pen, { motionPath: { path: loop }, duration: 2, ease: 'power1.inOut' }, 0.2)
       .from(q('.twp-note'), { autoAlpha: 0, y: 14, duration: 0.45, ease: 'back.out(2)' }, 2.3)
       .to(pen, { x: 948, y: 640, rotation: 10, duration: 0.7, ease: 'power2.inOut' }, 2.4)
@@ -143,7 +143,7 @@ function Pencil({ t, on, run }) {
 
 function Illustrator({ t, on, run }) {
   const scope = useDemo(on, run, q => gsap.timeline({ delay: 0.5 })
-    .fromTo(q('.ai-bb'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'none' }, 0.3)
+    .fromTo(q('.ai-bb'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.6, ease: 'none' }, 0.3)
     .from(q('.ai-h'), { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.18, stagger: 0.03 }, 0.8)
     .from(q('.ai-a'), { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.18, stagger: 0.035, ease: 'back.out(3)' }, 1)
     .from(q('.ai-dir'), { scale: 0, transformOrigin: '50% 50%', transformBox: 'fill-box', duration: 0.4, ease: 'back.out(2)' }, 1.9)
@@ -179,7 +179,7 @@ function Photoshop({ t, on, run }) {
     const path = q('.ps-path')[0], cur = q('.ps-cur')
     gsap.set(cur, { x: 120, y: 250 })
     return gsap.timeline({ delay: 0.5 })
-      .fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 3, ease: 'none' }, 0.5)
+      .fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 3, ease: 'none' }, 0.5)
       .from(cur, { autoAlpha: 0, duration: 0.25 }, 0.3)
       .to(cur, { motionPath: { path }, duration: 3, ease: 'none' }, 0.5)
       .fromTo(q('.ps-mthumb i'), { scaleY: 0 }, { scaleY: 1, duration: 3, ease: 'none' }, 0.5)
@@ -209,7 +209,7 @@ function Photoshop({ t, on, run }) {
 
 function InDesign({ t, on, run }) {
   const scope = useDemo(on, run, q => gsap.timeline({ delay: 0.5 })
-    .fromTo(q('.id-mg'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, ease: 'none' }, 0.2)
+    .fromTo(q('.id-mg'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.8, ease: 'none' }, 0.2)
     .from(q('.id-cols path'), { autoAlpha: 0, duration: 0.3, stagger: 0.08 }, 0.7)
     .fromTo(q('.id-p3'), { autoAlpha: 0, xPercent: 6 }, { autoAlpha: 1, xPercent: 0, duration: 0.6, ease: 'power3.out' }, 1.7)
     .to(q('.id-p2'), { autoAlpha: 0, xPercent: -6, duration: 0.6, ease: 'power3.out' }, 1.7)

@@ -29,11 +29,12 @@ function Trace({ children, tag }) {
   )
 }
 
-// The Age Essential wordmark (aeLogo.js). outline: just its lines, for tracing.
+// The Age Essential wordmark (aeLogo.js). outline: just its lines, for tracing (a plain stroke, never a non-scaling
+// one: that measures the drawing dashes on screen, so the line came out in broken pieces)
 // star: another colour for the dot of the e (path 3)
 function AeLogo({ outline, fill = AE.green, star = fill }) {
   return <g>{AE_LOGO.ds.map((d, i) => (outline
-    ? <path key={i} d={d} {...draw} fill="none" stroke={fill} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+    ? <path key={i} d={d} {...draw} fill="none" stroke={fill} strokeWidth="3.6" strokeLinejoin="round" />
     : <path key={i} d={d} fill={i === 3 ? star : fill} />))}</g>
 }
 // its calm star: a square with a quarter circle (r = 0.477 of the side) taken out of each corner, in a 100 box
@@ -107,7 +108,7 @@ function Board() {
             <circle {...draw} cx="656" cy="311" r="62" /><circle {...draw} cx="526" cy="311" r="62" />
           </g>
           <path className="pr-starfill" d={CALM_STAR} fill={AE.green} transform="translate(526 181) scale(1.3)" />
-          <g className="pr-ink"><path {...draw} d={CALM_STAR} transform="translate(526 181) scale(1.3)" fill="none" stroke={AE.green} strokeWidth="2.6" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /></g>
+          <g className="pr-ink"><path {...draw} d={CALM_STAR} transform="translate(526 181) scale(1.3)" fill="none" stroke={AE.green} strokeWidth="2" strokeLinejoin="round" /></g>
           <g className="pr-anchors" fill="#fff" stroke={P.sel} strokeWidth="1.6">
             {[[591, 181], [656, 246], [591, 311], [526, 246]].map(([x, y]) => <rect key={`${x}${y}`} x={x - 4.5} y={y - 4.5} width="9" height="9" />)}
           </g>
@@ -201,12 +202,16 @@ export function Process({ spotRef, onStep }) {
     const sq = (n, sel) => s(n).querySelectorAll(sel)
     gsap.set(q('.pr-draw'), { strokeDasharray: 1, strokeDashoffset: 1 })
     gsap.set(q('.pr-step'), { autoAlpha: 0 })
-    gsap.set(q('.pr-hl'), { scaleX: 0, transformOrigin: '0% 50%', transformBox: 'fill-box' })
-    gsap.set(q('.pr-sw, .pr-card, .pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%', transformBox: 'fill-box' })
+    // GSAP finds an SVG shape's own origin itself; a CSS transform-box on top counted it twice, so things scaled in from
+    // the wrong place (the shine stars flew in from above the sketchbook)
+    gsap.set(q('.pr-hl'), { scaleX: 0, transformOrigin: '0% 50%' })
+    gsap.set(q('.pr-sw, .pr-card, .pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%' })
+    // the lines draw by sliding their dash along (pathLength 1). autoRound: false on every such tween, or GSAP rounds the
+    // offset to whole pixels and a line jumps from nothing to done instead of drawing
     // a draw path with round caps shows a dot before it starts: keep each one hidden until its draw begins
     const ink = (n, sel, at, dur, stagger = 0) => {
       const els = sq(n, sel)
-      tl.from(els, { autoAlpha: 0, duration: 0.001, stagger }, at).to(els, { strokeDashoffset: 0, duration: dur, stagger, ease: 'none' }, at)
+      tl.from(els, { autoAlpha: 0, duration: 0.001, stagger }, at).to(els, { strokeDashoffset: 0, autoRound: false, duration: dur, stagger, ease: 'none' }, at)
     }
     const trace = n => sq(n, '.pr-trace')
 

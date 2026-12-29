@@ -51,7 +51,7 @@ export function Hero({ anchorRef, dotRef, intro }) {
       .from(q('.h-in'), { yPercent: 112, duration: 1.05, ease: 'power4.out', stagger: 0.12 }, 0.1)
       // scribbled by hand
       .fromTo(q('.h-sketch'), { autoAlpha: 1, clipPath: 'inset(-20% 100% -40% 0)' }, { clipPath: 'inset(-20% 0% -40% 0)', duration: 0.75, ease: 'power1.inOut' }, 0.45)
-      .fromTo(q('.h-scrib path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, 1.05)
+      .fromTo(q('.h-scrib path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.4, ease: 'power2.out' }, 1.05)
       // selected, like in Illustrator
       .fromTo(q('.h-sel'), { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, 1.35)
       .from(q('.h-sel i'), { scale: 0, duration: 0.25, ease: 'back.out(3)', stagger: 0.025 }, 1.4)

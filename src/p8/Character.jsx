@@ -209,7 +209,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
     const steam = () => {
       steamCall = gsap.delayedCall(gsap.utils.random(3.5, 6), steam)
       if (!mugOn || busy || reduced) return
-      gsap.fromTo(parts.steam, { autoAlpha: 0, y: 6, strokeDashoffset: 1 }, { autoAlpha: 0.8, y: -8, strokeDashoffset: 0, duration: 1.1, stagger: 0.3, ease: 'sine.out', overwrite: 'auto' })
+      gsap.fromTo(parts.steam, { autoAlpha: 0, y: 6, strokeDashoffset: 1 }, { autoAlpha: 0.8, y: -8, strokeDashoffset: 0, autoRound: false, duration: 1.1, stagger: 0.3, ease: 'sine.out', overwrite: 'auto' })
       gsap.to(parts.steam, { autoAlpha: 0, y: -20, duration: 0.7, stagger: 0.3, ease: 'sine.in', delay: 1.2 })
     }
     const showMug = () => { gsap.set(parts.wrist, { rotation: 0 }); gsap.fromTo(parts.cup, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: reduced ? 0 : 0.35, ease: 'back.out(2)' }) }
@@ -237,7 +237,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
       .to(parts.wrist, { rotation: -205, duration: 0.6, ease: 'power2.inOut' }, 0)
       .to(parts.head, { rotation: 4, duration: 0.5, ease: 'power2.inOut' }, 0.2)
       .call(() => face('happy'), null, 0.5).call(() => mouth('closed'), null, 0.55)
-      .fromTo(parts.steam, { autoAlpha: 0, y: 6, strokeDashoffset: 1 }, { autoAlpha: 0.85, y: -10, strokeDashoffset: 0, duration: 1, stagger: 0.22, ease: 'sine.out' }, 0.45)
+      .fromTo(parts.steam, { autoAlpha: 0, y: 6, strokeDashoffset: 1 }, { autoAlpha: 0.85, y: -10, strokeDashoffset: 0, autoRound: false, duration: 1, stagger: 0.22, ease: 'sine.out' }, 0.45)
       .to(parts.steam, { autoAlpha: 0, y: -22, duration: 0.6, stagger: 0.22, ease: 'sine.in' }, 1.25)
       .call(() => face('calm'), null, 2.1)
       .to([parts.armN, parts.foreN, parts.wrist, parts.head], { rotation: 0, duration: 0.55, ease: 'power2.inOut' }, 2.1)
@@ -362,7 +362,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
         return tl
       },
       bulb: () => gsap.timeline({ repeat: -1, yoyo: true }).fromTo(parts.rays, { scale: 0.75, autoAlpha: 0.35 }, { scale: 1.12, autoAlpha: 1, duration: 0.6, ease: 'sine.inOut' }),
-      pad: () => gsap.timeline({ repeat: -1, repeatDelay: 1.6 }).fromTo(parts.ink, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, stagger: 0.35, ease: 'none' }),
+      pad: () => gsap.timeline({ repeat: -1, repeatDelay: 1.6 }).fromTo(parts.ink, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.5, stagger: 0.35, ease: 'none' }),
       box: () => {
         const tl = gsap.timeline({ repeat: -1 })
         parts.hearts.forEach((h, i) => tl
@@ -420,7 +420,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
     const nod = () => { if (!reduced) gsap.timeline().to(parts.head, { rotation: 6, duration: 0.14, ease: 'power2.out' }).to(parts.head, { rotation: -2, duration: 0.16 }).to(parts.head, { rotation: 0, duration: 0.2 }) }
     const scribble = () => {
       if (reduced || holding !== 'pad') return
-      gsap.fromTo(parts.ink, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, stagger: 0.12, ease: 'none', overwrite: true })
+      gsap.fromTo(parts.ink, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 0.35, stagger: 0.12, ease: 'none', overwrite: true })
       gsap.timeline().to(parts.head, { rotation: 7, duration: 0.15 }).to(parts.head, { rotation: 5, duration: 0.1, repeat: 3, yoyo: true }).to(parts.head, { rotation: 0, duration: 0.3 })
     }
 
