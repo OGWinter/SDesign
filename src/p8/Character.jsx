@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 
 // Gnana, the site's little guide: a chunky flat cartoon of the designer (a big cloud of curly black hair, round eyes
-// and rosy cheeks, a red tee with a square badge, navy trousers, black sneakers), drawn with a thick ink outline.
+// and rosy cheeks, a red tee with a triangle badge, navy trousers, black sneakers), drawn with a thick ink outline.
 // Drawn as an SVG rig: every limb is its own group that turns about its joint, so GSAP can make him breathe, blink,
 // look at the cursor, talk (the mouth follows the words), pull faces, point, think, wave, sip coffee, walk and jump.
 // Coordinates: the origin is on the ground between his feet; he is about 340 units tall and faces the viewer.
@@ -490,12 +490,12 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
             <Shoe x={19} />
           </g>
         </g>
-        {/* torso: a boxy tee, darker down the left, with the square badge */}
+        {/* torso: a boxy tee, darker down the left, with the triangle badge */}
         <g className="c-torso">
           <path d="M-41 -218 C-18 -224 18 -224 41 -218 L47 -101 Q47 -91 37 -90 L-37 -90 Q-47 -91 -47 -101 Z" fill={`url(#${u('tee')})`} {...ol} />
           <path d="M-37 -95 C-41 -130 -41 -175 -36 -214" fill="none" stroke={C.tee2} strokeWidth="6" opacity=".55" strokeLinecap="round" />
-          <rect x="-1" y="-190" width="24" height="24" rx="2" fill="#F6F3EE" {...ol} />
-          <rect x="5" y="-184" width="12" height="12" rx="1" fill={C.line} />
+          <path d="M-3 -189 H25 L11 -165 Z" fill="#F6F3EE" {...ol} />
+          <path d="M4.6 -184.5 H17.4 L11 -173.5 Z" fill={C.line} strokeLinejoin="round" stroke={C.line} strokeWidth="1" />
         </g>
         {/* head */}
         <g className="c-head">
@@ -570,8 +570,9 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
                 <path d="M54 -119 C38 -121 38 -95 54 -97" fill="none" stroke={C.line} strokeWidth="11" strokeLinecap="round" />
                 <path d="M54 -119 C38 -121 38 -95 54 -97" fill="none" stroke="#FBF8F2" strokeWidth="3.4" strokeLinecap="round" />
                 <path d="M52 -126 H84 V-97 Q84 -88 75 -88 H61 Q52 -88 52 -97 Z" fill="#FBF8F2" {...ol} />
-                <path d="M54.2 -115 H81.8 V-106 H54.2 Z" fill={C.tee} />
-                <path d="M68 -114 Q68 -110.5 71.5 -110.5 Q68 -110.5 68 -107 Q68 -110.5 64.5 -110.5 Q68 -110.5 68 -114 Z" fill="#FBF8F2" />
+                {/* the triangle mark from his tee */}
+                <path d="M59.5 -117 H76.5 L68 -102.5 Z" fill={C.tee} stroke={C.line} strokeWidth="2.2" strokeLinejoin="round" />
+                <path d="M64.2 -114 H71.8 L68 -107.6 Z" fill="#FBF8F2" />
                 <ellipse cx="68" cy="-126" rx="16" ry="4.2" fill="#6B3E26" {...ol} strokeWidth="3.4" />
               </g>
               <g className="c-bag">

@@ -12,7 +12,15 @@ import { AE_LOGO } from './aeLogo'
 // in its mineral green with the kit around it, and the Happy Hand drawing becomes the Manmatha Madhuram bar: the pack is inked on the tracing
 // paper, then folds onto the box and the chocolate slides up out of it. onStep(i) tells the guide which step is showing.
 const P = { ink: '#17161A', mute: '#8A857C', orange: '#FF6421', sel: '#3D7CFF', hl: '#FFD54A' }
-const sparkle = (cx, cy, r, k = 0.22) => `M${cx} ${cy - r}C${cx + r * k} ${cy - r * k} ${cx + r * k} ${cy - r * k} ${cx + r} ${cy}C${cx + r * k} ${cy + r * k} ${cx + r * k} ${cy + r * k} ${cx} ${cy + r}C${cx - r * k} ${cy + r * k} ${cx - r * k} ${cy + r * k} ${cx - r} ${cy}C${cx - r * k} ${cy - r * k} ${cx - r * k} ${cy - r * k} ${cx} ${cy - r}Z`
+// a small round chocolate (a truffle): dark or milk, with a curl of lighter chocolate across the top and a shine
+const Choc = ({ x, y, r, milk }) => (
+  <g>
+    <ellipse cx={x} cy={y + r * 0.92} rx={r * 0.95} ry={r * 0.28} fill="#17161A" opacity=".14" />
+    <circle cx={x} cy={y} r={r} fill={milk ? '#7A4128' : '#4A2416'} stroke="#2A140C" strokeWidth="1.4" />
+    <path d={`M${x - r * 0.62} ${y - r * 0.12}q${r * 0.31} ${-r * 0.42} ${r * 0.62} 0t${r * 0.62} 0`} fill="none" stroke={milk ? '#D9A273' : '#B97A4E'} strokeWidth={r * 0.2} strokeLinecap="round" />
+    <circle cx={x - r * 0.38} cy={y - r * 0.5} r={r * 0.16} fill="#fff" opacity=".45" />
+  </g>
+)
 const draw = { pathLength: 1, className: 'pr-draw' }
 const pen = { fill: 'none', strokeLinecap: 'round', strokeLinejoin: 'round' }
 
@@ -190,8 +198,9 @@ function Board() {
         </g>
         <path className="pr-rim" d="M524 180 L648 215.6 L648 455.6 L524 420 Z" fill="none" stroke={P.ink} strokeWidth="2.6" strokeLinejoin="round" />
         <text className="pr-hand pr-end" x="598" y="502" fontSize="21" fill={P.ink} textAnchor="middle">3. folded into the box</text>
-        <g className="pr-shine" fill={P.orange}>
-          <path d={sparkle(470, 200, 15)} /><path d={sparkle(712, 168, 12)} fill="#A30445" /><path d={sparkle(718, 320, 9)} />
+        {/* small round chocolates pop out around the bar (they were sparkle stars) */}
+        <g className="pr-shine">
+          <Choc x={470} y={200} r={13} /><Choc x={712} y={168} r={10} milk /><Choc x={718} y={320} r={8} />
         </g>
       </g>
       </g>
@@ -213,7 +222,7 @@ export function Process({ spotRef, onStep }) {
     // GSAP finds an SVG shape's own origin itself; a CSS transform-box on top counted it twice, so things scaled in from
     // the wrong place (the shine stars flew in from above the sketchbook)
     gsap.set(q('.pr-hl'), { scaleX: 0, transformOrigin: '0% 50%' })
-    gsap.set(q('.pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%' })
+    gsap.set(q('.pr-badge, .pr-anchors > *, .pr-shine > g'), { transformOrigin: '50% 50%' })
     // the lines draw by sliding their dash along (pathLength 1). autoRound: false on every such tween, or GSAP rounds the
     // offset to whole pixels and a line jumps from nothing to done instead of drawing
     // a draw path with round caps shows a dot before it starts: keep each one hidden until its draw begins
@@ -290,7 +299,7 @@ export function Process({ spotRef, onStep }) {
       .from(sq(4, '.pr-foil'), { autoAlpha: 0, duration: 0.04 }, 3.68)
       .from(sq(4, '.pr-choc'), { autoAlpha: 0, y: 70, duration: 0.1, ease: 'power3.out' }, 3.7)
       .from(sq(4, '.pr-end'), { autoAlpha: 0, y: 10, duration: 0.06 }, 3.74)
-      .from(sq(4, '.pr-shine path'), { scale: 0, rotation: -90, duration: 0.08, stagger: 0.04, ease: 'back.out(3)' }, 3.76)
+      .from(sq(4, '.pr-shine > g'), { scale: 0, rotation: -90, duration: 0.08, stagger: 0.04, ease: 'back.out(3)' }, 3.76)
       .to({}, { duration: 0.12 }, 3.88)
     lidAt(0)
 
