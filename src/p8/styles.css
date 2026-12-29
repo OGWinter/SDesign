@@ -48,6 +48,24 @@ html:has(.p8[data-theme="cobalt"]) { background-color: #FAFAF8; }
   --pen: #17161A; --shade: #000; --deep: #141318; --tint-dim: 84%; --field: rgba(255,255,255,.06); --field-on: rgba(255,255,255,.1);
   --ft-bg: linear-gradient(180deg, #1F1E25 0%, #2C2A35 100%); --ft-fg: #F2EDE4; --ft-small: #8E8993; --ft-line: rgba(242,237,228,.2); }
 html:has(.p8[data-theme="midnight"]) { background-color: #121116; }
+/* vibrant: the hero and footer get a bright diagonal gradient with a glow in one corner, and their own accent
+   (--ft-dot, which the hero uses for its dot, the scribble and the buttons) picked to stand out on it */
+.p8[data-theme="sunset"] { --paper: #FFF8F3; --paper-2: #FFE9DD; --ink: #2A0B35; --ink-2: #5A4560; --mute: #9A8790; --orange: #E8432E; --blue: #B0186B; --denim: #7A1F8F;
+  --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(255,186,73,.55), transparent 60%), linear-gradient(160deg, #2A0B35 0%, #8E1A6B 52%, #F0533A 100%);
+  --ft-small: #FFD9C7; --ft-line: rgba(255,255,255,.28); --ft-dot: #FFC93C; }
+html:has(.p8[data-theme="sunset"]) { background-color: #FFFBF8; }
+.p8[data-theme="ocean"] { --paper: #F3FAFA; --paper-2: #DDF2F1; --ink: #06243A; --ink-2: #3E5866; --mute: #7F9399; --orange: #F2542D; --blue: #0E8C9B; --denim: #1557A0;
+  --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(64,224,208,.5), transparent 60%), linear-gradient(160deg, #051B33 0%, #0B4F8A 50%, #0E8F9C 100%);
+  --ft-small: #BDEFF0; --ft-line: rgba(255,255,255,.26); --ft-dot: #FFB547; }
+html:has(.p8[data-theme="ocean"]) { background-color: #F7FCFC; }
+.p8[data-theme="neon"] { --paper: #FAF7FF; --paper-2: #EFE6FF; --ink: #1A0B3D; --ink-2: #4B4266; --mute: #8E879E; --orange: #F0287F; --blue: #5B2EFF; --denim: #5B2EFF;
+  --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(255,94,168,.6), transparent 60%), linear-gradient(160deg, #1A0B3D 0%, #4A22E0 52%, #E0287E 100%);
+  --ft-small: #FFD1E8; --ft-line: rgba(255,255,255,.28); --ft-dot: #FFE14D; }
+html:has(.p8[data-theme="neon"]) { background-color: #FCFAFF; }
+.p8[data-theme="peacock"] { --paper: #F4FAF7; --paper-2: #DEF1E8; --ink: #0B1F4B; --ink-2: #3D4E66; --mute: #7E8C96; --orange: #E2552D; --blue: #0B7C8E; --denim: #1A5FA8;
+  --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(61,214,140,.5), transparent 60%), linear-gradient(160deg, #0B1F4B 0%, #0B5E8A 50%, #128C6A 100%);
+  --ft-small: #C6F0DD; --ft-line: rgba(255,255,255,.26); --ft-dot: #FFC93C; }
+html:has(.p8[data-theme="peacock"]) { background-color: #F8FCFA; }
 .p8 *, .p8 *::before, .p8 *::after { box-sizing: border-box; }
 /* very fine paper grain, tiled under everything (no blending, so it costs nothing on scroll) */
 html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .45 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #FFFFFF; }
@@ -74,7 +92,7 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 .h { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 0 var(--pad);
   overflow: hidden; overflow: clip; background: var(--ft-bg); color: var(--ft-fg);
   --ink: var(--ft-fg); --ink-2: color-mix(in srgb, var(--ft-fg) 82%, transparent); --mute: color-mix(in srgb, var(--ft-fg) 62%, transparent);
-  --line: color-mix(in srgb, var(--ft-fg) 26%, transparent); --paper: var(--deep); --blue: var(--ft-small); }
+  --line: color-mix(in srgb, var(--ft-fg) 26%, transparent); --paper: var(--deep); --blue: var(--ft-small); --orange: var(--ft-dot); }
 .h-main { flex: 1; display: flex; align-items: flex-end; padding: 24px 0 clamp(28px, 6vh, 64px); }
 .h-title {
   --guy: 1.6em; /* his drawing box is this tall (he is about 94% of it) */
@@ -562,8 +580,10 @@ html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); backg
 .cl-dots { display: flex; }
 .cl-dots i { width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(11,16,64,.14); }
 .cl-dots i + i { margin-left: -6px; }
-.cl-panel { width: min(300px, calc(100vw - 24px)); padding: 8px; border-radius: 18px; transform-origin: 100% 100%; animation: cl-in .22s cubic-bezier(.2,.8,.2,1); }
+.cl-panel { width: min(300px, calc(100vw - 24px)); max-height: calc(100vh - 150px); max-height: calc(100svh - 150px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border-radius: 18px; transform-origin: 100% 100%; animation: cl-in .22s cubic-bezier(.2,.8,.2,1); }
 @keyframes cl-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.cl-head + .cl-opt { margin-top: 0; }
+.cl-opt + .cl-head { margin-top: 14px; }
 .cl-head { margin: 6px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .55; }
 .cl-opt { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background .2s; }
 .cl-opt:hover { background: rgba(37,31,179,.07); }

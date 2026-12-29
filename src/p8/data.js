@@ -118,4 +118,9 @@ export const THEMES = [
   { id: 'mineral', name: 'Mineral green', note: 'Age Essential’s green and clay on cream', sw: ['#F3EFE7', '#173A33', '#C0632B'] },
   { id: 'cobalt', name: 'Cobalt', note: 'Navy and electric blue on white', sw: ['#F4F4F1', '#0C0E33', '#2D3BFF'] },
   { id: 'midnight', name: 'Midnight', note: 'Cream and orange on near-black', sw: ['#141318', '#F2EDE4', '#FF6B2C'] },
+  // vibrant: bright gradients on the hero and footer (sw: page, the gradient, the accent on it)
+  { id: 'sunset', group: 'Vibrant', name: 'Sunset', note: 'Plum, magenta and coral, with gold', sw: ['#FFF8F3', 'linear-gradient(160deg, #2A0B35, #8E1A6B 52%, #F0533A)', '#FFC93C'] },
+  { id: 'ocean', group: 'Vibrant', name: 'Ocean', note: 'Navy, blue and teal, with amber', sw: ['#F3FAFA', 'linear-gradient(160deg, #051B33, #0B4F8A 50%, #0E8F9C)', '#FFB547'] },
+  { id: 'neon', group: 'Vibrant', name: 'Neon', note: 'Violet and hot pink, with yellow', sw: ['#FAF7FF', 'linear-gradient(160deg, #1A0B3D, #4A22E0 52%, #E0287E)', '#FFE14D'] },
+  { id: 'peacock', group: 'Vibrant', name: 'Peacock', note: 'Navy, peacock blue and green, with gold', sw: ['#F4FAF7', 'linear-gradient(160deg, #0B1F4B, #0B5E8A 50%, #128C6A)', '#FFC93C'] },
 ]

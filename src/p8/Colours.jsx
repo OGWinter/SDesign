@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { THEMES } from './data'
 
 // The colour button: sits above the prototype switch and opens a list of colour themes; picking one recolours the
@@ -18,10 +18,13 @@ const Dots = ({ sw }) => (
 export default function Colours({ theme, onPick }) {
   const [open, setOpen] = useState(false)
   const box = useRef(null)
+  const panel = useRef(null)
   const now = THEMES.find(t => t.id === theme) ?? THEMES[0]
 
   useEffect(() => {
     if (!open) return
+    // the list can be taller than a phone screen (it scrolls on its own, past the page's smooth scroll): show the picked one
+    panel.current?.querySelector('.on')?.scrollIntoView({ block: 'nearest' })
     const away = e => { if (!box.current?.contains(e.target)) setOpen(false) }
     const key = e => { if (e.key === 'Escape') setOpen(false) }
     document.addEventListener('pointerdown', away); document.addEventListener('keydown', key)
@@ -36,13 +39,15 @@ export default function Colours({ theme, onPick }) {
   return (
     <div className="cl" ref={box}>
       {open && (
-        <div className="cl-panel" role="group" aria-label="Colour themes">
-          <p className="cl-head">Colours</p>
-          {THEMES.map(t => (
-            <button key={t.id} type="button" className={'cl-opt' + (t.id === theme ? ' on' : '')} aria-pressed={t.id === theme} onClick={() => pick(t.id)}>
-              <Dots sw={t.sw} />
-              <span className="cl-txt"><b>{t.name}</b><small>{t.note}</small></span>
-            </button>
+        <div className="cl-panel" role="group" aria-label="Colour themes" data-lenis-prevent ref={panel}>
+          {THEMES.map((t, i) => (
+            <Fragment key={t.id}>
+              {(t.group ?? 'Colours') !== (THEMES[i - 1]?.group ?? (i ? 'Colours' : '')) && <p className="cl-head">{t.group ?? 'Colours'}</p>}
+              <button type="button" className={'cl-opt' + (t.id === theme ? ' on' : '')} aria-pressed={t.id === theme} onClick={() => pick(t.id)}>
+                <Dots sw={t.sw} />
+                <span className="cl-txt"><b>{t.name}</b><small>{t.note}</small></span>
+              </button>
+            </Fragment>
           ))}
         </div>
       )}
