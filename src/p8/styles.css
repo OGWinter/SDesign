@@ -19,6 +19,9 @@
   -webkit-font-smoothing: antialiased;
 }
 body:has(.p8) { margin: 0; background: transparent; }
+/* dot-grid paper, like the pages of his sketchbook: fixed to the screen (so it stays calm while sections pin and slide),
+   above the paper and the project tints, under everything else */
+.p8::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle, rgba(70,58,40,.2) 1.2px, transparent 1.7px) 0 0 / 26px 26px; }
 .p8 *, .p8 *::before, .p8 *::after { box-sizing: border-box; }
 /* very fine paper grain, tiled under everything (no blending, so it costs nothing on scroll) */
 html:has(.p8) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px 240px, #FAF6EE; }
@@ -107,7 +110,9 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 
 /* ---------- work ---------- */
 html.p8-lock, html.p8-lock body { overflow: hidden; }
-.work { --tint: rgba(244,239,230,0); padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); background: var(--tint); transition: none; }
+.work { --tint: rgba(244,239,230,0); position: relative; padding: clamp(90px, 16vh, 180px) var(--pad) clamp(40px, 6vh, 80px); transition: none; }
+/* each project's pale tint sits under the dot grid (z-index -2 < the dots' -1), so the dots carry on over it */
+.work::before { content: ''; position: absolute; inset: 0; z-index: -2; background: var(--tint); pointer-events: none; }
 .pj-pal { display: flex; gap: 8px; margin: 18px 0 0; }
 .pj-pal i { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .pj-key img { height: 112% !important; margin-top: -6%; }
