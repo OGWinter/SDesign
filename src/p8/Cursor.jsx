@@ -35,10 +35,15 @@ export function Cursor() {
       while (pts.length && now - pts[0].t > 420) pts.shift()
       cx.setTransform(dpr, 0, 0, dpr, 0, 0)
       cx.clearRect(0, 0, innerWidth, innerHeight)
-      if (pts.length < 3 || mode === 'text') return
+      if (!pts.length || mode === 'text') return
+      // the line runs right into the pointer: its live position is always the last point, so the ink comes out of
+      // the centre dot instead of stopping short of it
+      const p = pts.slice(), end = p[p.length - 1]
+      if (Math.hypot(px - end.x, py - end.y) > 0.5) p.push({ x: px, y: py })
+      if (p.length < 3) return
       cx.lineCap = 'round'; cx.lineJoin = 'round'
-      for (let i = 1; i < pts.length - 1; i++) {
-        const a = pts[i - 1], b = pts[i], c = pts[i + 1], k = i / (pts.length - 1)
+      for (let i = 1; i < p.length - 1; i++) {
+        const a = p[i - 1], b = p[i], c = p[i + 1], k = i / (p.length - 1)
         cx.beginPath()
         cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2)
         cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2)
@@ -46,6 +51,14 @@ export function Cursor() {
         cx.lineWidth = 0.6 + 2.6 * k
         cx.stroke()
       }
+      // the last half step, from the last curve straight into the pointer, at full strength
+      const a = p[p.length - 2], b = p[p.length - 1]
+      cx.beginPath()
+      cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2)
+      cx.lineTo(b.x, b.y)
+      cx.strokeStyle = 'rgba(255,100,33,.85)'
+      cx.lineWidth = 3.2
+      cx.stroke()
     }
     if (!reduced) gsap.ticker.add(draw)
 
