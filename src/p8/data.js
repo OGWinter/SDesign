@@ -110,7 +110,9 @@ export const LINES = {
     ['hop', 'Got an idea? I’m in!', 'happy'],
   ],
 }
-// The colour button (Colours.jsx): the page's colour themes (styles.css, data-theme on .p8). sw: page, text, accent.
+// The colour button (Colours.jsx). THEMES recolour the whole site (data-theme on .p8, styles.css); sw: page, text,
+// accent (the vibrant ones: page, their gradient, accent). BANDS recolour just the hero and footer (data-band); 'site'
+// leaves them in the theme's own colours.
 export const THEMES = [
   { id: 'firefox', name: 'Firefox purple', note: 'Deep purple and orange on white', sw: ['#F9F9FB', '#210340', '#FF6D00'] },
   { id: 'paper', name: 'Warm paper', note: 'Black ink and orange on off-white', sw: ['#F4EFE6', '#17161A', '#FF6421'] },
@@ -118,9 +120,19 @@ export const THEMES = [
   { id: 'mineral', name: 'Mineral green', note: 'Age Essential’s green and clay on cream', sw: ['#F3EFE7', '#173A33', '#C0632B'] },
   { id: 'cobalt', name: 'Cobalt', note: 'Navy and electric blue on white', sw: ['#F4F4F1', '#0C0E33', '#2D3BFF'] },
   { id: 'midnight', name: 'Midnight', note: 'Cream and orange on near-black', sw: ['#141318', '#F2EDE4', '#FF6B2C'] },
-  // vibrant: bright gradients on the hero and footer (sw: page, the gradient, the accent on it)
-  { id: 'sunset', group: 'Vibrant', name: 'Sunset', note: 'Plum, magenta and coral, with gold', sw: ['#FFF8F3', 'linear-gradient(160deg, #2A0B35, #8E1A6B 52%, #F0533A)', '#FFC93C'] },
-  { id: 'ocean', group: 'Vibrant', name: 'Ocean', note: 'Navy, blue and teal, with amber', sw: ['#F3FAFA', 'linear-gradient(160deg, #051B33, #0B4F8A 50%, #0E8F9C)', '#FFB547'] },
-  { id: 'neon', group: 'Vibrant', name: 'Neon', note: 'Violet and hot pink, with yellow', sw: ['#FAF7FF', 'linear-gradient(160deg, #1A0B3D, #4A22E0 52%, #E0287E)', '#FFE14D'] },
-  { id: 'peacock', group: 'Vibrant', name: 'Peacock', note: 'Navy, peacock blue and green, with gold', sw: ['#F4FAF7', 'linear-gradient(160deg, #0B1F4B, #0B5E8A 50%, #128C6A)', '#FFC93C'] },
+  { id: 'sunset', vibrant: true, name: 'Sunset', note: 'Peach and pink page, plum to coral', sw: ['linear-gradient(160deg, #FFF3EA, #FFE0EA)', 'linear-gradient(160deg, #2A0B35, #8E1A6B 52%, #F0533A)', '#FFC93C'] },
+  { id: 'ocean', vibrant: true, name: 'Ocean', note: 'Sky and mint page, navy to teal', sw: ['linear-gradient(160deg, #EAF4FF, #DDF5F2)', 'linear-gradient(160deg, #051B33, #0B4F8A 50%, #0E8F9C)', '#FFB547'] },
+  { id: 'neon', vibrant: true, name: 'Neon', note: 'Lilac and pink page, violet to hot pink', sw: ['linear-gradient(160deg, #F2EBFF, #FFE6F2)', 'linear-gradient(160deg, #1A0B3D, #4A22E0 52%, #E0287E)', '#FFE14D'] },
+  { id: 'peacock', vibrant: true, name: 'Peacock', note: 'Blue and green page, navy to green', sw: ['linear-gradient(160deg, #E8F2FF, #DFF4EA)', 'linear-gradient(160deg, #0B1F4B, #0B5E8A 50%, #128C6A)', '#FFC93C'] },
+]
+export const BANDS = [
+  { id: 'site', name: 'Match the site', note: 'The whole-site colours above', sw: [] },
+  { id: 'firefox', name: 'Firefox purple', note: 'Deep purple to violet', sw: ['linear-gradient(180deg, #210340, #3A0F6E 45%, #7543E3)', '#FF6D00'] },
+  { id: 'sunset', name: 'Sunset', note: 'Plum, magenta and coral', sw: ['linear-gradient(160deg, #2A0B35, #8E1A6B 52%, #F0533A)', '#FFC93C'] },
+  { id: 'ocean', name: 'Ocean', note: 'Navy, blue and teal', sw: ['linear-gradient(160deg, #051B33, #0B4F8A 50%, #0E8F9C)', '#FFB547'] },
+  { id: 'neon', name: 'Neon', note: 'Violet and hot pink', sw: ['linear-gradient(160deg, #1A0B3D, #4A22E0 52%, #E0287E)', '#FFE14D'] },
+  { id: 'peacock', name: 'Peacock', note: 'Navy, peacock blue and green', sw: ['linear-gradient(160deg, #0B1F4B, #0B5E8A 50%, #128C6A)', '#FFC93C'] },
+  { id: 'mango', name: 'Mango', note: 'Chilli red to mango orange', sw: ['linear-gradient(160deg, #3A0B0B, #B3261E 50%, #E8771F)', '#FFE14D'] },
+  { id: 'aurora', name: 'Aurora', note: 'Night blue, indigo and teal', sw: ['linear-gradient(160deg, #0B1230, #3B2A8C 50%, #0F8F8F)', '#7CFFCB'] },
+  { id: 'ink', name: 'Ink', note: 'Plain near-black', sw: ['linear-gradient(160deg, #17161A, #2B2930)', '#FF6421'] },
 ]

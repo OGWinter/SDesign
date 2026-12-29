@@ -11,7 +11,7 @@ import { Work, Viewer } from './Work'
 import { Contact, Footer } from './Sections'
 import { Process } from './Process'
 import { Tools } from './Tools'
-import Colours, { firstTheme } from './Colours'
+import Colours, { firstBand, firstTheme } from './Colours'
 import { PROJECTS, PROCESS, TOOLS_SPOT, CONTACT_SPOT } from './data'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -32,7 +32,8 @@ function Site() {
   const [intro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   // the colour theme (the colour button); firefox.com's colours are the page's own, so they need no data-theme
   const [theme, setTheme] = useState(firstTheme)
-  useEffect(() => { dispatchEvent(new Event('p8-theme')) }, [theme])
+  const [band, setBand] = useState(firstBand) // a gradient for just the hero and footer, or 'site'
+  useEffect(() => { dispatchEvent(new Event('p8-theme')) }, [theme, band])
   const [view, setView] = useState(null) // { p, i } while the image viewer is open
   // the guide's spots: the end of the headline, the process board, each project title, the toolbox and contact titles
   const proc = useRef(0) // the step of "what I do" that is showing
@@ -79,7 +80,7 @@ function Site() {
   const move = useCallback(d => setView(v => v && { p: v.p, i: (v.i + d + v.p.images.length) % v.p.images.length }), [])
 
   return (
-    <div className="p8" ref={root} data-theme={theme === 'firefox' ? undefined : theme}>
+    <div className="p8" ref={root} data-theme={theme === 'firefox' ? undefined : theme} data-band={band === 'site' ? undefined : band}>
       <Hero anchorRef={spots[0].ref} dotRef={dot} intro={intro} />
       <main>
         <Process spotRef={spots[1].ref} onStep={onStep} />
@@ -91,7 +92,7 @@ function Site() {
       <Guide rootRef={root} spots={spots} dotRef={dot} intro={intro} apiRef={guide} />
       <Viewer item={view} onClose={close} onMove={move} />
       <Cursor />
-      <Colours theme={theme} onPick={setTheme} />
+      <Colours theme={theme} band={band} onTheme={setTheme} onBand={setBand} />
     </div>
   )
 }
