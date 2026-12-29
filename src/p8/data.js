@@ -110,3 +110,12 @@ export const LINES = {
     ['hop', 'Got an idea? I’m in!', 'happy'],
   ],
 }
+// The colour button (Colours.jsx): the page's colour themes (styles.css, data-theme on .p8). sw: page, text, accent.
+export const THEMES = [
+  { id: 'firefox', name: 'Firefox purple', note: 'Deep purple and orange on white', sw: ['#F9F9FB', '#210340', '#FF6D00'] },
+  { id: 'paper', name: 'Warm paper', note: 'Black ink and orange on off-white', sw: ['#F4EFE6', '#17161A', '#FF6421'] },
+  { id: 'kalamkari', name: 'Kalamkari', note: 'Indigo and madder red on cotton', sw: ['#EFE2CA', '#1C2050', '#B8352B'] },
+  { id: 'mineral', name: 'Mineral green', note: 'Age Essential’s green and clay on cream', sw: ['#F3EFE7', '#173A33', '#C0632B'] },
+  { id: 'cobalt', name: 'Cobalt', note: 'Navy and electric blue on white', sw: ['#F4F4F1', '#0C0E33', '#2D3BFF'] },
+  { id: 'midnight', name: 'Midnight', note: 'Cream and orange on near-black', sw: ['#141318', '#F2EDE4', '#FF6B2C'] },
+]

@@ -25,7 +25,11 @@ export function Cursor() {
 
     // the ink line: recent points, drawn as one smooth stroke that thins and fades towards its tail
     const pts = []
-    const trail = getComputedStyle(cv).getPropertyValue('--orange').trim() || '#FF6421' // the accent of the colour theme
+    // the accent of the colour theme, read again whenever the theme changes
+    let trail = '#FF6421'
+    const accent = () => { trail = getComputedStyle(cv).getPropertyValue('--orange').trim() || '#FF6421' }
+    accent()
+    addEventListener('p8-theme', accent)
     let dpr = 1
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr }
     size()
@@ -101,7 +105,7 @@ export function Cursor() {
       removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       removeEventListener('pointerdown', onDown); removeEventListener('pointerup', onUp)
-      removeEventListener('resize', size)
+      removeEventListener('resize', size); removeEventListener('p8-theme', accent)
     }
   }, [])
 
