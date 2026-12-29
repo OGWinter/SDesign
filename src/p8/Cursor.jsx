@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-// The mouse follower: a pen nib (the real pointer position) that leaves a short orange ink line behind it, and a ring
-// that trails a beat behind and changes with what is under it:
+// The mouse follower: a pen nib (the real pointer position) that leaves a short orange ink line behind it, and a small
+// ring that sits right on it and changes with what is under it:
 //   links and buttons: the ring grows
 //   [data-cursor="view" | "drag" | "hi" | ...]: the ring fills and shows that word (data-cursor-label overrides it)
 //   text fields: the follower steps aside for the normal text cursor
@@ -18,8 +18,10 @@ export function Cursor() {
     const R = ring.current, N = nib.current, L = label.current, cv = ink.current, cx = cv.getContext('2d')
     document.documentElement.classList.add('p8-cursor')
 
-    const rx = gsap.quickTo(R, 'x', { duration: reduced ? 0 : 0.42, ease: 'power3' })
-    const ry = gsap.quickTo(R, 'y', { duration: reduced ? 0 : 0.42, ease: 'power3' })
+    // the ring sits exactly on the pointer; only when it hugs a magnetic button does it glide (hugTick)
+    const sx = gsap.quickSetter(R, 'x', 'px'), sy = gsap.quickSetter(R, 'y', 'px')
+    let ringX = 0, ringY = 0
+    const place = (x, y) => { ringX = x; ringY = y; sx(x); sy(y) }
     const nx = gsap.quickSetter(N, 'x', 'px'), ny = gsap.quickSetter(N, 'y', 'px')
     let mode = '', shown = false, last = null
 
@@ -57,7 +59,8 @@ export function Cursor() {
       const r = hug.getBoundingClientRect()
       F.style.width = `${r.width + 14}px`; F.style.height = `${r.height + 14}px`; F.style.borderRadius = '999px'
       const mx = r.left + r.width / 2, my = r.top + r.height / 2
-      rx(mx + (px - mx) * 0.12); ry(my + (py - my) * 0.12)
+      const k = reduced ? 1 : 0.22
+      place(ringX + (mx + (px - mx) * 0.12 - ringX) * k, ringY + (my + (py - my) * 0.12 - ringY) * k)
     }
     const stuck = (x, y) => {
       const el = document.elementFromPoint(x, y)?.closest('[data-magnet]') ?? null
@@ -76,8 +79,8 @@ export function Cursor() {
       if (e.pointerType && e.pointerType !== 'mouse') return
       const x = e.clientX, y = e.clientY
       nx(x); ny(y); px = x; py = y
-      if (!stuck(x, y)) { rx(x); ry(y) }
-      if (!shown) { shown = true; gsap.set(R, { x, y }); gsap.to([R, N], { autoAlpha: 1, duration: 0.2 }) }
+      if (!stuck(x, y)) place(x, y)
+      if (!shown) { shown = true; place(x, y); gsap.to([R, N], { autoAlpha: 1, duration: 0.2 }) }
       if (!reduced && (!last || Math.hypot(x - last.x, y - last.y) > 2)) { pts.push({ x, y, t: performance.now() }); last = { x, y } }
       const el = e.target instanceof Element ? e.target : null
       const tagged = el?.closest('[data-cursor]')
