@@ -47,6 +47,12 @@ function Board() {
       <defs>
         <pattern id="pr-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.3" fill="#DED5C4" /></pattern>
         <clipPath id="pr-lidclip"><rect className="pr-lidwipe" x="-10" y="-10" width="520" height="0" /></clipPath>
+        {/* masks: the page itself (nothing on it shows past its edge while it animates), and the windows the kit's swatches and
+            tiles rise through, so none of them ever passes over another */}
+        <clipPath id="pr-page"><rect width="800" height="560" rx="14" /></clipPath>
+        <clipPath id="pr-m-chip"><rect x="-2" y="-2" width="58" height="76" rx="10" /></clipPath>
+        <clipPath id="pr-m-tile"><rect x="-2" y="-2" width="76" height="76" rx="15" /></clipPath>
+        <clipPath id="pr-m-card"><rect className="pr-cardwipe" x="484" y="348" width="0" height="129" /></clipPath>
       </defs>
       <rect x="0" y="0" width="800" height="560" rx="14" fill="#FFFDF8" />
       <rect x="0" y="0" width="800" height="560" rx="14" fill="url(#pr-dots)" />
@@ -58,6 +64,7 @@ function Board() {
       </g>
 
       {/* 1 strategy: his Age Essential notes, the bits that matter highlighted, become the brief (from the deck) */}
+      <g clipPath="url(#pr-page)">
       <g className="pr-step pr-s1">
         <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Age Essential</text>
         <g className="pr-hls" style={{ mixBlendMode: 'multiply' }} fill={P.hl} opacity=".75">
@@ -133,21 +140,21 @@ function Board() {
         <path {...draw} {...pen} d="M262 84 C 270 66, 300 76, 296 98 C 292 118, 258 116, 256 98 C 254 86, 262 78, 276 78" stroke={P.orange} strokeWidth="3" />
         <g className="pr-kit">
           {[AE.green, AE.clay, AE.cream, AE.peach].map((c, i) => (
-            <g key={c} className="pr-sw" transform={`translate(${44 + i * 62} 368)`}>
+            <g key={c} transform={`translate(${44 + i * 62} 368)`} clipPath="url(#pr-m-chip)"><g className="pr-sw">
               <rect width="52" height="52" rx="10" fill={c} stroke={i > 1 ? '#D6CBB5' : 'none'} />
               <text x="0" y="68" fontSize="9.5" fill={P.mute} className="pr-mono">{c}</text>
-            </g>
+            </g></g>
           ))}
-          <g className="pr-sw" transform="translate(44 454)"><rect width="72" height="72" rx="14" fill={AE.green} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo fill={AE.cream} /></g></g>
-          <g className="pr-sw" transform="translate(128 454)"><rect width="72" height="72" rx="14" fill={AE.peach} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo /></g></g>
-          <g className="pr-sw" transform="translate(212 454)"><rect width="72" height="72" rx="14" fill={AE.cream} stroke="#D6CBB5" /><path d={CALM_STAR} fill={AE.clay} transform="translate(14 14) scale(.44)" /></g>
+          <g transform="translate(44 454)" clipPath="url(#pr-m-tile)"><g className="pr-sw"><rect width="72" height="72" rx="14" fill={AE.green} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo fill={AE.cream} /></g></g></g>
+          <g transform="translate(128 454)" clipPath="url(#pr-m-tile)"><g className="pr-sw"><rect width="72" height="72" rx="14" fill={AE.peach} /><g transform="translate(7.5 15.5) scale(.122) translate(-250 -96)"><AeLogo /></g></g></g>
+          <g transform="translate(212 454)" clipPath="url(#pr-m-tile)"><g className="pr-sw"><rect width="72" height="72" rx="14" fill={AE.cream} stroke="#D6CBB5" /><path d={CALM_STAR} fill={AE.clay} transform="translate(14 14) scale(.44)" /></g></g>
         </g>
         <Trace tag="TRACED · AGE ESSENTIAL">
           <g transform="translate(322.3 76) scale(.554)">
             <g className="pr-fill"><AeLogo /></g>
             <g className="pr-outline"><AeLogo outline /></g>
           </g>
-          <g className="pr-card" transform="rotate(-5 590 412)"><image href="./p8/sk/ae-card.webp" x="490" y="354" width="200" height="117" /></g>
+          <g transform="rotate(-5 590 412)" clipPath="url(#pr-m-card)"><g className="pr-card"><image href="./p8/sk/ae-card.webp" x="490" y="354" width="200" height="117" /></g></g>
         </Trace>
       </g>
 
@@ -187,6 +194,7 @@ function Board() {
           <path d={sparkle(470, 200, 15)} /><path d={sparkle(712, 168, 12)} fill="#A30445" /><path d={sparkle(718, 320, 9)} />
         </g>
       </g>
+      </g>
     </svg>
   )
 }
@@ -205,7 +213,7 @@ export function Process({ spotRef, onStep }) {
     // GSAP finds an SVG shape's own origin itself; a CSS transform-box on top counted it twice, so things scaled in from
     // the wrong place (the shine stars flew in from above the sketchbook)
     gsap.set(q('.pr-hl'), { scaleX: 0, transformOrigin: '0% 50%' })
-    gsap.set(q('.pr-sw, .pr-card, .pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%' })
+    gsap.set(q('.pr-badge, .pr-anchors > *, .pr-shine path'), { transformOrigin: '50% 50%' })
     // the lines draw by sliding their dash along (pathLength 1). autoRound: false on every such tween, or GSAP rounds the
     // offset to whole pixels and a line jumps from nothing to done instead of drawing
     // a draw path with round caps shows a dot before it starts: keep each one hidden until its draw begins
@@ -255,8 +263,11 @@ export function Process({ spotRef, onStep }) {
     ink(3, '.pr-outline .pr-draw', 2.32, 0.1, 0.012)
     tl.from(sq(3, '.pr-fill'), { autoAlpha: 0, duration: 0.08 }, 2.56)
       .to(sq(3, '.pr-outline'), { autoAlpha: 0, duration: 0.06 }, 2.6)
-      .from(sq(3, '.pr-sw'), { autoAlpha: 0, y: 30, scale: 0.8, duration: 0.08, stagger: 0.035, ease: 'back.out(1.6)' }, 2.62)
-      .from(sq(3, '.pr-card'), { autoAlpha: 0, y: 50, rotation: 14, duration: 0.12, ease: 'back.out(1.4)' }, 2.76)
+      // the kit rises into place, each piece through its own window (no overshoot, so nothing crosses its neighbour),
+      // then the billboard is wiped in from the left
+      .from(sq(3, '.pr-sw'), { y: 78, duration: 0.08, stagger: 0.026, ease: 'power3.out' }, 2.6)
+      .to(sq(3, '.pr-cardwipe').length ? sq(3, '.pr-cardwipe') : q('.pr-cardwipe'), { attr: { width: 212 }, duration: 0.1, ease: 'power2.inOut' }, 2.7)
+      .from(sq(3, '.pr-card'), { x: -24, duration: 0.12, ease: 'power3.out' }, 2.7)
       .to(s(3), { autoAlpha: 0, duration: 0.06 }, 2.94)
     // 4: the pack is inked down the tracing paper, then the paper lifts, the pack folds onto the front of the box and
     // the bar slides up out of it
