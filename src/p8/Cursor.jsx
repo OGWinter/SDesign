@@ -28,13 +28,16 @@ export function Cursor() {
     // the ink line: recent points, drawn as one smooth stroke that thins and fades towards its tail
     const pts = []
     let dpr = 1
-    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr }
+    // sized to the canvas as it is drawn on screen, not the window: with a visible scrollbar the window is wider than
+    // the canvas, which squeezed the line to the left of the pointer
+    let W = 0, H = 0
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr }
     size()
     const draw = () => {
       const now = performance.now()
       while (pts.length && now - pts[0].t > 420) pts.shift()
       cx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      cx.clearRect(0, 0, innerWidth, innerHeight)
+      cx.clearRect(0, 0, W, H)
       if (!pts.length || mode === 'text') return
       // the line runs right into the pointer: its live position is always the last point, so the ink comes out of
       // the centre dot instead of stopping short of it
@@ -109,6 +112,8 @@ export function Cursor() {
     document.documentElement.addEventListener('pointerleave', onLeave)
     addEventListener('pointerdown', onDown); addEventListener('pointerup', onUp)
     addEventListener('resize', size)
+    // the scrollbar can come and go (the intro, the image viewer) without the window resizing
+    const ro = new ResizeObserver(size); ro.observe(cv)
     return () => {
       document.documentElement.classList.remove('p8-cursor')
       gsap.ticker.remove(draw); gsap.ticker.remove(hugTick)
@@ -116,6 +121,7 @@ export function Cursor() {
       document.documentElement.removeEventListener('pointerleave', onLeave)
       removeEventListener('pointerdown', onDown); removeEventListener('pointerup', onUp)
       removeEventListener('resize', size)
+      ro.disconnect()
     }
   }, [])
 
