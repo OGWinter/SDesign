@@ -11,7 +11,8 @@ const pickFrom = (list, param, key) => {
   try { kept = localStorage.getItem(key) } catch { /* storage can be blocked */ }
   return [ask, kept].find(id => list.some(t => t.id === id)) ?? list[0].id
 }
-export const firstTheme = () => pickFrom(THEMES, 'theme', 'p8-theme')
+// the key changed when Purple page became the default (29 Dec), so earlier picks don't hide it
+export const firstTheme = () => pickFrom(THEMES, 'theme', 'p8-theme-2')
 export const firstBand = () => pickFrom(BANDS, 'band', 'p8-band')
 const keep = (key, id) => { try { localStorage.setItem(key, id) } catch { /* fine, it just won't be remembered */ } }
 
@@ -44,7 +45,7 @@ export default function Colours({ theme, band, onTheme, onBand }) {
           <div className="cl-col">
           <p className="cl-head">Whole site</p>
           {THEMES.map(t => (
-            <button key={t.id} type="button" className={'cl-opt' + (t.id === theme ? ' on' : '')} aria-pressed={t.id === theme} onClick={() => { onTheme(t.id); keep('p8-theme', t.id) }}>
+            <button key={t.id} type="button" className={'cl-opt' + (t.id === theme ? ' on' : '')} aria-pressed={t.id === theme} onClick={() => { onTheme(t.id); keep('p8-theme-2', t.id) }}>
               <Dots sw={t.sw} />
               <span className="cl-txt"><b>{t.name}{t.vibrant && <em className="cl-new">vibrant</em>}</b><small>{t.note}</small></span>
             </button>

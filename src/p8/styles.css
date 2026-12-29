@@ -33,6 +33,11 @@ body:has(.p8) { margin: 0; background: transparent; }
 /* colour themes, picked with the colour button (Colours.jsx): data-theme on .p8 swaps the page's colours (paper = the
    page, ink = the text, orange = the accent, blue = rules and handwriting); his artwork, the guide and each app's own
    colours never change. No data-theme = firefox.com's colours above */
+/* purple page (the default since 29 Dec): firefox.com's deep purple behind everything, off-white type; the hero and
+   footer keep the firefox gradient above, his artwork, the sketchbook, the white sheets and the apps keep their own */
+.p8[data-theme="purple"] { --paper: #2D0C5E; --paper-2: #3B1675; --ink: #F6F1E9; --ink-2: #D9CFE6; --mute: #A99BC4; --orange: #FF6D00; --blue: #B79CFF; --denim: #9F86F0;
+  --pen: #210340; --shade: #0B0118; --deep: #210340; --tint-dim: 84%; --field: rgba(255,255,255,.07); --field-on: rgba(255,255,255,.12); }
+html:has(.p8[data-theme="purple"]) { background-color: #2D0C5E; }
 .p8[data-theme="paper"] { --paper: #F4EFE6; --paper-2: #EAE3D6; --ink: #17161A; --ink-2: #4A4750; --mute: #8A857C; --orange: #FF6421; --blue: #251FB3; --denim: #3B5BA9;
   --ft-bg: linear-gradient(180deg, #17161A 0%, #2B2930 100%); --ft-small: #B3ADA3; }
 html:has(.p8[data-theme="paper"]) { background-color: #FAF6EE; }
@@ -278,6 +283,9 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .ct-paper { position: sticky; top: 90px; padding: 26px 26px 22px; border-radius: 4px; background: #FFFDF6 repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--blue) 13%, transparent) 33px 34px) 0 58px / 100% calc(100% - 58px) no-repeat; box-shadow: 0 1px 0 color-mix(in srgb, var(--shade) 8%, transparent), 0 26px 50px -26px color-mix(in srgb, var(--shade) 45%, transparent); transform: rotate(1.6deg); font-family: var(--hand); }
 .ct-paper::before { content: ''; position: absolute; left: 50%; top: -12px; width: 110px; height: 26px; transform: translateX(-50%) rotate(-3deg); background: color-mix(in srgb, var(--orange) 55%, transparent); mix-blend-mode: multiply; }
 .ct-paper-h { margin: 0 0 14px; font: 700 30px/1 var(--hand); color: var(--blue); }
+/* the brief sheet is always white: on dark pages its handwriting and labels go back to dark-page-safe ink */
+.p8[data-theme="purple"] .ct-paper { --blue: #6132BC; --mute: #7B7A82; }
+.p8[data-theme="midnight"] .ct-paper { --blue: #3B3FB8; --mute: #8A857C; }
 .ct-paper dl { margin: 0; }
 .ct-paper dl div { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 10px; padding: 4px 0; }
 .ct-paper dt { font-size: 15px; color: var(--mute); line-height: 26px; }

@@ -114,6 +114,7 @@ export const LINES = {
 // accent (the vibrant ones: page, their gradient, accent). BANDS recolour just the hero and footer (data-band); 'site'
 // leaves them in the theme's own colours.
 export const THEMES = [
+  { id: 'purple', name: 'Purple page', note: 'Off-white type on deep purple', sw: ['#2D0C5E', '#F6F1E9', '#FF6D00'] },
   { id: 'firefox', name: 'Firefox purple', note: 'Deep purple and orange on white', sw: ['#F9F9FB', '#210340', '#FF6D00'] },
   { id: 'paper', name: 'Warm paper', note: 'Black ink and orange on off-white', sw: ['#F4EFE6', '#17161A', '#FF6421'] },
   { id: 'kalamkari', name: 'Kalamkari', note: 'Indigo and madder red on cotton', sw: ['#EFE2CA', '#1C2050', '#B8352B'] },
