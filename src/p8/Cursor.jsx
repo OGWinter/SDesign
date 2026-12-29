@@ -71,7 +71,7 @@ export function Cursor() {
       return !!el
     }
     gsap.ticker.add(hugTick)
-    // light on the dark cards (the hero and the footer), checked again on scroll, since the page moves under a still mouse
+    // light on the dark hero and footer, checked again on scroll, since the page moves under a still mouse
     const root = document.documentElement
     const dark = el => root.classList.toggle('p8-cur-dark', !!el?.closest('.h, .ft'))
     const onScroll = () => { if (shown) dark(document.elementFromPoint(px, py)) }

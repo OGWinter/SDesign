@@ -12,7 +12,7 @@
   --sheet: #fff; --pen: var(--ink); --field: rgba(255,255,255,.65); --field-on: #fff;
   /* shadows are cast in ink on light pages (pure black on dark ones); the footer card is firefox.com's purple gradient */
   --shade: var(--ink);
-  /* --deep: the page's darkest colour, for type on the white buttons in the dark hero and footer cards */
+  /* --deep: the page's darkest colour, for type on the white buttons in the dark hero and footer */
   --deep: var(--ink);
   --ft-bg: linear-gradient(180deg, #210340 0%, #3A0F6E 45%, #7543E3 100%); --ft-fg: #fff; --ft-small: #DFC9FF; --ft-line: rgba(255,255,255,.3); --ft-dot: var(--orange);
   --pad: clamp(20px, 4.4vw, 72px);
@@ -69,10 +69,10 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 .nav-links .nav-cta:hover { background: var(--orange); color: var(--ink); }
 
 /* ---------- first screen ---------- */
-/* the hero is a card in the same gradient as the footer (the theme's darkest colours, firefox.com's purple by default),
+/* the hero is filled edge to edge with the same gradient as the footer (the theme's darkest colours, firefox.com's purple by default),
    so everything in it swaps to light type: its own --ink, --paper and lines */
-.h { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0 clamp(8px, 1.3vw, 22px); padding: 0 calc(var(--pad) - clamp(8px, 1.3vw, 22px));
-  overflow: hidden; overflow: clip; border-radius: 0 0 clamp(22px, 3vw, 46px) clamp(22px, 3vw, 46px); background: var(--ft-bg); color: var(--ft-fg);
+.h { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 0 var(--pad);
+  overflow: hidden; overflow: clip; background: var(--ft-bg); color: var(--ft-fg);
   --ink: var(--ft-fg); --ink-2: color-mix(in srgb, var(--ft-fg) 82%, transparent); --mute: color-mix(in srgb, var(--ft-fg) 62%, transparent);
   --line: color-mix(in srgb, var(--ft-fg) 26%, transparent); --paper: var(--deep); --blue: var(--ft-small); }
 .h-main { flex: 1; display: flex; align-items: flex-end; padding: 24px 0 clamp(28px, 6vh, 64px); }
@@ -249,8 +249,8 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .ct-sign { margin: 18px 0 0; text-align: right; font-size: 16px; color: var(--orange); }
 
 /* ---------- footer ---------- */
-/* the footer is a card in the theme's darkest colours (firefox.com's deep purple gradient by default) */
-.ft { margin: 0 clamp(8px, 1.3vw, 22px); padding: clamp(36px, 6vh, 64px) var(--pad) 90px; overflow: hidden; border-radius: clamp(22px, 3vw, 46px) clamp(22px, 3vw, 46px) 0 0;
+/* the footer is filled edge to edge with the theme's darkest colours (firefox.com's deep purple gradient by default) */
+.ft { padding: clamp(36px, 6vh, 64px) var(--pad) 90px; overflow: hidden;
   background: var(--ft-bg); color: var(--ft-fg); }
 .ft-links { display: flex; flex-wrap: wrap; gap: 10px 28px; padding-top: 22px; border-top: 1px solid var(--ft-line); }
 .ft-links a { font-size: 16px; font-weight: 500; text-decoration: none; }
@@ -328,7 +328,7 @@ html.p8-cursor .p8 input, html.p8-cursor .p8 textarea { cursor: text !important;
 .cur-ring.is-label ~ .cur-nib i, .cur-ring[data-mode="text"] ~ .cur-nib i { scale: 0; }
 /* in the image viewer (html.p8-lock) the backdrop is dark and the pictures light: a white ring and nib with a thin dark
    edge read on both, and the ink trail stays off */
-/* over the dark hero and footer cards the cursor turns light */
+/* over the dark hero and footer the cursor turns light */
 html.p8-cur-dark .cur-nib i { background: #fff; }
 html.p8-cur-dark .cur-face { border-color: rgba(255,255,255,.7); }
 html.p8-cur-dark .is-label > .cur-face { border-color: #fff; background: #fff; }
