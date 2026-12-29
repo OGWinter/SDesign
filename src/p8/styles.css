@@ -51,6 +51,11 @@ html:has(.p8[data-theme="cobalt"]) { background-color: #FAFAF8; }
 html:has(.p8[data-theme="midnight"]) { background-color: #121116; }
 /* vibrant: the whole page gets a soft gradient wash (--wash), and the hero and footer a bright diagonal gradient with a
    glow in one corner and their own accent (--ft-dot: the hero's dot, scribble and buttons) picked to stand out on it */
+/* firefox.com's purple again, vibrant: lilac wash on the page, a purple-to-violet hero and footer with an orange glow */
+.p8[data-theme="firefox-vivid"] { --wash: linear-gradient(160deg, #F4ECFF 0%, #F1E7F8 52%, #FFEFE3 100%); --paper: #FBF8FF; --paper-2: #EFE4FB; --ink: #210340; --ink-2: #42414D; --mute: #7B7A82; --orange: #FF6D00; --blue: #7543E3; --denim: #6132BC;
+  --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(255,109,0,.5), transparent 60%), linear-gradient(160deg, #210340 0%, #4A1A9E 50%, #9059FF 100%);
+  --ft-small: #E3D2FF; --ft-line: rgba(255,255,255,.28); --ft-dot: #FFA436; }
+html:has(.p8[data-theme="firefox-vivid"]) { background-color: #FBF8FF; }
 .p8[data-theme="sunset"] { --wash: linear-gradient(160deg, #FFF3EA 0%, #FFE0EA 52%, #FFEAD8 100%); --paper: #FFF8F3; --paper-2: #FFE9DD; --ink: #2A0B35; --ink-2: #5A4560; --mute: #9A8790; --orange: #E8432E; --blue: #B0186B; --denim: #7A1F8F;
   --ft-bg: radial-gradient(70% 90% at 92% 100%, rgba(255,186,73,.55), transparent 60%), linear-gradient(160deg, #2A0B35 0%, #8E1A6B 52%, #F0533A 100%);
   --ft-small: #FFD9C7; --ft-line: rgba(255,255,255,.28); --ft-dot: #FFC93C; }

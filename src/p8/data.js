@@ -120,6 +120,7 @@ export const THEMES = [
   { id: 'mineral', name: 'Mineral green', note: 'Age Essential’s green and clay on cream', sw: ['#F3EFE7', '#173A33', '#C0632B'] },
   { id: 'cobalt', name: 'Cobalt', note: 'Navy and electric blue on white', sw: ['#F4F4F1', '#0C0E33', '#2D3BFF'] },
   { id: 'midnight', name: 'Midnight', note: 'Cream and orange on near-black', sw: ['#141318', '#F2EDE4', '#FF6B2C'] },
+  { id: 'firefox-vivid', vibrant: true, name: 'Firefox purple', note: 'Lilac page, deep purple to violet', sw: ['linear-gradient(160deg, #F4ECFF, #FFEFE3)', 'linear-gradient(160deg, #210340, #4A1A9E 50%, #9059FF)', '#FF6D00'] },
   { id: 'sunset', vibrant: true, name: 'Sunset', note: 'Peach and pink page, plum to coral', sw: ['linear-gradient(160deg, #FFF3EA, #FFE0EA)', 'linear-gradient(160deg, #2A0B35, #8E1A6B 52%, #F0533A)', '#FFC93C'] },
   { id: 'ocean', vibrant: true, name: 'Ocean', note: 'Sky and mint page, navy to teal', sw: ['linear-gradient(160deg, #EAF4FF, #DDF5F2)', 'linear-gradient(160deg, #051B33, #0B4F8A 50%, #0E8F9C)', '#FFB547'] },
   { id: 'neon', vibrant: true, name: 'Neon', note: 'Lilac and pink page, violet to hot pink', sw: ['linear-gradient(160deg, #F2EBFF, #FFE6F2)', 'linear-gradient(160deg, #1A0B3D, #4A22E0 52%, #E0287E)', '#FFE14D'] },
