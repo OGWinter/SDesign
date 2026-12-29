@@ -80,7 +80,7 @@ function Site() {
       <main>
         <Process spotRef={spots[1].ref} onStep={onStep} />
         <Work spotRefs={projectSpots} onOpen={open} />
-        <Tools spotRef={spots[n - 2].ref} onOpen={open} />
+        <Tools spotRef={spots[n - 2].ref} />
         <Contact spotRef={spots[n - 1].ref} guide={guide} />
       </main>
       <Footer guide={guide} />
