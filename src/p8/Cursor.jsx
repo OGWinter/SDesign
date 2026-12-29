@@ -71,6 +71,11 @@ export function Cursor() {
       return !!el
     }
     gsap.ticker.add(hugTick)
+    // light on the dark cards (the hero and the footer), checked again on scroll, since the page moves under a still mouse
+    const root = document.documentElement
+    const dark = el => root.classList.toggle('p8-cur-dark', !!el?.closest('.h, .ft'))
+    const onScroll = () => { if (shown) dark(document.elementFromPoint(px, py)) }
+    addEventListener('scroll', onScroll, { passive: true })
     const setMode = (m, text = '') => {
       if (m === mode && L.textContent === text) return
       mode = m
@@ -86,6 +91,7 @@ export function Cursor() {
       if (!shown) { shown = true; gsap.set(R, { x, y }); gsap.to([R, N], { autoAlpha: 1, duration: 0.2 }) }
       if (!reduced && (!last || Math.hypot(x - last.x, y - last.y) > 2)) { pts.push({ x, y, t: performance.now() }); last = { x, y } }
       const el = e.target instanceof Element ? e.target : null
+      dark(el)
       const tagged = el?.closest('[data-cursor]')
       if (el?.closest('input, textarea, select, [contenteditable="true"]')) setMode('text')
       else if (tagged) setMode(tagged.dataset.cursor, tagged.dataset.cursorLabel ?? WORDS[tagged.dataset.cursor] ?? '')
@@ -106,6 +112,7 @@ export function Cursor() {
       document.documentElement.removeEventListener('pointerleave', onLeave)
       removeEventListener('pointerdown', onDown); removeEventListener('pointerup', onUp)
       removeEventListener('resize', size); removeEventListener('p8-theme', accent)
+      removeEventListener('scroll', onScroll); root.classList.remove('p8-cur-dark')
     }
   }, [])
 

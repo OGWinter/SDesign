@@ -12,6 +12,8 @@
   --sheet: #fff; --pen: var(--ink); --field: rgba(255,255,255,.65); --field-on: #fff;
   /* shadows are cast in ink on light pages (pure black on dark ones); the footer card is firefox.com's purple gradient */
   --shade: var(--ink);
+  /* --deep: the page's darkest colour, for type on the white buttons in the dark hero and footer cards */
+  --deep: var(--ink);
   --ft-bg: linear-gradient(180deg, #210340 0%, #3A0F6E 45%, #7543E3 100%); --ft-fg: #fff; --ft-small: #DFC9FF; --ft-line: rgba(255,255,255,.3); --ft-dot: var(--orange);
   --pad: clamp(20px, 4.4vw, 72px);
   --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
@@ -43,7 +45,7 @@ html:has(.p8[data-theme="mineral"]) { background-color: #F7F3EC; }
   --ft-bg: linear-gradient(180deg, #0C0E33 0%, #1A22A8 60%, #2D3BFF 100%); --ft-small: #C9CCFF; --ft-dot: #FF5A1F; }
 html:has(.p8[data-theme="cobalt"]) { background-color: #FAFAF8; }
 .p8[data-theme="midnight"] { --paper: #141318; --paper-2: #1F1E25; --ink: #F2EDE4; --ink-2: #BEB8AE; --mute: #8E8993; --orange: #FF6B2C; --blue: #9C98FF; --denim: #8EA8F0;
-  --pen: #17161A; --shade: #000; --tint-dim: 84%; --field: rgba(255,255,255,.06); --field-on: rgba(255,255,255,.1);
+  --pen: #17161A; --shade: #000; --deep: #141318; --tint-dim: 84%; --field: rgba(255,255,255,.06); --field-on: rgba(255,255,255,.1);
   --ft-bg: linear-gradient(180deg, #1F1E25 0%, #2C2A35 100%); --ft-fg: #F2EDE4; --ft-small: #8E8993; --ft-line: rgba(242,237,228,.2); }
 html:has(.p8[data-theme="midnight"]) { background-color: #121116; }
 .p8 *, .p8 *::before, .p8 *::after { box-sizing: border-box; }
@@ -67,7 +69,12 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 .nav-links .nav-cta:hover { background: var(--orange); color: var(--ink); }
 
 /* ---------- first screen ---------- */
-.h { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 0 var(--pad); }
+/* the hero is a card in the same gradient as the footer (the theme's darkest colours, firefox.com's purple by default),
+   so everything in it swaps to light type: its own --ink, --paper and lines */
+.h { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0 clamp(8px, 1.3vw, 22px); padding: 0 calc(var(--pad) - clamp(8px, 1.3vw, 22px));
+  overflow: hidden; overflow: clip; border-radius: 0 0 clamp(22px, 3vw, 46px) clamp(22px, 3vw, 46px); background: var(--ft-bg); color: var(--ft-fg);
+  --ink: var(--ft-fg); --ink-2: color-mix(in srgb, var(--ft-fg) 82%, transparent); --mute: color-mix(in srgb, var(--ft-fg) 62%, transparent);
+  --line: color-mix(in srgb, var(--ft-fg) 26%, transparent); --paper: var(--deep); --blue: var(--ft-small); }
 .h-main { flex: 1; display: flex; align-items: flex-end; padding: 24px 0 clamp(28px, 6vh, 64px); }
 .h-title {
   --guy: 1.6em; /* his drawing box is this tall (he is about 94% of it) */
@@ -321,6 +328,11 @@ html.p8-cursor .p8 input, html.p8-cursor .p8 textarea { cursor: text !important;
 .cur-ring.is-label ~ .cur-nib i, .cur-ring[data-mode="text"] ~ .cur-nib i { scale: 0; }
 /* in the image viewer (html.p8-lock) the backdrop is dark and the pictures light: a white ring and nib with a thin dark
    edge read on both, and the ink trail stays off */
+/* over the dark hero and footer cards the cursor turns light */
+html.p8-cur-dark .cur-nib i { background: #fff; }
+html.p8-cur-dark .cur-face { border-color: rgba(255,255,255,.7); }
+html.p8-cur-dark .is-label > .cur-face { border-color: #fff; background: #fff; }
+html.p8-cur-dark .cur-label { color: var(--deep); }
 html.p8-lock .cur-ink { visibility: hidden; }
 html.p8-lock .cur-face { border-color: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(23,22,26,.35), inset 0 0 0 1px rgba(23,22,26,.25); }
 html.p8-lock .cur-nib i { background: #fff; box-shadow: 0 0 0 1.5px rgba(23,22,26,.55); }
