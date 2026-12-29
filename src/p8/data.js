@@ -41,8 +41,8 @@ export const PROJECTS = [
       ['Rollout', 'Night cream, face serum, billboards, a website and its browser tab.'],
     ],
     images: [
-      { id: 'ae-6', w: 1920, h: 1080, alt: 'An Age Essential poster in a subway station: Everyday Moisture Done Right, beside a woman smoothing cream on her cheek' },
       { id: 'ae-2', w: 1920, h: 1080, alt: 'The Age Essential logo in mineral green on cream: a serif Age with a star for the dot of the e, and essential below' },
+      { id: 'ae-6', w: 1920, h: 1080, alt: 'An Age Essential poster in a subway station: Everyday Moisture Done Right, beside a woman smoothing cream on her cheek' },
       { id: 'ae-3', w: 1920, h: 1080, alt: 'The eight-arm Age Essential icon on mineral green, cut out to show a woman’s face' },
       { id: 'ae-4', w: 1920, h: 1080, alt: 'A white Age Essential night cream tube with a green flip cap, the icon cropped at its bottom edge' },
       { id: 'ae-5', w: 1920, h: 1080, alt: 'Three Age Essential face serum bottles in green glass, floating on mineral green' },
