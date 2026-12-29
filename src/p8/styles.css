@@ -281,10 +281,10 @@ html.p8-cursor .p8 input, html.p8-cursor .p8 textarea { cursor: text !important;
 .cur-ink { position: fixed; inset: 0; width: 100%; height: 100%; }
 /* GSAP moves .cur-ring and .cur-nib (and owns their transforms); the drawn parts are their children */
 .cur-nib, .cur-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; opacity: 0; will-change: transform; }
-.cur-nib i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); transition: scale .25s; }
-.cur-face { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 38px; height: 38px; translate: -50% -50%; border-radius: 50%; border: 1.5px solid rgba(23,22,26,.55);
+.cur-nib i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transition: scale .25s; }
+.cur-face { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 24px; height: 24px; translate: -50% -50%; border-radius: 50%; border: 1.5px solid rgba(23,22,26,.55);
   transition: width .35s cubic-bezier(.2,.9,.25,1), height .35s cubic-bezier(.2,.9,.25,1), background-color .3s, border-color .3s, scale .2s; }
-[data-mode="link"] > .cur-face { width: 62px; height: 62px; border-color: var(--orange); background: rgba(255,100,33,.12); }
+[data-mode="link"] > .cur-face { width: 44px; height: 44px; border-color: var(--orange); background: rgba(255,100,33,.12); }
 .is-label > .cur-face { width: 92px; height: 92px; border-color: var(--ink); background: var(--ink); }
 [data-mode="hi"] > .cur-face { border-color: var(--orange); background: var(--orange); }
 [data-mode="hi"] .cur-label { color: var(--ink); }
