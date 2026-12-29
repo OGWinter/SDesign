@@ -25,11 +25,6 @@ export function Cursor() {
 
     // the ink line: recent points, drawn as one smooth stroke that thins and fades towards its tail
     const pts = []
-    // the accent of the colour theme, read again whenever the theme changes
-    let trail = '#FF6421'
-    const accent = () => { trail = getComputedStyle(cv).getPropertyValue('--orange').trim() || '#FF6421' }
-    accent()
-    addEventListener('p8-theme', accent)
     let dpr = 1
     const size = () => { dpr = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr }
     size()
@@ -45,11 +40,10 @@ export function Cursor() {
         cx.beginPath()
         cx.moveTo((a.x + b.x) / 2, (a.y + b.y) / 2)
         cx.quadraticCurveTo(b.x, b.y, (b.x + c.x) / 2, (b.y + c.y) / 2)
-        cx.strokeStyle = trail; cx.globalAlpha = 0.85 * k
+        cx.strokeStyle = `rgba(255,100,33,${0.85 * k})`
         cx.lineWidth = 0.6 + 2.6 * k
         cx.stroke()
       }
-      cx.globalAlpha = 1
     }
     if (!reduced) gsap.ticker.add(draw)
 
@@ -71,11 +65,6 @@ export function Cursor() {
       return !!el
     }
     gsap.ticker.add(hugTick)
-    // light on the dark hero and footer, checked again on scroll, since the page moves under a still mouse
-    const root = document.documentElement
-    const dark = el => root.classList.toggle('p8-cur-dark', !!el?.closest('.h, .ft'))
-    const onScroll = () => { if (shown) dark(document.elementFromPoint(px, py)) }
-    addEventListener('scroll', onScroll, { passive: true })
     const setMode = (m, text = '') => {
       if (m === mode && L.textContent === text) return
       mode = m
@@ -91,7 +80,6 @@ export function Cursor() {
       if (!shown) { shown = true; gsap.set(R, { x, y }); gsap.to([R, N], { autoAlpha: 1, duration: 0.2 }) }
       if (!reduced && (!last || Math.hypot(x - last.x, y - last.y) > 2)) { pts.push({ x, y, t: performance.now() }); last = { x, y } }
       const el = e.target instanceof Element ? e.target : null
-      dark(el)
       const tagged = el?.closest('[data-cursor]')
       if (el?.closest('input, textarea, select, [contenteditable="true"]')) setMode('text')
       else if (tagged) setMode(tagged.dataset.cursor, tagged.dataset.cursorLabel ?? WORDS[tagged.dataset.cursor] ?? '')
@@ -111,8 +99,7 @@ export function Cursor() {
       removeEventListener('pointermove', onMove)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       removeEventListener('pointerdown', onDown); removeEventListener('pointerup', onUp)
-      removeEventListener('resize', size); removeEventListener('p8-theme', accent)
-      removeEventListener('scroll', onScroll); root.classList.remove('p8-cur-dark')
+      removeEventListener('resize', size)
     }
   }, [])
 
