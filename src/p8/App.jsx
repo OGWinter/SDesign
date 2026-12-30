@@ -10,17 +10,17 @@ import { Cursor } from './Cursor'
 import { Work, Viewer } from './Work'
 import { Contact, Footer } from './Sections'
 import { Process } from './Process'
-import { Tools } from './Tools'
-import { PROJECTS, PROCESS, TOOLS_SPOT, CONTACT_SPOT } from './data'
+import { About } from './About'
+import { PROJECTS, PROCESS, ABOUT_SPOT, CONTACT_SPOT } from './data'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 ScrollTrigger.config({ ignoreMobileResize: true })
 
 const Lab = import.meta.env.DEV ? lazy(() => import('./Lab')) : null
 
-// Prototype 8: Prototype 7 with Age Essential in the projects (in place of Lumina) and its logo tries on the
-// toolbox pencil page. From Prototype 7: the guide redrawn after Gnana's own mascot drawing, with a coffee mug on
-// the first screen, "What I do" built on his real sketchbook pages (Process.jsx), and the app-window toolbox.
+// Prototype 8: Prototype 7 with Age Essential and Pepsi Lifestyle in the projects (in place of Lumina) and an About
+// section where the toolbox was. From Prototype 7: the guide redrawn after Gnana's own mascot drawing, with a coffee
+// mug on the first screen, and "What I do" built on his real sketchbook pages (Process.jsx).
 export default function App() {
   if (import.meta.env.DEV && new URLSearchParams(location.search).has('lab')) return <div className="p8"><Suspense><Lab /></Suspense></div>
   return <Site />
@@ -30,13 +30,13 @@ function Site() {
   const root = useRef(null), dot = useRef(null), lenis = useRef(null), guide = useRef(null)
   const [intro] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [view, setView] = useState(null) // { p, i } while the image viewer is open
-  // the guide's spots: the end of the headline, the process board, each project title, the toolbox and contact titles
+  // the guide's spots: the end of the headline, the process board, each project title, the About label and the contact title
   const proc = useRef(0) // the step of "what I do" that is showing
   const spots = useMemo(() => [
     { ref: createRef() },
     { ref: createRef(), pose: () => PROCESS[proc.current].pose, land: () => PROCESS[proc.current].line, quiet: () => innerWidth < 860 },
     ...PROJECTS.map(p => ({ ref: createRef(), prop: p.prop, land: p.land, tap: p.tap })),
-    { ref: createRef(), ...TOOLS_SPOT },
+    { ref: createRef(), ...ABOUT_SPOT },
     { ref: createRef(), ...CONTACT_SPOT },
   ], [])
   const projectSpots = useMemo(() => spots.slice(2, 2 + PROJECTS.length).map(s => s.ref), [spots])
@@ -80,7 +80,7 @@ function Site() {
       <main>
         <Process spotRef={spots[1].ref} onStep={onStep} />
         <Work spotRefs={projectSpots} onOpen={open} />
-        <Tools spotRef={spots[n - 2].ref} />
+        <About spotRef={spots[n - 2].ref} />
         <Contact spotRef={spots[n - 1].ref} guide={guide} />
       </main>
       <Footer guide={guide} />

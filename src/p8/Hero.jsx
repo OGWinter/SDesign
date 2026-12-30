@@ -14,7 +14,7 @@ export function Nav() {
       <div className="nav-links">
         <a href="#work">Work</a>
         <a href="#process">What I do</a>
-        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
         <a className="nav-cta" href="#contact" ref={cta}>Let’s talk</a>
       </div>
     </nav>
