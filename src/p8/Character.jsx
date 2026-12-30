@@ -57,7 +57,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
       eyes: q('.c-eye'), eyeF: $('.c-eye-f'), eyeN: $('.c-eye-n'), pupils: $('.c-pupils'), happy: $('.c-happy'), winkL: $('.c-wink'),
       browF: $('.c-brow-f'), browN: $('.c-brow-n'), mouths: Object.fromEntries(q('[data-m]').map(m => [m.dataset.m, m])),
       cup: $('.c-cup'), wrist: $('.c-wrist'), fist: $('.c-fist'), palm: $('.c-palm'), point: $('.c-point'), pen: $('.c-pen'), steam: q('.c-steam path'),
-      bag: $('.c-bag'), pops: q('.c-pops > g'), box: $('.c-box'), hearts: q('.c-hearts path'), shades: $('.c-shades'), sparks: q('.c-sparks path'), tube: $('.c-tube'), calm: q('.c-calm path'),
+      bag: $('.c-bag'), pops: q('.c-pops > g'), box: $('.c-box'), hearts: q('.c-hearts path'), shades: $('.c-shades'), sparks: q('.c-sparks path'), tube: $('.c-tube'), calm: q('.c-calm path'), shoe: $('.c-shoe'), fizz: q('.c-fizz circle'),
       bulb: $('.c-bulb'), rays: q('.c-rays path'), pad: $('.c-pad'), ink: q('.c-ink path'), sweat: $('.c-sweat'),
     }
     // joints (in the drawing's own coordinates)
@@ -70,10 +70,10 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
     gsap.set(parts.armF, { svgOrigin: J.shF }); gsap.set(parts.foreF, { svgOrigin: J.elF })
     gsap.set(parts.eyes, { transformOrigin: '50% 50%' }); gsap.set(parts.wrist, { svgOrigin: '43.5 -102' }) // (inside a group moved 10 units out)
     gsap.set(parts.browF, { svgOrigin: '-18 -273' }); gsap.set(parts.browN, { svgOrigin: '18 -273' })
-    gsap.set([parts.cup, parts.palm, parts.point, parts.pen, parts.happy, parts.winkL, parts.bag, parts.box, parts.tube, parts.shades, parts.bulb, parts.pad, parts.sweat, ...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm], { autoAlpha: 0 })
+    gsap.set([parts.cup, parts.palm, parts.point, parts.pen, parts.happy, parts.winkL, parts.bag, parts.box, parts.tube, parts.shoe, parts.shades, parts.bulb, parts.pad, parts.sweat, ...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm, ...parts.fizz], { autoAlpha: 0 })
     gsap.set(parts.cup, { transformOrigin: '30% 60%' })
     gsap.set(parts.bulb, { svgOrigin: '14 -372' }); gsap.set(parts.rays, { svgOrigin: '14 -394' })
-    gsap.set([...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm], { transformOrigin: '50% 50%' })
+    gsap.set([...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm, ...parts.fizz], { transformOrigin: '50% 50%' })
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // ---- face: mouth shapes, eyes, brows ----
@@ -175,7 +175,7 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
 
     let busy = null, loop = null, holding = null, armFBusy = false
     // every move starts from his plain self: put back anything the last one swapped (hands, props, face)
-    const HIDE = [parts.palm, parts.point, parts.pen, parts.cup, parts.bag, parts.box, parts.tube, parts.shades, parts.bulb, parts.pad, parts.sweat, ...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm]
+    const HIDE = [parts.palm, parts.point, parts.pen, parts.cup, parts.bag, parts.box, parts.tube, parts.shoe, parts.shades, parts.bulb, parts.pad, parts.sweat, ...parts.sparks, ...parts.pops, ...parts.hearts, ...parts.calm, ...parts.fizz]
     const reset = () => {
       loop?.kill(); loop = null; holding = null; armFBusy = false
       gsap.set(HIDE, { autoAlpha: 0 }); gsap.set(parts.fist, { autoAlpha: 1 })
@@ -370,6 +370,14 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
           .to(h, { y: -42, x: [-6, 3, 7][i], autoAlpha: 0, duration: 0.8, ease: 'sine.in' }, i * 0.5 + 0.55))
         return tl
       },
+      // refresh: fizz bubbles rise off the Pepsi sneaker, like off a cold drink
+      shoe: () => {
+        const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.2 })
+        parts.fizz.forEach((b, i) => tl
+          .fromTo(b, { y: 6, scale: 0.4, autoAlpha: 0 }, { y: -14, scale: 1, autoAlpha: 1, duration: 0.5, ease: 'sine.out' }, i * 0.3)
+          .to(b, { y: -36, x: [-4, 3, 5][i], scale: 0.7, autoAlpha: 0, duration: 0.7, ease: 'sine.in' }, i * 0.3 + 0.5))
+        return tl
+      },
       // calm, not loud: three soft stars drift up from the tube, one after another
       tube: () => {
         const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.5 })
@@ -379,13 +387,13 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
         return tl
       },
     }
-    // show a prop ('popcorn' | 'tube' | 'box' | 'shades' | 'bulb' | 'pad'), or put it away (null)
+    // show a prop ('popcorn' | 'tube' | 'box' | 'shoe' | 'shades' | 'bulb' | 'pad'), or put it away (null)
     const prop = (name) => {
       const tl = gsap.timeline({ onComplete: done })
         .to([parts.thighN, parts.shinN, parts.thighF, parts.shinF, parts.armF, parts.foreF], { rotation: 0, duration: 0.3, ease: 'power2.out' }, 0)
         .to(parts.body, { y: 0, duration: 0.3, ease: 'power2.out' }, 0)
-      if (name === 'popcorn' || name === 'box' || name === 'pad' || name === 'tube') {
-        tl.set(parts[{ popcorn: 'bag', box: 'box', pad: 'pad', tube: 'tube' }[name]], { autoAlpha: 1 }, 0)
+      if (name === 'popcorn' || name === 'box' || name === 'pad' || name === 'tube' || name === 'shoe') {
+        tl.set(parts[{ popcorn: 'bag', box: 'box', pad: 'pad', tube: 'tube', shoe: 'shoe' }[name]], { autoAlpha: 1 }, 0)
         hold(tl).to(parts.head, { rotation: 4, duration: 0.45, ease: 'power2.inOut' }, 0.15)
         tl.call(() => face(name === 'pad' ? 'sure' : 'happy'), null, 0.3)
       } else if (name === 'bulb') {
@@ -609,6 +617,24 @@ export const Character = forwardRef(function Character({ className, title = 'Gna
                 <path d="M39 -120.6 H48 M40 -117.6 H47" stroke="#9AA59F" strokeWidth="1" strokeLinecap="round" />
                 <rect x="29" y="-150" width="29" height="7.5" rx="1.4" fill="#EDE8DF" {...ol} strokeWidth="2.2" />
                 <path d="M32.5 -148.4 V-144.6 M36 -148.4 V-144.6 M39.5 -148.4 V-144.6 M43 -148.4 V-144.6 M46.5 -148.4 V-144.6 M50 -148.4 V-144.6 M53.5 -148.4 V-144.6" stroke="#B9B1A4" strokeWidth="1.1" strokeLinecap="round" />
+              </g>
+              {/* the Pepsi sneaker (his concept), held up by the heel so the side shows: white, navy heel, red wave, blue stripe, toe out */}
+              <g className="c-shoe">
+                <g className="c-fizz" fill="#FFFFFF" stroke="#0F0E96" strokeWidth="1.8">
+                  {[[74, -146, 3.8], [90, -154, 3.2], [106, -147, 3.6]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}
+                </g>
+                <g transform="translate(43 -105) rotate(-14) scale(1.45) translate(-17 110)">
+                  <path d="M16 -101 L17.5 -121 Q18.5 -126.5 24 -125.5 L33 -123.5 Q37 -114 47 -112 L61 -108.5 Q70 -106 70.5 -101 Z" fill="#FBF8F2" {...ol} strokeWidth="2" />
+                  <path d="M18 -103 L19 -120.5 Q19.8 -124.3 24 -123.6 L28.5 -122.8 L27.5 -103 Z" fill="#081E57" />
+                  <path d="M30 -103 Q40 -119 59 -108 Q52 -103.5 30 -103 Z" fill="#FF1400" />
+                  <path d="M29 -108 Q40 -121.5 51 -111" fill="none" stroke="#0F0E96" strokeWidth="2.6" strokeLinecap="round" />
+                  <path d="M35.5 -119.5 L39 -116.6 M38.6 -121.4 L42.2 -118.4 M41.8 -116.6 L45.2 -114.4" stroke={C.line} strokeWidth="1.3" strokeLinecap="round" />
+                  {/* a little red, white and blue globe on the side */}
+                  <circle cx="44" cy="-106.5" r="3.4" fill="#0F0E96" stroke="#FBF8F2" strokeWidth="1" />
+                  <path d="M40.6 -106.5 A3.4 3.4 0 0 1 47.4 -106.5 Q44 -105 40.6 -106.5 Z" fill="#FF1400" />
+                  <path d="M14.5 -101.5 H66.5 Q71.5 -101.5 71.5 -96.5 Q71.5 -92 66.5 -92 H18.5 Q14.5 -92 14.5 -96.5 Z" fill="#FBF8F2" {...ol} strokeWidth="2" />
+                  <path d="M17 -96.8 H69" stroke="#0F0E96" strokeWidth="1.5" strokeLinecap="round" />
+                </g>
               </g>
               <g className="c-pad">
                 <rect x="25" y="-140" width="36" height="46" rx="3" fill="#FFFDF7" {...ol} strokeWidth="2.4" />

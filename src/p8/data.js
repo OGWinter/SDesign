@@ -9,7 +9,7 @@ export const SITE = {
 
 export const img = id => `./p5/work/${id}.webp`
 
-// The three real projects. prop = what he holds on the project's title, land = what he says when he gets there,
+// The four projects (the fourth is his own concept). prop = what he holds on the project's title, land = what he says when he gets there,
 // tap = what he says when you tap him there (their own campaign lines).
 export const PROJECTS = [
   {
@@ -64,6 +64,25 @@ export const PROJECTS = [
       { id: 'hh-2', w: 1920, h: 1080, alt: 'Happy Hand logo concept with handwritten notes about the H, the heart and the smile' },
       { id: 'hh-5', w: 1920, h: 1080, alt: 'Two pairs of hands passing a Happy Hand gift box' },
       { id: 'hh-3', w: 1920, h: 1080, alt: 'Happy Hand colour palette: cherry red, royal purple, sky blue and cream' },
+    ],
+  },
+  {
+    // his own concept (not made for Pepsi): year says so instead of a date
+    id: 'pepsi-lifestyle', num: '04', tint: '#E2E7F7', palette: ['#081E57', '#0F0E96', '#FF1400', '#FFFFFF'], name: 'Pepsi Lifestyle', cat: 'Brand concept & footwear', year: 'Concept', shape: 'tall',
+    prop: 'shoe', land: 'Refresh your style.', tap: 'Style the future!',
+    intro: 'A self-initiated concept that asks: what if Pepsi sold shoes? A lifestyle sneaker brand for Gen Z, built on Pepsi’s energy.',
+    story: [
+      ['Idea', 'Nike, Adidas and Puma own the game. Pepsi walks in as the game changer.'],
+      ['Audience', 'Gen Z, 18 to 30: sneaker and streetwear fans who value individuality and self-expression.'],
+      ['Logo', 'The Pepsi globe becomes a movement icon: a bolder, more active mark made for sneaker culture.'],
+      ['Rollout', 'Sneakers, boxes, a website, social posts and street posters: “Refresh your style.”'],
+    ],
+    images: [
+      { id: 'pp-1', w: 1125, h: 1407, alt: 'A white, blue and red Pepsi running sneaker on a dark stage, with the new Pepsi mark and the line Style the Future' },
+      { id: 'pp-2', w: 1125, h: 1407, alt: 'Logo evolution: the Pepsi globe, from iconic heritage to a new red and blue movement icon' },
+      { id: 'pp-3', w: 1125, h: 1407, alt: 'The Pepsi sneaker drawn from the side, the inside, the bottom and the top' },
+      { id: 'pp-4', w: 1125, h: 1407, alt: 'Two friends in tracksuits sitting on steps with Pepsi shoe boxes, wearing the sneakers' },
+      { id: 'pp-5', w: 1125, h: 1407, alt: 'A Refresh Your Style poster of the sneakers in a subway station, beside an escalator' },
     ],
   },
 ]

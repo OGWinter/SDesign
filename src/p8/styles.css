@@ -126,6 +126,9 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .pj.wide .pj-side { grid-column: 9 / -1; }
 .pj.flip .pj-key { grid-column: 5 / -1; grid-row: 1; }
 .pj.flip .pj-side { grid-column: 1 / span 4; grid-row: 1; }
+/* a tall key image on the right (the fourth project mirrors the first) */
+.pj.tall.flip .pj-key { grid-column: 8 / -1; }
+.pj.tall.flip .pj-side { grid-column: 1 / span 6; }
 .pj-key { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--paper-2); cursor: zoom-in; }
 /* GSAP moves the key image (intro zoom + scroll drift), so the hover zoom lives on its wrapper: a CSS transition on the
    image's own transform made GSAP read a half-finished zoom and leave every key image stuck at 1.3x */
@@ -236,7 +239,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 }
 @media (max-width: 860px) {
   .pj-body { grid-template-columns: 1fr; }
-  .pj.tall .pj-key, .pj.tall .pj-side, .pj.wide .pj-key, .pj.wide .pj-side, .pj.flip .pj-key, .pj.flip .pj-side { grid-column: 1; grid-row: auto; }
+  .pj.tall .pj-key, .pj.tall .pj-side, .pj.wide .pj-key, .pj.wide .pj-side, .pj.flip .pj-key, .pj.flip .pj-side, .pj.tall.flip .pj-key, .pj.tall.flip .pj-side { grid-column: 1; grid-row: auto; }
   .pj.tall .pj-key { max-width: 520px; }
   .pj.wide .pj-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -244,6 +247,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
   .h-title { --guy: 2.5em; font-size: 16.4vw; }
   .h-line-2 { padding-left: 0; }
   .pj-title, .sec-title { --guy: 2.5em; font-size: 12.4vw; }
+  .pj.long .pj-title { font-size: 11vw; } /* a long name still leaves him room on the right */
   .sec-title { font-size: 11vw; }
   .sv, .ct { padding-top: 170px; }
   /* he stands at the end of the title and rises above it, so on phones the meta line moves below the title */

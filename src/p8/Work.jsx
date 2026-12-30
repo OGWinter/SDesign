@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { PROJECTS, img } from './data'
 
-// The three projects. Each title ends in a spot where the guide stands with the project's prop.
+// The four projects. Each title ends in a spot where the guide stands with the project's prop.
 export function Work({ spotRefs, onOpen }) {
   const ref = useRef(null)
   useGSAP(() => {
@@ -33,7 +33,7 @@ export function Work({ spotRefs, onOpen }) {
 
   return (
     <section className="work" id="work" ref={ref} aria-label="Selected work">
-      {PROJECTS.map((p, i) => <Project key={p.id} p={p} flip={i === 2} spotRef={spotRefs[i]} onOpen={onOpen} />)}
+      {PROJECTS.map((p, i) => <Project key={p.id} p={p} flip={i === 2 || i === 3} spotRef={spotRefs[i]} onOpen={onOpen} />)}
     </section>
   )
 }
@@ -41,7 +41,7 @@ export function Work({ spotRefs, onOpen }) {
 function Project({ p, flip, spotRef, onOpen }) {
   const key = p.images[0]
   return (
-    <article className={`pj ${p.shape}${flip ? ' flip' : ''}`} id={p.id} aria-labelledby={`${p.id}-t`}>
+    <article className={`pj ${p.shape}${flip ? ' flip' : ''}${p.name.length > 13 ? ' long' : ''}`} id={p.id} aria-labelledby={`${p.id}-t`}>
       <p className="pj-meta"><b>{p.num}</b><span>{p.cat}</span><span>{p.year}</span></p>
       <h3 className="pj-title" id={`${p.id}-t`}>
         <span className="pj-line"><span className="pj-name">{p.name}</span><span className="pj-spot" ref={spotRef} /></span>
