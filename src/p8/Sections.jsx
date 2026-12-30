@@ -111,6 +111,19 @@ export function Contact({ spotRef, guide }) {
 }
 
 /* ---------- footer: he waves goodbye ---------- */
+// the footer's sign-off: a snowflake that turns, and snow that falls onto "Winter" and melts (CSS only, off with reduced motion)
+const YEAR = new Date().getFullYear()
+const SNOW = [[4, 0, 3.6, 6], [16, 1.5, 4.2, 5], [29, 2.7, 3.8, 7], [41, 0.8, 4.6, 5], [53, 3.3, 4, 6.5], [64, 2, 3.5, 5], [76, 0.4, 4.4, 6], [88, 2.3, 3.9, 5.5], [22, 4.2, 4.8, 4.5], [70, 3.9, 4.1, 4.5]] // left %, delay, fall time, size
+function Flake(props) {
+  return (
+    <svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false" {...props}>
+      <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        {[0, 60, 120].map(r => <path key={r} transform={`rotate(${r})`} d="M0 -10 V10 M-3.2 -7.4 L0 -4.4 L3.2 -7.4 M-3.2 7.4 L0 4.4 L3.2 7.4" />)}
+      </g>
+    </svg>
+  )
+}
+
 export function Footer({ guide }) {
   const ref = useRef(null)
   useGSAP(() => {
@@ -127,7 +140,16 @@ export function Footer({ guide }) {
         <a href="#top">Back to top</a>
       </div>
       <p className="ft-word" aria-hidden="true">{[...'shakti'].map((c, i) => <span key={i} onPointerEnter={jump}>{c}</span>)}<i onPointerEnter={jump}>.</i></p>
-      <p className="ft-small">© 2026 {SITE.studio}, {SITE.place}, India</p>
+      <div className="ft-base">
+        <p className="ft-small">© {YEAR} {SITE.studio}, {SITE.place}, India. All rights reserved.</p>
+        <p className="ft-made">
+          Made by{' '}
+          <span className="ft-winter">
+            <Flake className="ft-flake" />
+            <span className="ft-w">Winter<span className="ft-snow" aria-hidden="true">{SNOW.map(([x, d, t, s], i) => <Flake key={i} style={{ '--x': `${x}%`, '--d': `${d}s`, '--t': `${t}s`, '--s': `${s}px` }} />)}</span></span>
+          </span>
+        </p>
+      </div>
     </footer>
   )
 }

@@ -228,6 +228,29 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .ft-word i { color: var(--orange); font-style: normal; }
 .ft-word span, .ft-word i { display: inline-block; }
 .ft-small { margin: 18px 0 0; font-size: 13px; color: var(--mute); }
+.ft-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 52px 24px; margin-top: 34px; }
+.ft-base .ft-small { margin: 0; font-size: 14px; color: var(--ink-2); }
+.ft-made { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 0 auto; font-size: 14px; color: var(--ink-2); } /* stays bottom right, also when it wraps on phones */
+.ft-winter { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; color: var(--ink); }
+.ft-flake { width: 19px; height: 19px; color: var(--blue); animation: ft-spin 10s linear infinite; }
+.ft-made:hover .ft-flake { animation-duration: 1.4s; }
+.ft-w { position: relative; display: inline-block; font-size: 16px; letter-spacing: -.01em; }
+.ft-snow { position: absolute; left: -4px; right: -4px; bottom: 70%; height: 48px; pointer-events: none; }
+.ft-snow svg { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); color: #6F86D6; opacity: 0; animation: ft-fall var(--t) linear var(--d) infinite; }
+@keyframes ft-spin { to { transform: rotate(360deg); } }
+/* each flake drifts down, rests on the letters for a moment, then melts */
+@keyframes ft-fall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  30% { opacity: .9; }
+  45% { transform: translate(4px, 21px) rotate(110deg); }
+  80% { transform: translate(-2px, 44px) rotate(200deg); opacity: 1; }
+  92% { transform: translate(-2px, 44px) rotate(200deg); opacity: .85; }
+  100% { transform: translate(-2px, 46px) rotate(200deg) scale(.5, .2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-flake { animation: none; }
+  .ft-snow { display: none; }
+}
 
 @media (max-width: 860px) {
   .nav-links a:not(.nav-cta) { display: none; }
