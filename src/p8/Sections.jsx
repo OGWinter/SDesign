@@ -111,14 +111,38 @@ export function Contact({ spotRef, guide }) {
 }
 
 /* ---------- footer: he waves goodbye ---------- */
-// the footer's sign-off: a snowflake that turns, and snow that falls onto "Winter" and melts (CSS only, off with reduced motion)
+// the footer's sign-off: "Made by Winter" with a turning snowflake after it, and snow that falls onto "Winter" and melts (CSS only, off with reduced motion)
 const YEAR = new Date().getFullYear()
-const SNOW = [[4, 0, 3.6, 6], [16, 1.5, 4.2, 5], [29, 2.7, 3.8, 7], [41, 0.8, 4.6, 5], [53, 3.3, 4, 6.5], [64, 2, 3.5, 5], [76, 0.4, 4.4, 6], [88, 2.3, 3.9, 5.5], [22, 4.2, 4.8, 4.5], [70, 3.9, 4.1, 4.5]] // left %, delay, fall time, size
-function Flake(props) {
+const SNOW = [[4, 0, 3.6, 5, 'dot'], [16, 1.5, 4.2, 10, 'ice'], [29, 2.7, 3.8, 6, 'dot'], [41, 0.8, 4.6, 9, 'ice'], [53, 3.3, 4, 4.5, 'dot'], [64, 2, 3.5, 11, 'ice'], [76, 0.4, 4.4, 5.5, 'dot'], [88, 2.3, 3.9, 9, 'ice'], [22, 4.2, 4.8, 4, 'dot'], [70, 3.9, 4.1, 5, 'dot']] // left %, delay, fall time, size, kind
+// one arm of the crystal, pointing up: a spine, two pairs of branches, a little pair near the middle and a diamond tip
+const ARM = 'M0 -7 V-42 M0 -12 L-4.5 -16.5 M0 -12 L4.5 -16.5 M0 -20 L-10 -29 M0 -20 L10 -29 M0 -31 L-7 -37.5 M0 -31 L7 -37.5'
+const TIP = 'M0 -40 L-3.6 -44.5 L0 -49 L3.6 -44.5 Z'
+const HEX = r => Array.from({ length: 6 }, (_, i) => { const a = (i * 60 - 90) * Math.PI / 180; return `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}` }).join(' ') + ' Z'
+const SIX = [0, 60, 120, 180, 240, 300]
+// the big snowflake: an ice crystal in bluish white, a blue rim so it shows on the paper, white light along the spines
+function Crystal(props) {
   return (
-    <svg viewBox="-12 -12 24 24" aria-hidden="true" focusable="false" {...props}>
-      <g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        {[0, 60, 120].map(r => <path key={r} transform={`rotate(${r})`} d="M0 -10 V10 M-3.2 -7.4 L0 -4.4 L3.2 -7.4 M-3.2 7.4 L0 4.4 L3.2 7.4" />)}
+    <svg viewBox="-52 -52 104 104" aria-hidden="true" focusable="false" {...props}>
+      <defs>
+        <radialGradient id="ft-ice" cx="0" cy="0" r="50" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFFFFF" /><stop offset=".55" stopColor="#E6F0FF" /><stop offset="1" stopColor="#B9D2F6" />
+        </radialGradient>
+      </defs>
+      <g strokeLinecap="round" strokeLinejoin="round">
+        <g fill="#7C9FDB" stroke="#7C9FDB" strokeWidth="7.6">{SIX.map(r => <g key={r} transform={`rotate(${r})`}><path d={ARM} fill="none" /><path d={TIP} strokeWidth="4" /></g>)}<path d={HEX(9)} strokeWidth="5" /></g>
+        <g fill="url(#ft-ice)" stroke="url(#ft-ice)" strokeWidth="4.2">{SIX.map(r => <g key={r} transform={`rotate(${r})`}><path d={ARM} fill="none" /><path d={TIP} strokeWidth="1.2" /></g>)}<path d={HEX(9)} strokeWidth="1.5" /></g>
+        <g fill="none" stroke="#FFFFFF" strokeWidth="1.3" opacity=".95">{SIX.map(r => <path key={r} transform={`rotate(${r})`} d="M0 -10 V-38" />)}</g>
+        <path d={HEX(4.2)} fill="#FFFFFF" stroke="#A8C4F0" strokeWidth="1.4" />
+      </g>
+    </svg>
+  )
+}
+// a falling crystal: the same idea, simpler so it reads at a few pixels
+function Mini(props) {
+  return (
+    <svg viewBox="-13 -13 26 26" aria-hidden="true" focusable="false" {...props}>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {[['#8AABE3', 4.2], ['#F4F8FF', 2]].map(([c, w]) => <g key={c} stroke={c} strokeWidth={w}>{[0, 60, 120].map(r => <path key={r} transform={`rotate(${r})`} d="M0 -10 V10 M-3.4 -7.6 L0 -4.6 L3.4 -7.6 M-3.4 7.6 L0 4.6 L3.4 7.6" />)}</g>)}
       </g>
     </svg>
   )
@@ -145,8 +169,11 @@ export function Footer({ guide }) {
         <p className="ft-made">
           Made by{' '}
           <span className="ft-winter">
-            <Flake className="ft-flake" />
-            <span className="ft-w">Winter<span className="ft-snow" aria-hidden="true">{SNOW.map(([x, d, t, s], i) => <Flake key={i} style={{ '--x': `${x}%`, '--d': `${d}s`, '--t': `${t}s`, '--s': `${s}px` }} />)}</span></span>
+            <span className="ft-w">Winter<span className="ft-snow" aria-hidden="true">{SNOW.map(([x, d, t, s, k], i) => {
+              const style = { '--x': `${x}%`, '--d': `${d}s`, '--t': `${t}s`, '--s': `${s}px` }
+              return k === 'ice' ? <Mini key={i} className="ft-fl" style={style} /> : <i key={i} className="ft-fl ft-dot" style={style} />
+            })}</span></span>
+            <Crystal className="ft-flake" />
           </span>
         </p>
       </div>
