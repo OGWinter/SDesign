@@ -235,7 +235,11 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .ft-flake { width: 26px; height: 26px; margin: -4px 0; filter: drop-shadow(0 0 3px rgba(120,160,230,.55)); animation: ft-spin 14s linear infinite, ft-glint 3.2s ease-in-out infinite; }
 .ft-made:hover .ft-flake { animation-duration: 1.6s, 3.2s; }
 .ft-w { position: relative; display: inline-block; font-size: 16px; letter-spacing: -.01em; }
-.ft-snow { position: absolute; left: -4px; right: -4px; bottom: 70%; height: 48px; pointer-events: none; }
+.ft-snow { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 74px; pointer-events: none; }
+/* the underline (ice blue) and the drift that slowly builds on it as the snow lands */
+.ft-line { position: absolute; left: -3px; right: -3px; bottom: -5px; height: 2px; border-radius: 2px; background: #8DADE6; }
+.ft-drift { position: absolute; left: -3px; bottom: -3px; width: calc(100% + 6px); height: 7px; overflow: visible; transform-origin: 50% 100%; transform: scaleY(.08); filter: drop-shadow(0 -.6px 0 #A9C3EE) drop-shadow(0 0 2px rgba(120,160,230,.45)); animation: ft-pile 30s cubic-bezier(.3,.6,.4,1) 2s forwards paused; }
+.ft-on .ft-drift { animation-play-state: running; }
 .ft-fl { position: absolute; left: var(--x); top: 0; width: var(--s); height: var(--s); opacity: 0; animation: ft-fall var(--t) linear var(--d) infinite; }
 svg.ft-fl { filter: drop-shadow(0 0 1.5px rgba(110,150,225,.6)); }
 .ft-dot { border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF 0 35%, #DCE8FF 70%, #B8CFF4); box-shadow: 0 0 3px rgba(110,150,225,.6); }
@@ -245,14 +249,18 @@ svg.ft-fl { filter: drop-shadow(0 0 1.5px rgba(110,150,225,.6)); }
 @keyframes ft-fall {
   0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
   30% { opacity: .9; }
-  45% { transform: translate(4px, 21px) rotate(110deg); }
-  80% { transform: translate(-2px, 44px) rotate(200deg); opacity: 1; }
-  92% { transform: translate(-2px, 44px) rotate(200deg); opacity: .85; }
-  100% { transform: translate(-2px, 46px) rotate(200deg) scale(.5, .2); opacity: 0; }
+  45% { transform: translate(4px, 32px) rotate(110deg); }
+  82% { transform: translate(-2px, calc(70px - var(--s))) rotate(200deg); opacity: 1; }
+  92% { transform: translate(-2px, calc(70px - var(--s))) rotate(200deg); opacity: .85; }
+  100% { transform: translate(-2px, calc(72px - var(--s))) rotate(200deg) scale(.6, .2); opacity: 0; }
+}
+@keyframes ft-pile {
+  to { transform: scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ft-flake { animation: none; }
   .ft-snow { display: none; }
+  .ft-drift { animation: none; transform: scaleY(.7); }
 }
 
 @media (max-width: 860px) {

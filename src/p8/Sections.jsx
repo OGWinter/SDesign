@@ -151,7 +151,7 @@ function Mini(props) {
 export function Footer({ guide }) {
   const ref = useRef(null)
   useGSAP(() => {
-    ScrollTrigger.create({ trigger: ref.current, start: 'top 70%', once: true, onEnter: () => { guide.current?.say(LINES.bye, 3.2); guide.current?.wave() } })
+    ScrollTrigger.create({ trigger: ref.current, start: 'top 70%', once: true, onEnter: () => { ref.current?.classList.add('ft-on'); guide.current?.say(LINES.bye, 3.2); guide.current?.wave() } }) // ft-on: the drift starts to build once you get here
     if (!reducedMotion()) gsap.from('.ft-word', { yPercent: 40, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: ref.current, start: 'top 85%' } })
   }, { scope: ref })
   // the letters of the wordmark hop when the cursor runs over them
@@ -172,7 +172,14 @@ export function Footer({ guide }) {
             <span className="ft-w">Winter<span className="ft-snow" aria-hidden="true">{SNOW.map(([x, d, t, s, k], i) => {
               const style = { '--x': `${x}%`, '--d': `${d}s`, '--t': `${t}s`, '--s': `${s}px` }
               return k === 'ice' ? <Mini key={i} className="ft-fl" style={style} /> : <i key={i} className="ft-fl ft-dot" style={style} />
-            })}</span></span>
+            })}</span>
+              {/* the underline, and the little drift that collects on it */}
+              <svg className="ft-drift" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="ft-drift-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="1" stopColor="#D9E6FC" /></linearGradient></defs>
+                <path d="M0 10 C4 8.6 7 6.4 12 6.8 C17 7.2 19 4.4 25 4.6 C31 4.8 33 7 38 6.6 C44 6.2 46 2.8 53 3.2 C60 3.6 61 6.6 67 6.2 C73 5.8 75 3.8 81 4.4 C87 5 90 7.6 95 8 C97.5 8.2 99 9 100 10 Z" fill="url(#ft-drift-g)" />
+              </svg>
+              <i className="ft-line" />
+            </span>
             <Crystal className="ft-flake" />
           </span>
         </p>
