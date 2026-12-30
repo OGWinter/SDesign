@@ -4,7 +4,7 @@ export const SITE = {
   person: 'Gnana Kumar',
   role: 'Creative director',
   place: 'Andhra Pradesh, India',
-  email: 'gnanakumar710@gmail.com',
+  email: 'gnana@brandingtelugu.com',
   links: [
     { label: 'Instagram', href: 'https://www.instagram.com/shaktidesigner' },
     { label: 'Behance', href: 'https://www.behance.net/' },

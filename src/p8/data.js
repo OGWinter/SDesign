@@ -3,7 +3,7 @@ export const SITE = {
   name: 'Gnana Kumar',
   studio: 'Shakti Studio',
   place: 'Andhra Pradesh',
-  email: 'gnanakumar710@gmail.com',
+  email: 'gnana@brandingtelugu.com',
   instagram: 'https://www.instagram.com/shaktidesigner',
 }
 
