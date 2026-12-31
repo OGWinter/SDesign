@@ -90,7 +90,7 @@ export function Hero({ anchorRef, dotRef, intro }) {
         </h1>
       </div>
       <div className="h-foot">
-        <p className="h-lede">I’m Gnana Kumar, brand designer at Shakti Studio. I take ideas from the first sketch to the shelf: the strategy, the identity, the logo and the box it comes in.</p>
+        <p className="h-lede">I’m Gnana Kumar, an independent brand designer behind Shakti Studio. I help founders turn early ideas into clear, distinctive brands — from the first strategic questions to the identity and packaging that bring them into the world.</p>
         <a className="h-cta" href="#work" ref={cta}><span>See the work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
       </div>
       <div className="h-marq" aria-hidden="true">

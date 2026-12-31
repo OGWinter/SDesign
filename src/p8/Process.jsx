@@ -321,7 +321,7 @@ export function Process({ spotRef, onStep }) {
     <section className="pr" id="process" ref={ref} aria-labelledby="pr-h">
       <div className="pr-stage" ref={stage}>
         <div className="pr-head">
-          <p className="sec-meta">How I do</p>
+          <p className="sec-meta">How I Work</p>
           <h2 className="pr-title" id="pr-h">From a sketch<br />to the shelf.</h2>
         </div>
         <div className="pr-grid">
