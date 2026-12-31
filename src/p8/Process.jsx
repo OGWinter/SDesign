@@ -87,11 +87,11 @@ function Board() {
         <path {...draw} {...pen} d="M228 160 C 224 138, 362 132, 372 150 C 380 170, 246 176, 232 166 C 222 158, 232 146, 252 140" stroke={P.orange} strokeWidth="3" />
         <Trace tag="THE BRIEF · AGE ESSENTIAL">
           <g className="pr-lines">
-            <text x="438" y="160" fontSize="24" fill={P.ink} className="pr-hand">Skincare for every day:</text>
-            <text x="438" y="192" fontSize="18" fill={P.mute} className="pr-hand">→ science-led, honest, simple</text>
-            <text x="438" y="256" fontSize="24" fill={P.ink} className="pr-hand">Not trend-driven.</text>
+            <text x="438" y="160" fontSize="24" fill={P.ink} className="pr-hand">Everyday skincare:</text>
+            <text x="438" y="192" fontSize="18" fill={P.mute} className="pr-hand">→ Science-led. Honest. Simple.</text>
+            <text x="438" y="256" fontSize="24" fill={P.ink} className="pr-hand">Not trend-led.</text>
             <text x="438" y="288" fontSize="24" fill={P.ink} className="pr-hand">Not fear-led.</text>
-            <text x="438" y="360" fontSize="18" fill={P.mute} className="pr-hand">→ so the whole brand should feel</text>
+            <text x="438" y="360" fontSize="18" fill={P.mute} className="pr-hand">→ So the brand should feel:</text>
           </g>
           <text className="pr-hand pr-pop" x="592" y="448" fontSize="62" fontWeight="700" fill={P.orange} textAnchor="middle">Calm.</text>
           <path {...draw} {...pen} d="M512 418 C 530 388, 662 386, 678 420 C 692 454, 538 472, 514 446 C 500 432, 510 414, 528 404" stroke={P.orange} strokeWidth="3" />
@@ -113,7 +113,7 @@ function Board() {
           <path {...draw} d="M240 174 L266 200 M266 174 L240 200" />
         </g>
         <path {...draw} {...pen} d="M298 230 C 246 232, 250 320, 306 322 C 364 324, 364 230, 300 234" stroke={P.orange} strokeWidth="3.4" />
-        <text className="pr-hand pr-fade" x="214" y="364" fontSize="22" fill={P.ink} textAnchor="middle">this one: soft, flat tips</text>
+        <text className="pr-hand pr-fade" x="214" y="392" fontSize="22" fill={P.ink} textAnchor="middle">This one: softer, flatter points.</text>
         <path {...draw} {...pen} d="M352 262 C 380 254, 404 244, 428 232" stroke={P.ink} strokeWidth="2.6" />
         <Trace tag="TRACED · THE STAR">
           <g className="pr-guide" stroke={P.sel} strokeWidth="1.6" opacity=".55" strokeDasharray="4 5"><path d="M591 140 V352 M470 246 H712" /></g>
@@ -129,10 +129,11 @@ function Board() {
           </g>
           <g className="pr-badge"><g transform="translate(452 376) scale(.24) translate(-250 -96)"><AeLogo star={AE.clay} /></g></g>
           <g className="pr-fade2">
-            <text x="586" y="404" fontSize="22" fill={P.ink} className="pr-hand">and it dots</text>
-            <text x="586" y="430" fontSize="22" fill={P.ink} className="pr-hand">the e.</text>
-            <rect x="586" y="448" width="96" height="28" rx="6" fill={P.sel} />
-            <text x="634" y="467" fontSize="14" fontWeight="600" fill="#fff" textAnchor="middle" className="pr-sans">Pen tool</text>
+            <text x="582" y="390" fontSize="20" fill={P.ink} className="pr-hand">A small star</text>
+            <text x="582" y="414" fontSize="20" fill={P.ink} className="pr-hand">becomes the dot</text>
+            <text x="582" y="438" fontSize="20" fill={P.ink} className="pr-hand">over the e.</text>
+            <rect x="582" y="456" width="96" height="28" rx="6" fill={P.sel} />
+            <text x="630" y="475" fontSize="14" fontWeight="600" fill="#fff" textAnchor="middle" className="pr-sans">Pen tool</text>
           </g>
         </Trace>
       </g>
@@ -142,8 +143,8 @@ function Board() {
         <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Age Essential</text>
         <image className="pr-sk" href="./p8/sk/s-age.webp" x="40" y="70" width="340" height="229.5" />
         <g className="pr-fade2">
-          <text x="44" y="324" fontSize="19" fill={P.ink} className="pr-hand">keep: no bar on the A, the loop,</text>
-          <text x="44" y="350" fontSize="19" fill={P.ink} className="pr-hand">and a calm star for the dot.</text>
+          <text x="44" y="324" fontSize="19" fill={P.ink} className="pr-hand">Keep the open A, the looped g</text>
+          <text x="44" y="350" fontSize="19" fill={P.ink} className="pr-hand">and the soft star over the e.</text>
         </g>
         <path {...draw} {...pen} d="M262 84 C 270 66, 300 76, 296 98 C 292 118, 258 116, 256 98 C 254 86, 262 78, 276 78" stroke={P.orange} strokeWidth="3" />
         <g className="pr-kit">
@@ -171,9 +172,9 @@ function Board() {
       <g className="pr-step pr-s4">
         <text className="pr-hand pr-fade" x="40" y="52" fontSize="22" fill={P.mute}>my sketchbook: Happy Hand</text>
         <image className="pr-sk" href="./p8/sk/s-happy.webp" x="50" y="80" width="300" height="320" />
-        <text className="pr-hand pr-fade" x="200" y="436" fontSize="21" fill={P.ink} textAnchor="middle">1. pencil, then pen</text>
+        <text className="pr-hand pr-fade" x="200" y="436" fontSize="21" fill={P.ink} textAnchor="middle">01. Pencil first, then ink.</text>
         <Trace tag="TRACED · HAPPY HAND">
-          <text className="pr-hand pr-fade" x="591" y="446" fontSize="21" fill={P.ink} textAnchor="middle">2. cleaned up for print</text>
+          <text className="pr-hand pr-fade" x="591" y="446" fontSize="21" fill={P.ink} textAnchor="middle">02. Refined for print.</text>
         </Trace>
         <ellipse className="pr-shadow" cx="600" cy="452" rx="112" ry="17" fill={P.ink} opacity=".13" />
         <g className="pr-box">
@@ -197,7 +198,7 @@ function Board() {
           <g className="pr-nib"><path d="M512 0 L530 -22 L612 -130 L634 -112 L552 -6 Z" fill={P.orange} /><path d="M512 0 L530 -22 L552 -6 Z" fill={P.ink} /></g>
         </g>
         <path className="pr-rim" d="M524 180 L648 215.6 L648 455.6 L524 420 Z" fill="none" stroke={P.ink} strokeWidth="2.6" strokeLinejoin="round" />
-        <text className="pr-hand pr-end" x="598" y="502" fontSize="21" fill={P.ink} textAnchor="middle">3. folded into the box</text>
+        <text className="pr-hand pr-end" x="598" y="502" fontSize="21" fill={P.ink} textAnchor="middle">03. Applied to the packaging.</text>
         {/* small round chocolates pop out around the bar (they were sparkle stars) */}
         <g className="pr-shine">
           <Choc x={470} y={200} r={13} /><Choc x={712} y={168} r={10} milk /><Choc x={718} y={320} r={8} />
@@ -321,7 +322,7 @@ export function Process({ spotRef, onStep }) {
     <section className="pr" id="process" ref={ref} aria-labelledby="pr-h">
       <div className="pr-stage" ref={stage}>
         <div className="pr-head">
-          <p className="sec-meta">How I Work</p>
+          <p className="sec-meta">How I work</p>
           <h2 className="pr-title" id="pr-h">From a sketch<br />to the shelf.</h2>
         </div>
         <div className="pr-grid">

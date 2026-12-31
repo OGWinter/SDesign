@@ -140,6 +140,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 .pj-view { position: absolute; left: 14px; bottom: 14px; padding: 9px 14px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(23,22,26,.18); transform: translateY(6px); opacity: 0; transition: opacity .3s, transform .3s; }
 .pj-key:hover .pj-view, .pj-key:focus-visible .pj-view { opacity: 1; transform: none; }
 .pj-intro { margin: 0; font-size: clamp(19px, 1.55vw, 24px); line-height: 1.32; letter-spacing: -.015em; }
+.pj-note { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: var(--mute); }
 .pj-story { margin: 26px 0 0; }
 .pj-story div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
 .pj-story dt { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }

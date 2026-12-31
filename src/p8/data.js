@@ -15,12 +15,12 @@ export const PROJECTS = [
   {
     id: 'nutri-pop', num: '01', tint: '#F8E6CC', palette: ['#E8402F', '#FFC83D', '#5E9B3A', '#C9A227'], name: 'Nutri Pop', cat: 'Campaign & packaging', year: '2025', shape: 'tall',
     prop: 'popcorn', land: 'Healthy isn’t boring. Want some?', tap: 'Glow from the crunch!',
-    intro: 'A popcorn brand for women aged 18 to 35, made to feel like a small self-care ritual instead of just a snack.',
+    intro: 'A popcorn brand created for women aged 18–35, turning an everyday snack into a small moment of feel-good indulgence.',
     story: [
-      ['Challenge', 'Reach young women as a ritual, not a snack.'],
-      ['Strategy', 'Make it more than food: a story of health, glow and confidence.'],
-      ['Direction', 'Soft neutrals with pops of green and gold.'],
-      ['Result', 'A brand that doesn’t just feed your body. It fuels your confidence.'],
+      ['Challenge', 'Make an everyday popcorn snack feel like a small moment of self-care.'],
+      ['Strategy', 'Build an emotional connection around everyday enjoyment, confidence and feel-good moments.'],
+      ['Direction', 'A soft, neutral palette creates a calm base, while touches of green and gold bring freshness and energy to the brand.'],
+      ['Result', 'A cohesive visual identity across packaging and campaign visuals, built around everyday enjoyment and a more personal take on snacking.'],
     ],
     images: [
       { id: 'np-1', w: 1200, h: 1500, alt: 'Nutri Pop campaign poster: the popcorn bag in a wooden crate of corn, in a corn field at sunset' },
@@ -33,12 +33,12 @@ export const PROJECTS = [
   {
     id: 'age-essential', num: '02', tint: '#E1EAE4', palette: ['#204B42', '#C98150', '#FFEADE', '#D1D3C8'], name: 'Age Essential', cat: 'Visual identity', year: '2026', shape: 'wide',
     prop: 'tube', land: 'Simple essential skincare.', tap: 'Skincare powered by science.',
-    intro: 'Identity for a science-led everyday skincare brand that earns trust by staying calm, not loud.',
+    intro: 'A visual identity for an everyday skincare brand, designed to communicate trust through clarity, simplicity and restraint.',
     story: [
-      ['Logo', 'A high-contrast serif with an open A and a looped g. The dot on the e is a soft four-point star.'],
-      ['Icon', 'Eight arms turning around one centre, with the calm star cut out of the middle: sharp outside, soft inside.'],
-      ['Colour', 'Mineral green and clay, on cream, peach and sage.'],
-      ['Rollout', 'Night cream, face serum, billboards, a website and its browser tab.'],
+      ['Logo', 'A high-contrast serif wordmark gives the brand a refined character. An open A, a looped g and a soft four-point star over the e give the lettering its distinctive details.'],
+      ['Icon', 'An eight-point symbol built around a central star-shaped cut-out, balancing a crisp outer form with a softer centre.'],
+      ['Colour', 'Mineral green and clay anchor a palette of cream, peach and sage.'],
+      ['Rollout', 'The identity extends across skincare packaging, campaign imagery, outdoor advertising and digital touchpoints.'],
     ],
     images: [
       { id: 'ae-2', w: 1920, h: 1080, alt: 'The Age Essential logo in mineral green on cream: a serif Age with a star for the dot of the e, and essential below' },
@@ -51,12 +51,12 @@ export const PROJECTS = [
   {
     id: 'happy-hand', num: '03', tint: '#F6E0E4', palette: ['#A30445', '#5D2F77', '#9DD8F9', '#F5EBDD'], name: 'Happy Hand', cat: 'Brand identity & packaging', year: '2026', shape: 'wide',
     prop: 'box', land: 'Made by hand, for you.', tap: 'Delight delivered!',
-    intro: 'Identity and packaging for a handmade chocolate brand, built on connection, love and craft.',
+    intro: 'A playful identity and gift packaging for a handmade chocolate brand, built around connection, care and the joy of giving.',
     story: [
-      ['Logo', 'The H is two people coming together; the space between them is a heart. The H and the Y make a smile.'],
-      ['Script', '“hand” is written by hand, because every chocolate is made by hand.'],
-      ['Colour', 'Cherry red for love, royal purple for craft, sky blue for trust, cream for simplicity.'],
-      ['Packaging', '“Delight Delivered”: gift boxes with a heart-shaped window.'],
+      ['Logo', 'The H brings two people together, with a heart-shaped space between them. The H and Y also create a subtle smile within the lettering.'],
+      ['Script', 'The word ‘hand’ uses a handwritten style, reflecting the care behind every handmade chocolate.'],
+      ['Colour', 'A bold palette of cherry red, royal purple, sky blue and cream gives the identity a playful, gift-ready feel.'],
+      ['Packaging', 'Gift boxes with a heart-shaped window bring the brand’s idea of thoughtful giving into the packaging itself.'],
     ],
     images: [
       { id: 'hh-4', w: 1920, h: 1080, alt: 'A Happy Hand chocolate box with a heart window on a marble counter' },
@@ -68,14 +68,15 @@ export const PROJECTS = [
   },
   {
     // his own concept (not made for Pepsi): year says so instead of a date
-    id: 'pepsi-lifestyle', num: '04', tint: '#E2E7F7', palette: ['#081E57', '#0F0E96', '#FF1400', '#FFFFFF'], name: 'Pepsi Lifestyle', cat: 'Brand concept & footwear', year: 'Concept', shape: 'tall',
+    id: 'pepsi-lifestyle', num: '04', tint: '#E2E7F7', palette: ['#081E57', '#0F0E96', '#FF1400', '#FFFFFF'], name: 'Pepsi Lifestyle', cat: 'Brand concept & sneaker design', year: 'Self-initiated concept', shape: 'tall',
     prop: 'shoe', land: 'Refresh your style.', tap: 'Style the future!',
-    intro: 'A self-initiated concept that asks: what if Pepsi sold shoes? A lifestyle sneaker brand for Gen Z, built on Pepsi’s energy.',
+    intro: 'A self-initiated concept exploring what a Pepsi-inspired sneaker line could look like. It translates the brand’s bold visual energy into a lifestyle product for sneaker and streetwear enthusiasts.',
+    note: 'An independent concept project, not an official Pepsi collaboration.', // small print under the intro
     story: [
-      ['Idea', 'Nike, Adidas and Puma own the game. Pepsi walks in as the game changer.'],
-      ['Audience', 'Gen Z, 18 to 30: sneaker and streetwear fans who value individuality and self-expression.'],
-      ['Logo', 'The Pepsi globe becomes a movement icon: a bolder, more active mark made for sneaker culture.'],
-      ['Rollout', 'Sneakers, boxes, a website, social posts and street posters: “Refresh your style.”'],
+      ['Idea', 'What if Pepsi stepped beyond the drinks aisle? This concept reimagines its visual identity for sneaker culture.'],
+      ['Audience', 'Young adults aged 18–30 with an interest in sneakers, streetwear and expressive design.'],
+      ['Logo', 'For this concept, the Pepsi globe is reinterpreted as a dynamic symbol inspired by movement and sneaker culture.'],
+      ['Rollout', 'The concept extends across sneaker designs, packaging, a campaign website, social posts and street posters.'],
     ],
     images: [
       { id: 'pp-1', w: 1125, h: 1407, alt: 'A white, blue and red Pepsi running sneaker on a dark stage, with the new Pepsi mark and the line Style the Future' },
@@ -103,9 +104,9 @@ export const PROCESS = [
 // About (About.jsx): the person behind the studio. Only what he gave us: no awards, years or client claims.
 export const ABOUT = {
   title: ['An independent practice for calm, ', 'lasting', ' brands.'], // the middle word is set in the italic serif
-  intro: 'Shakti Studio is a graphic design practice based in Andhra Pradesh, India. I work closely with a small number of founders each year on brand strategy, identity, logos and packaging, and I stay with every project through the design process and into production.',
-  approach: 'Before I draw anything, I want to understand the business: who it’s for, what it should feel like and where it will live. Then I sketch, simplify and test until every piece has a reason to be there. The goal is a brand that feels right on day one and still makes sense years later.',
-  facts: [['Based in', 'Andhra Pradesh, India'], ['Practice', 'Brand and packaging design']],
+  intro: 'Shakti Studio is an independent graphic design practice based in Andhra Pradesh, India. I work directly with founders to shape brands through strategy, visual identity and packaging — from the first conversation to the final production files.',
+  approach: 'Before I start designing, I take time to understand the business: who it serves, what makes it different and where the brand needs to show up. Then I sketch, refine and test each idea until every element has a clear purpose. The aim is to create a brand that feels considered from day one and has room to grow.',
+  facts: [['Based in', 'Andhra Pradesh, India'], ['Focus', 'Brand strategy, identity and packaging']],
   pills: ['Strategy-led thinking', 'Thoughtful identities', 'From screen to shelf'],
   // the portrait: a placeholder for now. Replace public/p8/about/portrait.jpg with his photo (any portrait crop works, it is cropped to fit)
   photo: { src: './p8/about/portrait.jpg', w: 1200, h: 1500, alt: 'Portrait of Gnana Kumar, the designer behind Shakti Studio' },
@@ -113,8 +114,8 @@ export const ABOUT = {
 }
 export const ABOUT_SPOT = { land: 'Nice to meet you!', tap: 'Pull up a chair.' }
 export const CONTACT_SPOT = { prop: 'pad', land: 'Tell me about it. I’ll take notes.', tap: 'I’m all ears.' }
-export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging', 'Not sure yet']
-export const WHEN = ['As soon as possible', 'In 1 to 3 months', 'Just exploring']
+export const NEEDS = ['Brand strategy', 'Brand identity', 'Logo design', 'Packaging design', 'Not sure yet']
+export const WHEN = ['As soon as possible', 'Within 1–3 months', 'Just exploring']
 
 // What he says in his speech bubble. taps: [move, line, mood]
 export const LINES = {

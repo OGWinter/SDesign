@@ -53,6 +53,7 @@ function Project({ p, flip, spotRef, onOpen }) {
         </button>
         <div className="pj-side">
           <p className="pj-intro">{p.intro}</p>
+          {p.note && <p className="pj-note">{p.note}</p>}
           <p className="pj-pal" aria-label={`Brand colours: ${p.palette.join(', ')}`}>{p.palette.map(c => <i key={c} style={{ background: c }} title={c} />)}</p>
           <dl className="pj-story">
             {p.story.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
