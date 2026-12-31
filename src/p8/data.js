@@ -95,10 +95,10 @@ export const SERVICES = [
 ]
 // What I do, acted out (Process.jsx) on his own sketch pages: the four services in the order a brand gets made. pose and line are his.
 export const PROCESS = [
-  { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for, why would they care, and how should it feel? The answers become the brief every design choice comes back to.', pose: 'think', line: 'Calm, not loud. That’s the brief.' },
-  { id: 'logo', name: 'Logo design', title: 'Then, lots of sketches.', text: 'Pencil first, always. The one that survives gets redrawn in Illustrator, point by point, until it works on a tiny sticker and on a shop sign.', pose: 'draw', line: 'Sketch, sketch… this one!' },
-  { id: 'identity', name: 'Brand identity', title: 'Then, the whole kit.', text: 'Colour, type, patterns and the way it talks. A small system, so everything you put out looks like you.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
-  { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'Dielines, mockups and print-ready files, for packs people pick up, and keep.', pose: 'point', line: 'And onto the shelf it goes!' },
+  { id: 'strategy', name: 'Brand strategy', title: 'First, the questions.', text: 'Who is it for? What should it stand for? And how should it feel? The answers shape the brief and guide every design decision that follows.', pose: 'think', line: 'Calm, not loud. That’s the brief.' },
+  { id: 'logo', name: 'Logo design', title: 'Then, lots of sketches.', text: 'Pencil first, always. I explore different directions on paper, then refine the strongest idea digitally until it works everywhere — from a tiny label to a shop sign.', pose: 'draw', line: 'Sketch, sketch… this one!' },
+  { id: 'identity', name: 'Brand identity', title: 'Then, the full identity.', text: 'Colour, typography, graphics and tone of voice come together in one flexible system, so every touchpoint feels like part of the same brand.', pose: 'present', line: 'Age Essential: one calm look, everywhere.' },
+  { id: 'packaging', name: 'Packaging design', title: 'Finally, the shelf.', text: 'I take the identity onto the packaging — from dielines and mockups to print-ready artwork. The goal is a design that looks considered on screen and works just as well in production.', pose: 'point', line: 'And onto the shelf it goes!' },
 ]
 // About (About.jsx): the person behind the studio. Only what he gave us: no awards, years or client claims.
 export const ABOUT = {
