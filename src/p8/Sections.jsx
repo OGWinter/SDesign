@@ -17,7 +17,7 @@ function SpotTitle({ id, text, spotRef }) {
 }
 
 /* ---------- contact: build a brief while he takes notes, then send it by email ---------- */
-const NEED_LINES = { 'Brand strategy': 'Love a good “why”.', 'Brand identity': 'The whole look. Nice.', 'Logo design': 'A logo! My favourite.', 'Packaging design': 'Boxes are my thing.', 'Not sure yet': 'No problem, we’ll work it out.' }
+const NEED_LINES = { 'Brand strategy': 'Love a good “why”.', 'Brand identity': 'The whole look. Nice.', 'Logo design': 'A logo! My favourite.', Packaging: 'Boxes are my thing.', 'Not sure yet': 'No problem, we’ll work it out.' }
 const WHEN_LINES = ['On it. Let’s move fast.', 'Plenty of time to do it well.', 'Happy to just chat.']
 
 export function Contact({ spotRef, guide }) {
@@ -73,22 +73,22 @@ export function Contact({ spotRef, guide }) {
     <section className="ct" id="contact" ref={ref} aria-labelledby="ct-h">
       <p className="sec-meta">Let’s talk</p>
       <SpotTitle id="ct-h" text="Got an idea?" spotRef={spotRef} />
-      <p className="ct-sub">Got a project in mind? Share a few details below and I’ll get back to you with any questions and a clear next step. Prefer email? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p className="ct-sub">Tap a few answers and the brief writes itself. I reply within a day, usually with a question or two. Or just write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       <div className="ct-grid">
         <form className="ct-form" onSubmit={send} noValidate onFocus={e => e.target.matches('input, textarea') && guide.current?.peek(true)} onBlur={() => guide.current?.peek(false)}>
           <fieldset>
-            <legend><b>01</b> — What are you looking for?</legend>
+            <legend><b>1</b> What do you need?</legend>
             <div className="chips">{NEEDS.map(n => <button key={n} type="button" aria-pressed={needs.includes(n)} onClick={() => toggle(n)}>{n}</button>)}</div>
           </fieldset>
           <fieldset>
-            <legend><b>02</b> — When are you hoping to start?</legend>
-            <div className="chips" role="radiogroup" aria-label="When are you hoping to start?">{WHEN.map((w, i) => <button key={w} type="button" role="radio" aria-checked={when === w} onClick={() => choose(w, i)}>{w}</button>)}</div>
+            <legend><b>2</b> When?</legend>
+            <div className="chips" role="radiogroup" aria-label="When">{WHEN.map((w, i) => <button key={w} type="button" role="radio" aria-checked={when === w} onClick={() => choose(w, i)}>{w}</button>)}</div>
           </fieldset>
           <div className="ct-two">
-            <label><span><b>03</b> — Your name</span><input value={f.name} onChange={set('name')} onBlur={hello} autoComplete="name" required /></label>
-            <label><span>Your email address</span><input type="email" value={f.email} onChange={set('email')} autoComplete="email" inputMode="email" required /></label>
+            <label><span><b>3</b> Your name</span><input value={f.name} onChange={set('name')} onBlur={hello} autoComplete="name" required /></label>
+            <label><span>Your email</span><input type="email" value={f.email} onChange={set('email')} autoComplete="email" inputMode="email" required /></label>
           </div>
-          <label className="ct-idea"><span><b>04</b> — Tell me about your project</span><textarea rows="4" value={f.idea} onChange={set('idea')} placeholder="Tell me a little about what you’re building, who it’s for and what you’d like help with." required /></label>
+          <label className="ct-idea"><span><b>4</b> Your idea</span><textarea rows="4" value={f.idea} onChange={set('idea')} placeholder="A sentence or two is plenty." required /></label>
           <div className="ct-actions">
             <button className="h-cta" type="submit" ref={sendBtn}><span>Send the brief</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
             <button className="ct-copy" type="button" onClick={copy}>{copied ? 'Copied!' : 'Copy my email'}</button>
