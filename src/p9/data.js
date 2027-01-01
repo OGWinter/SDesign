@@ -108,8 +108,8 @@ export const ABOUT = {
   approach: 'Before I start designing, I take time to understand the business: who it serves, what makes it different and where the brand needs to show up. Then I sketch, refine and test each idea until every element has a clear purpose. The aim is to create a brand that feels considered from day one and has room to grow.',
   facts: [['Based in', 'Andhra Pradesh, India'], ['Focus', 'Brand strategy, identity and packaging']],
   pills: ['Strategy-led thinking', 'Thoughtful identities', 'From screen to shelf'],
-  // the portrait: a placeholder for now. Replace public/p9/about/portrait.jpg with his photo (any portrait crop works, it is cropped to fit)
-  photo: { src: './p9/about/portrait.jpg', w: 1200, h: 1500, alt: 'Portrait of Gnana Kumar, the designer behind Shakti Studio' },
+  // his own photo (sent 1 Jan 2027), kept byte for byte as he sent it (1086 x 1448), cropped to fit the 4:5 frame
+  photo: { src: './p9/about/portrait.jpg', w: 1086, h: 1448, alt: 'Gnana Kumar smiling at a café table, holding a white coffee cup' },
   caption: ['Gnana Kumar', 'Independent Brand Designer'],
 }
 export const ABOUT_SPOT = { land: 'Nice to meet you!', tap: 'Pull up a chair.' }
