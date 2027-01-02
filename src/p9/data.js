@@ -9,6 +9,25 @@ export const SITE = {
 
 export const img = id => `./p5/work/${id}.webp`
 
+// Smaller copies of each picture (made by scripts/img-variants.py, 480/960/1440 px wide, only below the original's width),
+// so a phone or a thumbnail never downloads the full-size file. The original stays the largest size and is what the viewer shows.
+const STEPS = [480, 960, 1440]
+export const srcset = (id, w) => [...STEPS.filter(s => s < w).map(s => `./p5/work/${id}-${s}.webp ${s}w`), `${img(id)} ${w}w`].join(', ')
+export const thumbSet = (id, w) => STEPS.filter(s => s < w).slice(0, 2).map(s => `./p5/work/${id}-${s}.webp ${s}w`).join(', ') || `${img(id)} ${w}w`
+// tiny blurred copies (about 200 bytes each) shown in the frame while the real picture loads (scripts/img-variants.py)
+export const LQIP = {
+  'np-1': 'data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAACQBQCdASoTABgAPtFcpU6oJKMiKAqpABoJZACxH0xBrCDR7ll3zCsSB1HqK0T6wsI58BWCYAD+64V9Uxq8XEkI0YArnVlkh8GS7XJ2pBz62HocNWSm80NTtLGd8OhquHQpK2VIl0aWhrG2SskZCZM7yZt8971bXvJQjsgoiN3jk8ws7LMdo+GZx+QaBTOcn2YZrSpJJCqUDfAaE/ppkDLEI6sUlQNQbew9gx0nGOpaAA==',
+  'ae-2': 'data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABwAwCdASoYAA4APtFUo0uoJKMhsAgBABoJaQC7ACHf3nkgOmAA/vNrIzXkBRhVEPytyaINi3aOjDmOAAA=',
+  'hh-4': 'data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACwBACdASoYAA4APtFUo0uoJKMhsAgBABoJaACdMoBOAbTE1M6PCsbW/cP5DMcAAP7sRyADsyPwMn1C0al7TuM06zjlD1hn+61XEUhQPQsQVR2Zn68D89+B6yzpaSW2ZVP8XgKgCm52QX+e5wOO4Q+U9TuTmumgb6wt9gyR9rOjAe3enq/3tvg6R3uwN5u9yjWbLT81HdPeZvhr9eQ0gOhm/pk4o1tOoueCkAAA',
+  'pp-1': 'data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAABwBQCdASoTABgAPtFgqU+oJSOiKAgBABoJZACdMxglowvK53w6ka/Pq1QFhvP64tOw2isAAP72jjgkndrgc1ft7RFw80liTe2fqj8ZJGXL2pVXOI99Sh879ClNYeIsb/Xx8LZltQwh9iqiRl0Kk7iE6carqsu6tMBh5+gj4Xanv/E7vD4U1dtYn4A4+Ub7Ks3QiQ+cFWCnW8mZxjKqr+u3QQg5basF9CwttTOhvj5sYsog39z0GerAzb2k66QzgAA=',
+}
+// how wide each key picture is drawn (styles.css: tall = 5 of 12 columns, wide = 8; stacked full width under 860px)
+export const SIZES = {
+  tall: '(max-width: 860px) min(520px, calc(100vw - 40px)), 37vw',
+  wide: '(max-width: 860px) calc(100vw - 40px), 61vw',
+  thumb: '(max-width: 520px) 40vw, (max-width: 860px) 22vw, 14vw',
+}
+
 // The four projects (the fourth is his own concept). prop = what he holds on the project's title, land = what he says when he gets there,
 // tap = what he says when you tap him there (their own campaign lines).
 export const PROJECTS = [
@@ -109,7 +128,7 @@ export const ABOUT = {
   facts: [['Based in', 'Andhra Pradesh, India'], ['Focus', 'Brand strategy, identity and packaging']],
   pills: ['Strategy-led thinking', 'Thoughtful identities', 'From screen to shelf'],
   // his own photo (sent 1 Jan 2027), kept byte for byte as he sent it (1086 x 1448), cropped to fit the 4:5 frame
-  photo: { src: './p9/about/portrait.jpg', w: 1086, h: 1448, alt: 'Gnana Kumar smiling at a café table, holding a white coffee cup' },
+  photo: { src: './p9/about/portrait.jpg', w: 1086, h: 1448, srcset: './p9/about/portrait-480.webp 480w, ./p9/about/portrait-960.webp 960w, ./p9/about/portrait.jpg 1086w', sizes: '(max-width: 860px) min(560px, calc(100vw - 40px)), 34vw', lqip: 'data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAADQBQCdASoSABgAPtFUpk2oJCOiMBgIAQAaCWQAVYJU/n/wDHqp6gX4ut/33GzQk7mu1p19ZoyIAPpyLcl+86BE5arlfFl7Dr6ffwvR7MVJVL5Zt18AUlmvasqkHfdr7h4lE8fK//KuM45WIN/8OwdQ0jTXk7AnQLmiwv/uhLk5Fb6VqHutGHIWdPLPzsYACirpSsXqloefjrTyYnhhfD5zc5xnHFd0j1l66hCfXWc7fJeLs6DPik08VmHeYhtL3n4y4un53UTPjMAAAAA=', alt: 'Gnana Kumar smiling at a café table, holding a white coffee cup' },
   caption: ['Gnana Kumar', 'Independent Brand Designer'],
 }
 export const ABOUT_SPOT = { land: 'Nice to meet you!', tap: 'Pull up a chair.' }

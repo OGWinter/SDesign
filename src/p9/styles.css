@@ -46,7 +46,7 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 .h-main { flex: 1; display: flex; align-items: flex-end; padding: 24px 0 clamp(28px, 6vh, 64px); }
 .h-title {
   --guy: 1.6em; /* his drawing box is this tall (he is about 94% of it) */
-  width: 100%; margin: 0; font-size: clamp(60px, 12vw, 228px); line-height: .88; font-weight: 800; letter-spacing: -.06em; white-space: nowrap;
+  width: 100%; margin: 0; font-size: clamp(56px, 11vw, 212px); line-height: .88; font-weight: 800; letter-spacing: -.06em; white-space: nowrap;
 }
 .h-line { position: relative; display: block; }
 .h-line-2 { padding-left: 1.15em; }
@@ -68,6 +68,17 @@ html:has(.p8) .proto-switch { left: auto; right: 16px; }
 .h-hd-se { left: 100%; top: 100%; } .h-hd-s { left: 50%; top: 100%; } .h-hd-sw { left: 0; top: 100%; } .h-hd-w { left: 0; top: 50%; }
 .h-tag { position: absolute; left: -1.5px; bottom: calc(100% + 12px); padding: 6px 10px; border-radius: 6px; background: #3D7CFF; color: #fff; font: 600 13px/1 var(--display); letter-spacing: 0; white-space: nowrap; }
 .h-tag::after { content: ''; position: absolute; left: 12px; top: 100%; border: 6px solid transparent; border-top-color: #3D7CFF; }
+/* "turn" turns over letter by letter; "brand" is a keyline (h-bk) under its solid copy (h-bf), then underlined by hand */
+.h-turn, .h-tc { display: inline-block; }
+.h-tc { transform-origin: 50% 62%; }
+.h-brand { position: relative; display: inline-block; transform-origin: 30% 80%; }
+.h-brand .h-in { position: relative; }
+.h-brand .h-mask { padding-right: .1em; margin-right: -.1em; } /* the d reaches past its tightened advance */
+.h-bk { color: transparent; -webkit-text-stroke: max(1.5px, .014em) var(--ink); }
+.h-bf { position: absolute; left: 0; top: 0; }
+.h-swash { position: absolute; left: -.02em; top: .8em; width: calc(100% + .04em); height: auto; overflow: visible; pointer-events: none; }
+.h-swash path { fill: none; stroke: var(--orange); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.h-rule-4 { display: none; } /* the guides of a fourth line, for phones, where "brand." gets a line of its own */
 .h-dot { display: inline-block; width: .2em; height: .2em; margin-left: .025em; border-radius: 50%; background: var(--orange); opacity: 0; }
 .h-spot { display: inline-block; width: calc(var(--guy) * 248 / 362); height: 0; margin-left: -.16em; }
 
@@ -135,7 +146,7 @@ html.p8-lock, html.p8-lock body { overflow: hidden; }
 /* GSAP moves the key image (intro zoom + scroll drift), so the hover zoom lives on its wrapper: a CSS transition on the
    image's own transform made GSAP read a half-finished zoom and leave every key image stuck at 1.3x */
 .pj-key img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pj-zoom { position: absolute; inset: 0; display: block; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.pj-zoom { position: absolute; inset: 0; display: block; background: center / cover no-repeat; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
 .pj-key:hover .pj-zoom { transform: scale(1.035); }
 .pj-view { position: absolute; left: 14px; bottom: 14px; padding: 9px 14px; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(23,22,26,.18); transform: translateY(6px); opacity: 0; transition: opacity .3s, transform .3s; }
 .pj-key:hover .pj-view, .pj-key:focus-visible .pj-view { opacity: 1; transform: none; }
@@ -283,6 +294,12 @@ svg.ft-fl { filter: drop-shadow(0 0 1.5px rgba(110,150,225,.6)); }
 @media (max-width: 760px) {
   .h-title { --guy: 2.5em; font-size: 16.4vw; }
   .h-line-2 { padding-left: 0; }
+  /* "brand." gets a line of its own, set in a little, so he has room to stand after it */
+  .h-into { display: block; width: fit-content; }
+  .h-line-3 .h-brand { margin-left: .9em; }
+  .h-rule-4 { display: block; }
+  .h-rule-cap.h-rule-4 { top: 1.01em; }
+  .h-rule-base.h-rule-4 { top: 1.68em; }
   .pj-title, .sec-title { --guy: 2.5em; font-size: 12.4vw; }
   .pj.long .pj-title { font-size: 11vw; } /* a long name still leaves him room on the right */
   .sec-title { font-size: 11vw; }
@@ -391,6 +408,7 @@ html.p8-lock [data-mode="link"] > .cur-face { border-color: var(--orange); backg
 /* ---------- about (About.jsx): portrait left, words right ---------- */
 .ab { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto 1fr; column-gap: clamp(40px, 6.4vw, 120px); padding: clamp(110px, 18vh, 200px) var(--pad) clamp(60px, 10vh, 120px); }
 .ab-fig { grid-column: 1; grid-row: 1 / -1; align-self: start; position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; background: var(--paper-2); }
+.ab-fig { background-position: center; background-size: cover; } /* the blurred copy shows until the photo arrives */
 .ab-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ab-cap { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; padding: 13px 18px; border-radius: 13px; background: rgba(244,239,230,.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(23,22,26,.1); font-size: 15px; line-height: 1.3; }
 .ab-cap b { font-weight: 650; color: var(--ink); }

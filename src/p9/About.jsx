@@ -26,8 +26,8 @@ export function About({ spotRef }) {
         <p className="sec-meta ab-meta">About<span className="pj-spot ab-spot" ref={spotRef} /></p>
         <h2 className="ab-title" id="ab-h">{before}<em>{accent}</em>{after}</h2>
       </div>
-      <figure className="ab-fig">
-        <img src={ABOUT.photo.src} width={ABOUT.photo.w} height={ABOUT.photo.h} alt={ABOUT.photo.alt} loading="lazy" decoding="async" />
+      <figure className="ab-fig" style={{ backgroundImage: `url(${ABOUT.photo.lqip})` }}>
+        <img src={ABOUT.photo.src} srcSet={ABOUT.photo.srcset} sizes={ABOUT.photo.sizes} width={ABOUT.photo.w} height={ABOUT.photo.h} alt={ABOUT.photo.alt} loading="lazy" decoding="async" />
         <figcaption className="ab-cap"><b>{ABOUT.caption[0]}</b><span>{ABOUT.caption[1]}</span></figcaption>
       </figure>
       <div className="ab-body">

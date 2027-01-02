@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { PROJECTS, img } from './data'
+import { PROJECTS, img, srcset, thumbSet, SIZES, LQIP } from './data'
 
 // The four projects. Each title ends in a spot where the guide stands with the project's prop.
 export function Work({ spotRefs, onOpen }) {
@@ -48,7 +48,7 @@ function Project({ p, flip, spotRef, onOpen }) {
       </h3>
       <div className="pj-body">
         <button className="pj-key" type="button" data-cursor="view" onClick={() => onOpen(p, 0)} style={{ aspectRatio: `${key.w} / ${key.h}` }} aria-label={`Open ${p.name} images`}>
-          <span className="pj-zoom"><img src={img(key.id)} alt={key.alt} width={key.w} height={key.h} loading="lazy" decoding="async" /></span>
+          <span className="pj-zoom" style={LQIP[key.id] ? { backgroundImage: `url(${LQIP[key.id]})` } : undefined}><img src={img(key.id)} srcSet={srcset(key.id, key.w)} sizes={SIZES[p.shape]} alt={key.alt} width={key.w} height={key.h} loading="lazy" decoding="async" /></span>
           <span className="pj-view">View all {p.images.length}</span>
         </button>
         <div className="pj-side">
@@ -61,7 +61,7 @@ function Project({ p, flip, spotRef, onOpen }) {
           <div className="pj-thumbs">
             {p.images.slice(1).map((im, j) => (
               <button type="button" data-cursor="view" key={im.id} onClick={() => onOpen(p, j + 1)} style={{ aspectRatio: `${im.w} / ${im.h}` }} aria-label={`Open image ${j + 2} of ${p.images.length}`}>
-                <img src={img(im.id)} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                <img src={img(im.id)} srcSet={thumbSet(im.id, im.w)} sizes={SIZES.thumb} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
               </button>
             ))}
           </div>
@@ -109,6 +109,11 @@ export function Viewer({ item, onClose, onMove }) {
     }
   }, [item, onClose, onMove])
   useEffect(() => { if (!item) shown.current = false }, [item])
+  useEffect(() => {
+    if (!item) return
+    const n = item.p.images.length
+    for (const d of [1, -1]) { const im = new Image(); im.decoding = 'async'; im.src = img(item.p.images[(item.i + d + n) % n].id) }
+  }, [item])
   if (!item) return null
   const { p, i } = item, im = p.images[i]
   return (
